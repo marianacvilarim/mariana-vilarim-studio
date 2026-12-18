@@ -16,6 +16,16 @@ function crop(el) {
 const ro = new ResizeObserver(es => es.forEach(e => crop(e.target)));
 $$('[data-crop]').forEach(el => ro.observe(el));
 
+// ---------- warm pinned pictures ----------
+// Pinned scenes slide their pictures in with transforms, so native lazy loading starts each one only as it
+// arrives and it shows as an empty frame first. Load a pinned section's pictures once it is a screen away.
+const warm = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  warm.unobserve(e.target);
+}), { rootMargin: '100% 0px' });
+$$('.c-q, .c-scene, .c-reel').forEach(s => warm.observe(s));
+
 // ---------- compare slider (drag, click, keys) ----------
 function compare(el, onUser) {
   const h = $('.hdl', el); let drag = false;
