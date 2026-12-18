@@ -1,0 +1,171 @@
+/* Home: preloader → hero camera move → work → process film → about → contact */
+(() => {
+const { $, $$, G, rm, fine } = MV;
+
+// ---------- content: every case study (js/projects.js, generated with the case pages) ----------
+const cases = (window.MV_PROJECTS || []).map(c => ({ ...c, href: `work/${c.slug}.html` }));
+const NN = String(cases.length).padStart(2, '0');
+const go = c => `href="${c.href}" data-go="${c.t}" data-kicker="${c.kick}"`;
+$('#wgrid').innerHTML = cases.map((c, i) => `<a class="wcard" ${go(c)} data-cursor="View" data-pull=".fr"><div class="fr"><span class="num tnum" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div class="mg"><div class="zm"><img src="${c.img}" alt="${c.t} cover" loading="lazy" style="object-position:${c.pos}"></div></div></div><div class="cap"><h3 class="sl">${c.t}<span class="ar" aria-hidden="true">→</span></h3><span class="k">${c.k}</span></div></a>`).join('')
+  + `<a class="wcard all" href="work/index.html" data-go="All projects" data-kicker="Work" data-cursor="Open" data-pull=".fr"><div class="fr"><div class="mg"><div class="zm">${cases.slice(0, 4).map(c => `<img src="${c.img}" alt="" loading="lazy" style="object-position:${c.pos}">`).join('')}</div></div><span class="allt"><b>All <em>work</em></b><span class="tnum">${NN} projects →</span></span></div><div class="cap"><h3 class="sl">All projects<span class="ar" aria-hidden="true">→</span></h3><span class="k">Filter by discipline</span></div></a>`;
+$('#wlist').innerHTML = cases.map((c, i) => `<a class="wrow" ${go(c)} data-img="${c.img}"><span class="n tnum">${String(i + 1).padStart(2, '0')}</span><h3>${c.t}</h3><span class="k">${c.k}</span><span class="d">${c.d}</span><span class="ar" aria-hidden="true">→</span></a>`).join('');
+document.querySelectorAll('.wcount').forEach(el => el.textContent = NN);
+
+const steps = [
+  { t: 'Research', tag: 'Lines', d: 'Every project starts as *lines*: who comes in, what they need, where they go. *Plans* and *flows* before any colour.' },
+  { t: 'UX strategy', tag: 'Volume', d: 'The plan becomes *structure*. *Hierarchy*, *proportion* and components are tested in neutral clay.' },
+  { t: 'Interface design', tag: 'Material', d: '*Type*, *colour* and *material* go on together, so every surface has a reason.' },
+  { t: '3D & motion', tag: 'Camera', d: 'Then the *camera* moves: renders, transitions and *scroll stories* that walk people through the idea.' },
+];
+$('#plist').innerHTML = steps.map((s, i) => `<div class="prow"><div class="ph"><span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i></div><div class="pd"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
+
+const W = MV.words($('#lit'));
+
+// ---------- work view: grid or index ----------
+$$('.vt button').forEach(b => b.addEventListener('click', () => {
+  const idx = b.dataset.v === 'index';
+  $$('.vt button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('#wgrid').hidden = idx; $('#wlist').hidden = !idx;
+  window.ScrollTrigger && ScrollTrigger.refresh();
+}));
+MV.trackSections(['work', 'method', 'about', 'contact']);
+
+// ---------- films ----------
+const heroSeq = MV.Seq($('#heroCv'), 'hero', { d: 150, m: 75 });
+const methSeq = MV.Seq($('#methodCv'), 'method', 110, { set: 'd' });
+
+// ---------- preloader: real progress = key frames decoded. Skipped when arriving from a case ----------
+let entered = false; const t0 = performance.now(), quick = MV.arrived;
+if (quick) $('#pre').style.display = 'none';
+heroSeq.onload = () => {
+  const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);
+  $('#preNum').textContent = Math.round(p * 100); $('#preRule').style.transform = `scaleX(${p})`;
+  if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 1600 - (performance.now() - t0))); }
+};
+if (G && !quick) gsap.from('#pre .mid .ln>span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08 });
+heroSeq.start(8);
+setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : matchMedia('(pointer:coarse)').matches ? 5000 : 8000);
+
+function enter() {
+  document.body.classList.remove('lock'); methSeq.start(4);
+  if (!G) { $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); W.forEach(w => w.style.color = 'var(--ink)'); return; }
+  const tl = gsap.timeline();
+  const jump = () => { const t = location.hash && document.querySelector(location.hash); if (t) MV.lenis ? MV.lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); };
+  if (quick) {
+    jump(); MV.lift(); tl.set('#pre', { display: 'none' }, 0);
+    if (scrollY < 40) tl.from('.ta .ln>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, .5).from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, .85);
+    return;
+  }
+  tl.to('#pre .mid .ln>span', { yPercent: -110, duration: .9, ease: 'expo.in', stagger: .06 })
+    .to('#pre .top, #pre .bot', { autoAlpha: 0, duration: .5 }, '<')
+    .to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut' }, '-=.2')
+    .set('#pre', { display: 'none' })
+    .call(jump)
+    .from('.ta .ln>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, '-=.7')
+    .from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, '<.35')
+    .from('.hud, .cue, .nav', { autoAlpha: 0, duration: 1.2 }, '<');
+}
+
+// ---------- index view: preview follows the pointer ----------
+if (fine && G) {
+  const peek = $('#peek'), pim = $('img', peek), px = gsap.quickTo(peek, 'x', { duration: .6, ease: 'expo.out' }), py = gsap.quickTo(peek, 'y', { duration: .6, ease: 'expo.out' }), pr = gsap.quickTo(peek, 'rotation', { duration: .8, ease: 'expo.out' });
+  let lx = 0;
+  $('#wlist').addEventListener('pointermove', e => { const row = e.target.closest('.wrow'); if (!row) return; if (pim.getAttribute('src') !== row.dataset.img) pim.src = row.dataset.img; peek.classList.add('on'); px(e.clientX + 120); py(e.clientY); pr(MV.clamp((e.clientX - lx) * .4, -8, 8)); lx = e.clientX; });
+  $('#wlist').addEventListener('pointerleave', () => peek.classList.remove('on'));
+  addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
+}
+
+if (!G) return;
+
+// ---- Chapter 1: hero camera move (30 s film, 24 fps) ----
+const ln = s => $$(s + ' .ln>span');
+gsap.set(ln('.tb'), { yPercent: 110 }); gsap.set(ln('.tc'), { yPercent: 110 });
+const H = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: .5,
+  onUpdate: s => {
+    const f = Math.round(s.progress * 720); heroSeq.draw(Math.round(s.progress * (heroSeq.N - 1)));
+    $('#hbar').style.transform = `scaleX(${s.progress})`;
+    $('#tc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
+    const p = s.progress; $('#hlabel').textContent = p < .18 ? 'Outside' : p < .44 ? 'The wall' : p < .74 ? 'Interiors' : 'Work';
+  } } });
+H.to('.cue', { autoAlpha: 0, duration: .03 }, .01)
+ .fromTo('#intro > *', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .04, stagger: .01, immediateRender: false }, .05)
+ .to('#stage', { '--lb': 0, duration: .18, ease: 'power2.inOut' }, .08)
+ .to(ln('.ta'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.in' }, .11)
+ .to(ln('#sub1'), { yPercent: 0, duration: .05, ease: 'power3.out' }, .20)
+ .to(ln('#sub1'), { yPercent: -110, duration: .04, ease: 'power3.in' }, .37)
+ .to(ln('.tc'), { yPercent: 0, duration: .06, stagger: .02, ease: 'power3.out' }, .47)
+ .to(ln('.tc'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.in' }, .62)
+ .fromTo('#intro > *', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .08, stagger: .03, ease: 'power3.out', immediateRender: false }, .80)
+ .to({}, { duration: .06 }, .94);
+[.20, .47, .80].forEach(x => { const t = document.createElement('span'); t.className = 'tk'; t.style.left = x * 100 + '%'; $('#hbarWrap').append(t); });
+
+MV.reveals(); MV.counters();
+const mm = gsap.matchMedia();
+
+// ---- Chapter 2: work. Each cover unmasks bottom → top, title rises; scroll speed leans the row ----
+const reveal = desktop => {
+  $$('.wcard').forEach((c, i) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: desktop ? 'top 82%' : 'top 88%', once: true }, delay: desktop ? i * .12 : 0 });
+    if (desktop) tl.fromTo(c.querySelector('.fr'), { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' })
+      .fromTo(c.querySelector('img'), { scale: 1.22, yPercent: 6 }, { scale: 1, yPercent: 0, duration: 1.7, ease: 'expo.out' }, 0);
+    else tl.fromTo(c.querySelector('img'), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: 'expo.out' });
+    tl.fromTo(c.querySelectorAll('.cap .ln>span'), { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: .08, ease: 'expo.out' }, desktop ? .55 : .1)
+      .fromTo(c.querySelector('.cap .k'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .9, ease: 'expo.inOut' }, desktop ? .7 : .2);
+  });
+};
+document.fonts.ready.then(() => {
+  $$('.wcard .sl').forEach(MV.splitLines);
+  mm.add('(min-width: 900px)', () => {
+    reveal(true);
+    // velocity lean: the covers skew a touch with scroll speed and settle back
+    const sk = gsap.quickTo('.wcard .fr', 'skewY', { duration: .8, ease: 'expo.out' });
+    ScrollTrigger.create({ trigger: '#work', start: 'top bottom', end: 'bottom top', onUpdate: s => sk(MV.clamp(s.getVelocity() / -400, -3, 3)) });
+    // the four covers rise at different speeds: a slow parallax inside each frame
+    $$('.wcard .mg').forEach((z, i) => gsap.fromTo(z, { yPercent: -1.5 - i * .5 }, { yPercent: 1.5 + i * .5, ease: 'none', scrollTrigger: { trigger: '#wgrid', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  });
+  mm.add('(max-width: 899px)', () => reveal(false));
+  ScrollTrigger.refresh();
+});
+
+// ---- Chapter 3: process. 110 frames; step number, row and its bar follow the frames ----
+const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .3, .58, .82], PK = P.map(r => [...r.querySelectorAll('.kw')]);
+ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom', onUpdate: s => {
+  const p = s.progress, fr = Math.round(p * 109); methSeq.draw(fr);
+  const i = Math.max(0, at.filter(a => p >= a).length - 1);
+  P.forEach((r, k) => r.classList.toggle('on', k === i));
+  PF.forEach((f, k) => { const a = at[k], b = at[k + 1] ?? 1; f.style.transform = `scaleX(${MV.clamp((p - a) / (b - a))})`; });
+  const a = at[i], b = at[i + 1] ?? 1, local = (p - a) / (b - a);
+  PK.forEach((ks, k) => ks.forEach((w, j) => w.classList.toggle('is-lit', k === i && local >= (j + .4) / ks.length * .7)));
+  $('#mnum').textContent = '0' + (i + 1); $('#mtag').textContent = steps[i].tag; $('#mfr').textContent = `F ${String(fr + 1).padStart(3, '0')} / 110`;
+} });
+P[0].classList.add('on');
+gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: '#method', start: 'top bottom', end: 'top top', scrub: true } });
+ScrollTrigger.create({ trigger: '#method', start: 'top 200%', onEnter: () => methSeq.start(4) });
+
+// ---- About: the statement lights word by word ----
+const BK = $$('#bio .kw');
+const lightAbout = p => {
+  W.forEach((w, k) => { const on = p >= (k + 1) / W.length * .75; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.45)') : ''; });
+  BK.forEach((w, k) => w.classList.toggle('is-lit', p >= .62 + k / BK.length * .3));
+};
+W.forEach(w => w.style.transition = 'color .45s cubic-bezier(.16,1,.3,1)');
+mm.add('(min-width: 900px) and (min-height: 640px)', () => {
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, onUpdate: s => lightAbout(s.progress) } });
+  tl.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'power2.inOut' }, 0)
+    .fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+});
+mm.add('(max-width: 899px), (max-height: 639px)', () => {
+  gsap.fromTo('.ag .ph img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
+  ScrollTrigger.create({ trigger: '.ag .tx', start: 'top 80%', end: 'bottom 40%', onUpdate: s => lightAbout(s.progress) });
+});
+
+// ---- Contact: the monogram draws itself ----
+gsap.fromTo('.mvbig path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 75%', end: 'bottom bottom', scrub: true } });
+
+// ---- covers lean toward the pointer ----
+if (fine) $$('.wcard').forEach(c => {
+  const mg = c.querySelector('.mg'), qx = gsap.quickTo(mg, 'x', { duration: .8, ease: 'expo.out' }), qy = gsap.quickTo(mg, 'y', { duration: .8, ease: 'expo.out' });
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 20); qy(((e.clientY - r.top) / r.height - .5) * 20); });
+  c.addEventListener('pointerleave', () => { qx(0); qy(0); });
+});
+})();

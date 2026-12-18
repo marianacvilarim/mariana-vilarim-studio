@@ -1,0 +1,184 @@
+/* Mariana Vilarim Studio — core motion engine.
+   One Lenis instance drives one ScrollTrigger; every page reads it through window.MV. */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (rm) document.documentElement.classList.add('rm');
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const G = !rm && !!(window.gsap && window.ScrollTrigger);
+const MV = window.MV = { $, $$, rm, fine, G, lenis: null };
+
+// ---------- grain tile (generated, not filtered) ----------
+{ const el = $('.grain'); if (el) { const c = document.createElement('canvas'); c.width = c.height = 220; const g = c.getContext('2d'), d = g.createImageData(220, 220);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); el.style.backgroundImage = `url(${c.toDataURL()})`; } }
+
+// ---------- split a title into masked lines (after fonts load) ----------
+MV.splitLines = el => {
+  const tail = el.querySelector('.ar'); tail && tail.remove();
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map(w => `<span class="wd" style="display:inline-block">${w}</span>`).join(' ');
+  const lines = []; let top = null;
+  el.querySelectorAll('.wd').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines.at(-1).push(w.textContent); });
+  el.innerHTML = lines.map((l, i) => `<span class="ln"><span>${l.join(' ')}${i === lines.length - 1 && tail ? tail.outerHTML : ''}</span></span>`).join('');
+};
+// wrap every word of a statement; words listed in data-kw get .kw
+MV.words = el => {
+  const KW = (el.dataset.kw || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w${KW.includes(w.replace(/[^\w’']/g, '').toLowerCase()) ? ' kw' : ''}">${w}</span>`).join(' ');
+  return $$('.w', el);
+};
+MV.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+MV.range = (p, a, b) => MV.clamp((p - a) / (b - a));
+MV.smooth = t => t * t * (3 - 2 * t);
+
+// ---------- frame sequences: canvas film, key frames first, nearest decoded frame always drawn ----------
+// opts: { set: 'd'|'m' (fixed cut) , base: path prefix to /seq }
+MV.Seq = (cv, name, N, opts = {}) => {
+  const cx = cv.getContext('2d'), set = opts.set || (innerWidth / innerHeight < .8 ? 'm' : 'd'), base = opts.base || '';
+  if (typeof N === 'object') N = N[set];
+  const fr = new Array(N); let cur = 0, loaded = 0, started = false;
+  const order = [...new Set([0, ...[12, 6, 3, 1].flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
+  const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
+  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); };
+  S.size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); S.draw(); };
+  let q = 0;
+  function next() { if (q >= order.length) return; const i = order[q++], im = new Image(); im.decoding = 'async';
+    im.onload = () => { im.ok = true; loaded++; if (Math.abs(i - cur) < 6 || i === 0) S.draw(); S.onload?.(); next(); }; im.onerror = next;
+    im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`; fr[i] = im; }
+  S.start = (n = 6) => { if (started) return; started = true; for (let k = 0; k < n; k++) next(); };
+  new ResizeObserver(S.size).observe(cv);
+  return S;
+};
+
+// ---------- nav: hides scrolling down, returns scrolling up; glass once scrolled; drawer ----------
+const nav = $('#nav'), drawer = $('#drawer'), burger = $('#burger');
+let navHidden = false, lastY = scrollY, navFocus = false;
+function showNav(show) {
+  if (!nav || show === !navHidden) return; navHidden = !show;
+  if (G) gsap.to(nav, { yPercent: show ? 0 : -110, duration: show ? .7 : .35, ease: show ? 'expo.out' : 'power2.out', overwrite: 'auto' });
+  else nav.classList.toggle('hide-css', !show);
+}
+MV.navScroll = (y, dir) => {
+  if (!nav) return;
+  nav.classList.toggle('compact', y > 120);
+  if (drawer?.classList.contains('open') || navFocus || y < 120) return showNav(true);
+  if (dir > 0) showNav(false); else if (dir < 0) showNav(true);
+};
+addEventListener('scroll', () => { if (MV.lenis) return; const y = scrollY, d = y - lastY; if (Math.abs(d) < 6) return; MV.navScroll(y, Math.sign(d)); lastY = y; }, { passive: true });
+if (nav) { nav.addEventListener('focusin', () => { navFocus = true; showNav(true); }); nav.addEventListener('focusout', () => navFocus = false); }
+function menu(open) {
+  if (!drawer) return;
+  drawer.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : ''; MV.lenis && (open ? MV.lenis.stop() : MV.lenis.start());
+  if (open) drawer.querySelector('a').focus({ preventScroll: true });
+}
+burger?.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
+drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer?.classList.contains('open')) { menu(false); burger.focus(); } });
+
+// active nav item from the section under the middle of the viewport
+MV.trackSections = ids => {
+  const ind = $('#ind'), links = $$('.links a[data-s]'); if (!links.length) return;
+  const secs = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const set = id => { const a = links.find(l => l.dataset.s === id); links.forEach(l => l.classList.toggle('on', l === a)); if (a && ind) ind.style.transform = `translateX(${a.offsetLeft + a.offsetWidth / 2}px)`; ind?.classList.toggle('on', !!a); };
+  const pick = () => { const mid = innerHeight * .5; let cur = null; secs.forEach(s => { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) cur = s.id; }); set(cur); };
+  addEventListener('scroll', pick, { passive: true }); addEventListener('resize', pick); pick();
+};
+
+// ---------- the veil: a cut between pages ----------
+const veil = $('#veil');
+MV.go = (href, title = '', kicker = '') => {
+  try { sessionStorage.setItem('mv-veil', '1'); } catch (e) {}
+  if (!veil || rm || !window.gsap) { location.href = href; return; }
+  $('.veil-t', veil).textContent = title; $('.veil-k', veil).textContent = kicker;
+  MV.lenis?.stop();
+  gsap.timeline({ onComplete: () => { location.href = href; } })
+    .set(veil, { visibility: 'visible', pointerEvents: 'auto' })
+    .fromTo(veil, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .9, ease: 'expo.inOut' })
+    .fromTo($$('.veil-in > *', veil), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .06, ease: 'expo.out' }, '-=.35')
+    .fromTo($('.veil-bar i', veil), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.inOut' }, '-=.4');
+};
+// lift the veil when the page arrives through one
+MV.arrived = (() => { let v = false; try { v = !!sessionStorage.getItem('mv-veil'); sessionStorage.removeItem('mv-veil'); } catch (e) {} return v; })();
+MV.lift = () => new Promise(res => {
+  const root = document.documentElement;
+  if (!veil || !root.classList.contains('veiled')) return res();
+  if (!window.gsap || rm) { root.classList.remove('veiled'); return res(); }
+  gsap.timeline({ onComplete: () => { root.classList.remove('veiled'); gsap.set(veil, { clearProps: 'all' }); res(); } })
+    .to($$('.veil-in > *', veil), { y: -20, autoAlpha: 0, duration: .3, stagger: .03, ease: 'power2.out' })
+    .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.15');
+});
+addEventListener('pageshow', e => { if (e.persisted) { document.documentElement.classList.remove('veiled'); veil && window.gsap && gsap.set(veil, { clearProps: 'all' }); MV.lenis?.start(); } });
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-go]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+  e.preventDefault(); MV.go(a.getAttribute('href'), a.dataset.go, a.dataset.kicker || '');
+});
+
+// ---------- live readouts ----------
+$$('[data-clock]').forEach(el => {
+  const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tick = () => el.textContent = f.format(new Date()); tick(); setInterval(tick, 15000);
+});
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { location.href = 'mailto:' + b.dataset.copy; return; }
+  b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800);
+}));
+
+// ---------- Lenis + ScrollTrigger ----------
+if (G) {
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  // touch stays native (syncTouch off): Lenis only smooths wheel and trackpad
+  const lenis = window.Lenis ? new Lenis({ lerp: .085, smoothWheel: true, syncTouch: false, wheelMultiplier: .9 }) : null;
+  if (lenis) {
+    MV.lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    lenis.on('scroll', e => MV.navScroll(e.scroll, e.direction));
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || !lenis) return;
+    const id = a.getAttribute('href'); const el = id === '#top' || id === '#' ? 0 : $(id);
+    if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: 2, easing: t => 1 - Math.pow(1 - t, 4) }); }
+  });
+  // masked line reveals for anything marked .rv
+  MV.reveals = (root = document) => $$('.rv .ln>span', root).forEach(el => gsap.from(el, { yPercent: 115, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  // fade-rise for blocks marked .fx
+  MV.rise = (root = document) => $$('.fx', root).forEach(el => gsap.from(el, { y: 36, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  // counters: data-count="10" data-suffix="M+"
+  MV.counters = (root = document) => $$('[data-count]', root).forEach(el => {
+    const to = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 }, fmt = v => (to >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + (el.dataset.suffix || '');
+    el.textContent = (el.dataset.prefix || '') + fmt(0);
+    gsap.to(o, { v: to, duration: 2.2, ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+} else {
+  MV.reveals = MV.rise = MV.counters = () => {};
+  $$('[data-count]').forEach(el => el.textContent = (el.dataset.prefix || '') + (+el.dataset.count >= 1000 ? (+el.dataset.count).toLocaleString('en-US') : el.dataset.count) + (el.dataset.suffix || ''));
+}
+
+// ---------- cursor: desktop only. data-cursor="Label" opens the ring ----------
+if (fine && G) {
+  const cur = $('#cur'); if (cur) {
+    const lab = $('b', cur), cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'expo.out' }), cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'expo.out' });
+    addEventListener('pointermove', e => {
+      cur.style.opacity = 1; const tgt = e.target.closest('[data-cursor]');
+      if (tgt && lab.textContent !== tgt.dataset.cursor) lab.textContent = tgt.dataset.cursor;
+      cur.classList.toggle('view', !!tgt); cur.classList.toggle('off', !tgt && !!e.target.closest('a, button, [role=slider]'));
+      const pull = tgt?.dataset.pull ? tgt.querySelector(tgt.dataset.pull) || tgt : null;
+      if (pull) { const r = pull.getBoundingClientRect(), mx = r.left + r.width / 2, my = r.top + r.height / 2; cx(e.clientX + (mx - e.clientX) * .25); cy(e.clientY + (my - e.clientY) * .25); }
+      else { cx(e.clientX); cy(e.clientY); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cur.style.opacity = 0);
+    addEventListener('scroll', () => cur.classList.remove('view'), { passive: true });
+  }
+  // magnetic pills
+  $$('.mag').forEach(m => {
+    const qx = gsap.quickTo(m, 'x', { duration: .6, ease: 'expo.out' }), qy = gsap.quickTo(m, 'y', { duration: .6, ease: 'expo.out' });
+    m.addEventListener('pointermove', e => { const r = m.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); });
+    m.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  });
+}
+})();
