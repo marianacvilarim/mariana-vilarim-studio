@@ -38,7 +38,8 @@ MV.Seq = (cv, name, N, opts = {}) => {
   const cx = cv.getContext('2d'), set = opts.set || (innerWidth / innerHeight < .8 ? 'm' : 'd'), base = opts.base || '';
   if (typeof N === 'object') N = N[set];
   const fr = new Array(N); let cur = 0, loaded = 0, started = false;
-  const order = [...new Set([0, ...[12, 6, 3, 1].flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const net = navigator.connection, lite = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
+  const order = [...new Set([0, ...(lite ? [12, 6, 3] : [12, 6, 3, 1]).flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
   const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
   const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
   S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); };

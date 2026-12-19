@@ -164,7 +164,7 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
   .mark{min-height:44px}
   .talk,.copy{min-height:44px}
   .burger{width:44px;height:44px}
-  .ul,.play,.mail,.foot a,.vt button,.w-f .pill{position:relative}
-  .ul::before,.play::before,.mail::before,.foot a::before,.vt button::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;translate:0 -50%}
+  .ul,.play,.mail,.foot a,.crumb a,.vt button,.w-f .pill{position:relative}
+  .ul::before,.play::before,.mail::before,.foot a::before,.crumb a::before,.vt button::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;translate:0 -50%}
 }
 @media(max-width:359px){.mark .nm{display:none}}

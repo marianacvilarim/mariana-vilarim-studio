@@ -402,7 +402,7 @@
 .main{padding:3% 3.4%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:3%;min-height:0}
 .main .tp{display:flex;justify-content:space-between;align-items:center}
 .main .tp b{font-size:1.4em;font-weight:600;letter-spacing:-.01em}
-.main .tp em{font-style:normal;font-size:.9em;padding:.4em .8em;border-radius:99px;background:var(--wp);color:#fff}
+.main .tp em{font-style:normal;font-size:.9em;padding:.4em .8em;border-radius:99px;background:#7455f7;color:#fff}
 .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:3%;min-height:0}
 .ppl{display:grid;align-content:start;gap:5px}
 .ppl .hd2,.prj .hd2{font-size:.85em;color:#8c84a8;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
