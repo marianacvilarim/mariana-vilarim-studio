@@ -1,9 +1,4 @@
 /* All projects: a title sequence, then a projector. The list scrolls on the left, the frame holds on the right. */
-.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:0;list-style:none}
-.crumb li{display:flex;align-items:center;gap:10px}
-.crumb li+li::before{content:"/";color:rgba(244,239,230,.28)}
-.crumb a{color:var(--mute);transition:color .25s}.crumb a:hover{color:var(--ink)}
-.crumb [aria-current]{color:var(--ink)}
 
 .w-hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:clamp(120px,18svh,180px) var(--g) clamp(40px,7svh,72px);overflow:hidden}
 .w-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 20%,rgba(196,165,116,.10),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(46,70,140,.18),transparent 70%);pointer-events:none}

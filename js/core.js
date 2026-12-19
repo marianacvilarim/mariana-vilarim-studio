@@ -77,7 +77,14 @@ function menu(open) {
 }
 burger?.addEventListener('click', () => menu(burger.getAttribute('aria-expanded') !== 'true'));
 drawer?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
-addEventListener('keydown', e => { if (e.key === 'Escape' && drawer?.classList.contains('open')) { menu(false); burger.focus(); } });
+addEventListener('keydown', e => {
+  if (!drawer?.classList.contains('open')) return;
+  if (e.key === 'Escape') { menu(false); burger.focus(); return; }
+  if (e.key !== 'Tab') return;
+  const ring = [burger, ...drawer.querySelectorAll('a')], i = ring.indexOf(document.activeElement);
+  const n = i < 0 ? 0 : (i + (e.shiftKey ? -1 : 1) + ring.length) % ring.length;
+  e.preventDefault(); ring[n].focus();
+});
 
 // active nav item from the section under the middle of the viewport
 MV.trackSections = ids => {

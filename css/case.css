@@ -272,11 +272,6 @@
 /* ==========================================================================
    Navigation: breadcrumb, chapter rail, prev / next, links, impact
    ========================================================================== */
-.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:0;list-style:none}
-.crumb li{display:flex;align-items:center;gap:10px}
-.crumb li+li::before{content:"/";color:rgba(244,239,230,.28)}
-.crumb a{color:var(--mute);transition:color .25s}.crumb a:hover{color:var(--ink)}
-.crumb [aria-current]{color:var(--ink)}
 .c-k{align-items:center}
 .c-links{display:flex;flex-wrap:wrap;gap:10px}
 .c-links .pill{min-height:42px;font-size:13px}
