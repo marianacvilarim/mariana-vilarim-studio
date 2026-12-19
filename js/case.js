@@ -344,6 +344,42 @@ if (q) {
   });
 }
 
+// prototype: tap the focused screen for the next one, tap a side screen to jump to it, swipe, or use the arrows
+const proto = $('.c-proto');
+if (proto) {
+  const D = JSON.parse($('.pt-data', proto).textContent), dev = $('.pt-dev', proto), scr = $$('.pt-scr', dev), copy = $('.pt-copy', proto),
+    tabs = $$('.pt-tabs button', proto), apps = $$('.seg button', proto), [back, next] = $$('.pt-nav button', proto), store = $('.pt-store', proto);
+  let app = 0, i = 0;
+  const N = () => D[app].steps.length;
+  const render = (fresh = true) => {
+    const st = D[app].steps[i];
+    scr.forEach((b, k) => { const o = ((k - i) % 4 + 4) % 4; b.dataset.o = o === 3 ? -1 : o; b.tabIndex = o === 0 ? 0 : -1; b.setAttribute('aria-current', o === 0 ? 'true' : 'false'); });
+    tabs.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    back.disabled = !i; next.textContent = i === N() - 1 ? 'Restart' : 'Next';
+    $('.pt-n', copy).textContent = `${two(i + 1)} / ${two(N())}`; $('h3', copy).innerHTML = `${st.a} <em>${st.b}</em>`; $('p', copy).textContent = st.c;
+    if (fresh && !rm) { copy.classList.remove('in'); void copy.offsetWidth; copy.classList.add('in'); }
+  };
+  const go = k => { const n = N(), t = ((k % n) + n) % n; if (t === i) return; i = t; render(); };
+  const setApp = k => { if (k === app) return; app = k; i = 0; apps.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
+    const swap = () => { const A = D[app]; scr.forEach((b, j) => { const st = A.steps[j], im = $('img', b); im.src = st.src; im.alt = `${A.name} App Store preview: ${st.tab}`; b.setAttribute('aria-label', st.tab); });
+      tabs.forEach((b, j) => b.lastChild.textContent = A.steps[j].tab); store.href = A.store; store.firstChild.textContent = `${A.name} on the App Store `; render(); requestAnimationFrame(() => dev.classList.remove('sw')); };
+    if (rm) return swap(); dev.classList.add('sw'); setTimeout(swap, 180); };
+  scr.forEach((b, k) => b.addEventListener('click', () => { if (dev.dataset.dragged) return; b.dataset.o === '0' ? go(i + 1) : go(k); }));
+  tabs.forEach((b, k) => b.addEventListener('click', () => go(k)));
+  apps.forEach((b, k) => b.addEventListener('click', () => setApp(k)));
+  back.addEventListener('click', () => go(i - 1)); next.addEventListener('click', () => go(i + 1));
+  proto.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft' && i) { go(i - 1); e.preventDefault(); } else return;
+    if (e.target.classList.contains('pt-scr')) scr.find(b => b.dataset.o === '0')?.focus({ preventScroll: true }); });
+  // swipe: a short flick counts (distance or speed); vertical scroll stays native (touch-action: pan-y)
+  let x0 = 0, t0 = 0, id = null;
+  dev.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || id !== null) return; id = e.pointerId; x0 = e.clientX; t0 = performance.now(); delete dev.dataset.dragged; });
+  const end = e => { if (e.pointerId !== id) return; const dx = e.clientX - x0, v = Math.abs(dx) / Math.max(1, performance.now() - t0); id = null;
+    if (Math.abs(dx) > 40 || (Math.abs(dx) > 12 && v > .4)) { dev.dataset.dragged = '1'; go(i + (dx < 0 ? 1 : -1)); setTimeout(() => delete dev.dataset.dragged, 60); } };
+  dev.addEventListener('pointerup', end); dev.addEventListener('pointercancel', () => { id = null; });
+  render(false);
+}
+
 // film: the screen rises and squares up, plays while in view, clips advance on their own
 const film = $('.c-film');
 if (film) {

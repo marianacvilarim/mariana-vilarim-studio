@@ -557,3 +557,57 @@
 /* phones: key-art cases swap to their tall mounted poster (poster.webp, 1260x1950) so the hero fills like Havan's */
 @media(max-width:700px){.c-pic[style*="--arm"]{--ar:var(--arm)!important}}
 .c-pic picture{display:contents}
+
+/* ==========================================================================
+   Prototype (Havan): two guided galleries you tap, swipe or arrow through.
+   Screens sit on four slots (data-o: -1 left, 0 focus, 1 right, 2 parked behind);
+   changing step only moves the slots, so a tap mid-move retargets instead of restarting.
+   ========================================================================== */
+.c-proto{padding:clamp(96px,12vw,160px) var(--g) clamp(72px,9vw,120px);overflow-x:clip}
+.pt-head{display:grid;gap:22px;justify-items:start;align-self:end}
+.pt-head .h2{font-size:clamp(48px,5.6vw,96px)}
+.c-proto .seg button{min-height:44px}
+.pt-stage{--pw:clamp(210px,min(18.5vw,30svh),268px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);grid-template-areas:'dev head' 'dev side';grid-template-rows:auto 1fr;gap:clamp(26px,3.4vw,44px) clamp(28px,5vw,80px)}
+.pt-head{grid-area:head}.pt-dev{grid-area:dev;align-self:center}.pt-side{grid-area:side;align-self:start}
+.pt-dev{position:relative;height:calc(var(--pw)*2.165 + 24px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pt-scr{position:absolute;left:50%;top:12px;width:var(--pw);aspect-ratio:230/498;padding:0;border:0;background:#0b3fa8;border-radius:16px;overflow:hidden;cursor:pointer;
+  box-shadow:0 34px 60px -28px rgba(0,0,0,.75),0 8px 18px -10px rgba(0,0,0,.5);
+  transform:translateX(-50%) scale(var(--s,1)) translateX(var(--x,0));opacity:var(--op,1);z-index:var(--z,1);
+  transition:transform .7s var(--ease),opacity .5s var(--ease),filter .25s ease}
+.pt-scr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pt-scr[data-o="0"]{--z:3}
+.pt-scr[data-o="1"]{--s:.8;--x:88%;--op:.42;--z:2}
+.pt-scr[data-o="-1"]{--s:.8;--x:-88%;--op:.42;--z:2}
+.pt-scr[data-o="2"]{--s:.62;--op:0;--z:1;pointer-events:none}
+.pt-scr:active{filter:brightness(.88)}
+@media(hover:hover) and (pointer:fine){.pt-scr[data-o="1"]:hover,.pt-scr[data-o="-1"]:hover{--op:.7}}
+.pt-scr:focus-visible{outline:2px solid var(--acc);outline-offset:5px}
+.pt-dev.sw .pt-scr{opacity:0;transition:opacity .18s ease}
+.pt-side{display:grid;gap:clamp(20px,2.6vw,30px)}
+.pt-copy{min-height:clamp(150px,13vw,190px)}
+.pt-n{display:block;font-size:13px;color:var(--acc);margin-bottom:14px}
+.pt-copy h3{font-family:var(--serif);font-weight:400;font-size:clamp(44px,4.6vw,76px);line-height:.95;letter-spacing:-.03em;margin:0 0 16px}
+.pt-copy p{margin:0;color:var(--mute);font-size:17px;max-width:34ch}
+.pt-copy.in h3,.pt-copy.in p{animation:pt-in .5s var(--ease) both}.pt-copy.in p{animation-delay:.06s}
+@keyframes pt-in{from{opacity:0;transform:translateY(10px)}}
+.pt-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pt-tabs button{font:500 13px/1 var(--sans);letter-spacing:.04em;color:var(--mute);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 16px 0 12px;display:inline-flex;align-items:center;gap:9px;transition:color .3s,background .3s,border-color .3s}
+.pt-tabs button b{font-weight:500;color:var(--dim)}
+.pt-tabs button[aria-pressed="true"]{color:var(--bg);background:var(--acc);border-color:var(--acc)}
+.pt-tabs button[aria-pressed="true"] b{color:var(--bg)}
+@media(hover:hover) and (pointer:fine){.pt-tabs button:hover{border-color:var(--ink);color:var(--ink)}.pt-tabs button[aria-pressed="true"]:hover{color:var(--bg)}}
+.pt-nav{display:flex;gap:10px}
+.pt-nav .pill{transition:background .25s,border-color .25s,color .25s,transform .16s var(--ease)}
+.pt-nav .pill:active{transform:scale(.97)}
+.pt-nav .pill:disabled{opacity:.35;pointer-events:none}
+.c-proto .note{color:var(--mute);font-size:13px;line-height:1.55;max-width:52ch;margin:0}
+.pt-store{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);white-space:nowrap}
+.pt-store:hover{text-decoration-color:var(--ink)}
+@media(max-width:899px){
+  .pt-stage{--pw:min(58vw,250px);grid-template-columns:1fr;grid-template-areas:'head' 'dev' 'side';gap:28px}
+  .pt-scr[data-o="1"]{--x:84%}.pt-scr[data-o="-1"]{--x:-84%}
+  .pt-copy{min-height:0}
+  .pt-nav .pill{flex:1;justify-content:center}
+  .pt-tabs{display:grid;grid-template-columns:repeat(4,1fr)}.pt-tabs button{justify-content:center;padding:0 6px}.pt-tabs button b{display:none}
+}
+.rm .pt-scr,.rm .pt-dev.sw .pt-scr{transition:none}.rm .pt-copy.in h3,.rm .pt-copy.in p{animation:none}
