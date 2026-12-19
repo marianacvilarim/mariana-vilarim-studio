@@ -32,7 +32,8 @@ MV.trackSections(['work', 'method', 'about', 'contact']);
 
 // ---------- films ----------
 const heroSeq = MV.Seq($('#heroCv'), 'hero', { d: 150, m: 75 });
-const methSeq = MV.Seq($('#methodCv'), 'method', 110, { set: 'd' });
+// the process film is a landscape frame at every width: phones get the 720px cut, wider screens the 1280px one
+const methSeq = MV.Seq($('#methodCv'), 'method', 110, { set: innerWidth < 900 ? 'm' : 'd' });
 
 // ---------- preloader: real progress = key frames decoded. Skipped when arriving from a case ----------
 let entered = false; const t0 = performance.now(), quick = MV.arrived;
@@ -41,14 +42,16 @@ heroSeq.onload = () => {
   const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);
   $('#preNum').textContent = Math.round(p * 100); $('#preRule').style.transform = `scaleX(${p})`;
   if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 700 - (performance.now() - t0))); }
+  // one film at a time: the process film waits until every hero frame is in (or the visitor scrolls near it)
+  if (heroSeq.loaded >= heroSeq.N) methSeq.start(4);
 };
 if (G && !quick) gsap.from('#pre .mid .ln>span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08 });
 heroSeq.start(8);
 setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : matchMedia('(pointer:coarse)').matches ? 5000 : 8000);
 
 function enter() {
-  document.body.classList.remove('lock'); methSeq.start(4);
-  if (!G) { $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); W.forEach(w => w.style.color = 'var(--ink)'); return; }
+  document.body.classList.remove('lock');
+  if (!G) { methSeq.start(4); $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); W.forEach(w => w.style.color = 'var(--ink)'); return; }
   const tl = gsap.timeline();
   const jump = () => { const t = location.hash && document.querySelector(location.hash); if (t) MV.lenis ? MV.lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); };
   if (quick) {
