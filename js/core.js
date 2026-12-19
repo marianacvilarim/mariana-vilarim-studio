@@ -180,6 +180,8 @@ if (G) {
     el.textContent = (el.dataset.prefix || '') + fmt(0);
     gsap.to(o, { v: to, duration: 2.2, ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
+  // fonts and images change heights after first layout: re-measure once each settles
+  document.fonts?.ready.then(() => ScrollTrigger.refresh());
   addEventListener('load', () => ScrollTrigger.refresh());
 } else {
   MV.reveals = MV.rise = MV.counters = () => {};

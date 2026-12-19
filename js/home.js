@@ -153,7 +153,10 @@ const lightAbout = p => {
 };
 W.forEach(w => w.style.transition = 'color .45s cubic-bezier(.16,1,.3,1)');
 mm.add('(min-width: 900px) and (min-height: 640px)', () => {
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, onUpdate: s => lightAbout(s.progress) } });
+  // refreshPriority (any value) makes ScrollTrigger sort every trigger into page order before each refresh.
+  // Without it, triggers below this pin that were created earlier (reveals, the contact title) or the pin
+  // re-created by matchMedia miss its 60% spacer and fire 540px early.
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, refreshPriority: 0, onUpdate: s => lightAbout(s.progress) } });
   tl.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'power2.inOut' }, 0)
     .fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
 });
