@@ -29,8 +29,9 @@ Order: 01 Havan · 02 IBM Design Toolkit · 03 Simular · 04 Pavilion · 05 IBM 
 - `img/q/` — design-question images, cropped from the project slides
 - `img/work/{dataviz,whitelabel,educme}/key.webp` — key-art covers for those three cases (cards, index, hero, next case). On desktop the hero poster carries the title, so the serif heading there is kept for screen readers only; their design-question image is the original product mockup (`cover.webp`)
 - `vid/` — demo films (H.264, no audio) with `.webp` posters
-- `img/work/{dataviz,whitelabel,educme}/poster.webp` — the key art mounted on a blurred copy of itself, used on the home cards and the projects index so the tall frames never crop the lettering
+- `img/work/{dataviz,whitelabel,educme}/poster.webp` — the key art mounted on a blurred copy of itself, used on the home cards and the projects index so the tall frames never crop the lettering, and as the phone hero on those three case pages
 - `img/work/dataviz/insights-grid.webp`, `img/work/educme/usability-grid.webp` — the slides' one-row strips rearranged into two rows so they fill their frames
+- `img/work/whitelabel/flow-map.webp` — the main flow of the White Label navigation map, cropped to fit the details frame
 - `vid/ibm-toolkit-tour.mp4` — from IBM-Toolkit-v2.mp4, the first IBM Design Toolkit tab (library, controls, contrast, type, icons)
 
 ## Sources and notes

@@ -214,7 +214,7 @@ document.fonts.ready.then(() => MV.lift()).then(() => {
 
 // ---------- hero: poster on the wall → full frame → tilt down the image ----------
 const pic = $('.c-pic');
-const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < 701, s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .13 : (vh - h * s0) / 2 }; };
+const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < 701, s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
 gsap.set(pic, { xPercent: -50 });
 const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
   onUpdate: s => { const p = s.progress, f = Math.round(p * 240);
