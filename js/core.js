@@ -118,10 +118,29 @@ MV.lift = () => new Promise(res => {
     .to($$('.veil-in > *', veil), { y: -20, autoAlpha: 0, duration: .3, stagger: .03, ease: 'power2.out' })
     .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.15');
 });
-addEventListener('pageshow', e => { if (e.persisted) { document.documentElement.classList.remove('veiled'); veil && window.gsap && gsap.set(veil, { clearProps: 'all' }); MV.lenis?.start(); } });
+// ---------- cover → case: the clicked cover grows into the case hero (cross-document view transition).
+// Only that one element morphs; the pages crossfade under it (css/core.css). Without support, or with
+// reduced motion, the veil plays as before. Every other navigation skips the transition.
+const VT = !rm && ('CSSViewTransitionRule' in window || 'PageSwapEvent' in window);
+let vtFrom = null;
+addEventListener('pageswap', e => {
+  if (!e.viewTransition) return;
+  if (vtFrom) vtFrom.style.viewTransitionName = 'mv-cover'; else e.viewTransition.skipTransition();
+});
+addEventListener('pageshow', e => {
+  if (vtFrom) { vtFrom.style.viewTransitionName = ''; vtFrom = null; }
+  if (e.persisted) { document.documentElement.classList.remove('veiled'); veil && window.gsap && gsap.set(veil, { clearProps: 'all' }); MV.lenis?.start(); }
+});
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-go]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-  e.preventDefault(); MV.go(a.getAttribute('href'), a.dataset.go, a.dataset.kicker || '');
+  e.preventDefault();
+  const href = a.getAttribute('href'), cover = VT && !/(^|\/)index\.html$/.test(href) && a.querySelector('img');
+  if (cover) {
+    vtFrom = cover.closest('.mg, .fr') || cover;
+    try { sessionStorage.setItem('mv-vt', '1'); } catch (x) {}
+    MV.lenis?.stop(); location.href = href; return;
+  }
+  MV.go(href, a.dataset.go, a.dataset.kicker || '');
 });
 
 // ---------- live readouts ----------

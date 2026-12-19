@@ -223,14 +223,18 @@ if (!G) {
 // ---------- arrival ----------
 const H1 = $$('.c-h .ln>span');
 gsap.set(H1, { yPercent: 110 });
+// Arriving through the cover morph (core.js), the cover is the lead: the title rises while it is still
+// settling, and the labels only fade in once it has landed. Otherwise the title leads.
+const vtIn = document.documentElement.classList.contains('vt-in');
 document.fonts.ready.then(() => MV.lift()).then(() => {
-  gsap.to(H1, { yPercent: 0, duration: 1.5, ease: 'expo.out', stagger: .1 });
-  gsap.from('.c-k, .c-meta > div, .c-stage .hud', { autoAlpha: 0, y: 16, duration: 1.1, ease: 'expo.out', stagger: .05, delay: .3 });
+  gsap.to(H1, { yPercent: 0, duration: vtIn ? 1.2 : 1.5, ease: 'expo.out', stagger: .1, delay: vtIn ? .25 : 0 });
+  gsap.from('.c-k, .c-meta > div, .c-stage .hud', vtIn ? { autoAlpha: 0, duration: .6, ease: 'power1.out', delay: .5 } : { autoAlpha: 0, y: 16, duration: 1.1, ease: 'expo.out', stagger: .05, delay: .3 });
 });
 
 // ---------- hero: poster on the wall → full frame → tilt down the image ----------
 const pic = $('.c-pic');
 const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < 701, s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
+pic.style.transform = ''; pic.style.borderRadius = ''; // the inline starter in the page hands over to GSAP
 gsap.set(pic, { xPercent: -50 });
 const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
   onUpdate: s => { const p = s.progress, f = Math.round(p * 240);

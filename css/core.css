@@ -136,6 +136,18 @@ sup{font-family:var(--sans);font-size:clamp(12px,1vw,15px);letter-spacing:0;vert
 .cur.view i{transform:scale(.3);opacity:0}.cur.view b{transform:scale(1);opacity:1}
 @media(hover:none),(pointer:coarse){.cur{display:none}}
 
+/* cover → case (js/core.js): only the cover morphs, the two pages crossfade beneath it.
+   The cover is the lead (700ms, drawer curve); the old page leaves fast, the new one fades in under the move */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.c-ghost{position:absolute;z-index:1;border-radius:10px;overflow:hidden;view-transition-name:mv-cover}.c-ghost picture{display:contents}.c-ghost img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}html:not(.vt-in) .c-ghost{display:none}.vt-in .c-pic{visibility:hidden}
+::view-transition-group(mv-cover){animation-duration:.7s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-image-pair(mv-cover){overflow:clip;border-radius:6px}
+/* default sizing on purpose: both snapshots are full width and anchored at the top, so the card's top crop lines up with the poster */
+::view-transition-old(mv-cover),::view-transition-new(mv-cover){animation-duration:.4s;animation-timing-function:ease}
+::view-transition-old(root){animation:vt-out .25s cubic-bezier(.23,1,.32,1) both}
+::view-transition-new(root){animation:vt-in .45s .1s cubic-bezier(.23,1,.32,1) both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+
 /* reduced motion */
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before,.cue::after{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
 .rm .grain,.rm .rec::before{animation:none}.rm .cur{display:none}

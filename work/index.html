@@ -12,7 +12,7 @@
 <meta property="og:image" content="../img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>try{if(sessionStorage.getItem('mv-veil'))document.documentElement.classList.add('veiled')}catch(e){}</script>
+<script>try{var s=sessionStorage,r=document.documentElement;if(s.getItem('mv-veil'))r.classList.add('veiled');if(s.getItem('mv-vt')){s.removeItem('mv-vt');r.classList.add('vt-in')}}catch(e){}addEventListener('pagereveal',function(e){var r=document.documentElement,v=e.viewTransition;if(!v)return r.classList.remove('vt-in');if(!r.classList.contains('vt-in'))return v.skipTransition();v.finished.finally(function(){r.classList.remove('vt-in')})})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">

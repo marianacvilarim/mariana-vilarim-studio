@@ -40,7 +40,7 @@ if (quick) $('#pre').style.display = 'none';
 heroSeq.onload = () => {
   const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);
   $('#preNum').textContent = Math.round(p * 100); $('#preRule').style.transform = `scaleX(${p})`;
-  if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 1600 - (performance.now() - t0))); }
+  if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 700 - (performance.now() - t0))); }
 };
 if (G && !quick) gsap.from('#pre .mid .ln>span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08 });
 heroSeq.start(8);
@@ -56,14 +56,17 @@ function enter() {
     if (scrollY < 40) tl.from('.ta .ln>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, .5).from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, .85);
     return;
   }
-  tl.to('#pre .mid .ln>span', { yPercent: -110, duration: .9, ease: 'expo.in', stagger: .06 })
-    .to('#pre .top, #pre .bot', { autoAlpha: 0, duration: .5 }, '<')
-    .to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut' }, '-=.2')
+  // One move, not a queue: the wipe uncovers a hero that is already in place.
+  // The panel carries its own content away (no separate fade, so no empty frame between them); the
+  // headline (lead) rises under the wipe's second half; intro (support) and chrome (decoration, fade
+  // only) land with it.
+  jump(); gsap.set('#pre', { pointerEvents: 'none' });
+  tl.to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: .9, ease: 'power3.inOut' }, 0)
+    .to('#pre .mid, #pre .top, #pre .bot', { y: () => -innerHeight * .06, duration: .9, ease: 'power3.inOut' }, 0)
     .set('#pre', { display: 'none' })
-    .call(jump)
-    .from('.ta .ln>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, '-=.7')
-    .from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, '<.35')
-    .from('.hud, .cue, .nav', { autoAlpha: 0, duration: 1.2 }, '<');
+    .from('.ta .ln>span', { y: i => innerHeight * (i ? .09 : .13), duration: 1.2, ease: 'expo.out', stagger: .09 }, .38)
+    .from('#intro', { autoAlpha: 0, y: 14, duration: .9, ease: 'expo.out' }, .62)
+    .from('.hud, .cue, .nav', { autoAlpha: 0, duration: .7, ease: 'power1.out' }, .62);
 }
 
 // ---------- index view: preview follows the pointer ----------

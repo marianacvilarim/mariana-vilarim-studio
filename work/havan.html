@@ -12,7 +12,7 @@
 <meta property="og:image" content="../img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<script>try{if(sessionStorage.getItem('mv-veil'))document.documentElement.classList.add('veiled')}catch(e){}</script>
+<script>try{var s=sessionStorage,r=document.documentElement;if(s.getItem('mv-veil'))r.classList.add('veiled');if(s.getItem('mv-vt')){s.removeItem('mv-vt');r.classList.add('vt-in')}}catch(e){}addEventListener('pagereveal',function(e){var r=document.documentElement,v=e.viewTransition;if(!v)return r.classList.remove('vt-in');if(!r.classList.contains('vt-in'))return v.skipTransition();v.finished.finally(function(){r.classList.remove('vt-in')})})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
     <div class="c-stage bars">
       <div class="c-amb" aria-hidden="true"><img src="../img/cover-havan.webp" alt=""></div>
       <div class="c-wall" aria-hidden="true"></div>
-      <div class="c-pic" style="--ar:0.500"><img src="../img/cover-havan.webp" alt="Havan Super App key visual"></div>
+      <div class="c-pic" style="--ar:0.500"><img src="../img/cover-havan.webp" alt="Havan Super App key visual"></div><script>(function(p){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;var v=innerHeight,h=p.offsetHeight,m=innerWidth<701,s=Math.min((m?.54:.72)*v/h,(m?.78:.62)*innerWidth/p.offsetWidth),y=m?v*.17:(v-h*s)/2;p.style.transform='translate(-50%,'+y+'px) scale('+s+')';p.style.borderRadius='10px';if(!document.documentElement.classList.contains('vt-in'))return;var g=document.createElement('div'),W=p.offsetWidth*s;g.className='c-ghost';g.setAttribute('aria-hidden','true');g.style.cssText='left:'+(innerWidth-W)/2+'px;top:'+y+'px;width:'+W+'px;height:'+h*s+'px';g.appendChild(p.firstElementChild.cloneNode(true));p.after(g)})(document.currentScript.previousElementSibling)</script>
       <div class="c-shade" aria-hidden="true"></div>
       <div class="c-k lbl up"><nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html" data-go="Mariana Vilarim" data-kicker="Index">Index</a></li><li><a href="index.html" data-go="All projects" data-kicker="Work">Work</a></li><li><span aria-current="page">Havan Super App</span></li></ol></nav><span class="hide-s">Case 01 / 07</span></div>
       <h1 class="c-h"><span class="ln"><span>Havan</span></span><span class="ln"><span>Super <em>App</em></span></span></h1>
