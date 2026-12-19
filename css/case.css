@@ -273,6 +273,8 @@
    Navigation: breadcrumb, chapter rail, prev / next, links, impact
    ========================================================================== */
 .c-k{align-items:center}
+/* the case number sits on the key art: a quiet backing keeps it legible on light art */
+.c-k>.hide-s{padding:5px 12px;border-radius:99px;background:rgba(7,11,20,.62);color:var(--ink)}
 .c-links{display:flex;flex-wrap:wrap;gap:10px}
 .c-links .pill{min-height:42px;font-size:13px}
 .c-links .pill span{transition:transform .35s var(--ease)}
