@@ -137,7 +137,7 @@ sup{font-family:var(--sans);font-size:clamp(12px,1vw,15px);letter-spacing:0;vert
 @media(hover:none),(pointer:coarse){.cur{display:none}}
 
 /* reduced motion */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before,.cue::after{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
 .rm .grain,.rm .rec::before{animation:none}.rm .cur{display:none}
 .rm .bars::before,.rm .bars::after{display:none}
 

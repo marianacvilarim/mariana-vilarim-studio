@@ -42,14 +42,29 @@ function compare(el, onUser) {
 const lit = $('.c-lit'), LW = lit ? MV.words(lit) : [];
 const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.5)') : ''; });
 
+// ---------- demo controls: wired with or without motion (reduced motion updates them instantly) ----------
+const ctl = {
+  bag() {
+    let bag = 1; const badges = $$('.badge');
+    $$('[data-add]').forEach(b => b.addEventListener('click', () => { bag++; badges.forEach(x => { x.textContent = bag; G && gsap.fromTo(x, { scale: 1.35 }, { scale: 1, duration: .32, ease: 'expo.out', overwrite: true }); }); }));
+  },
+  toggles() { $$('.tg button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'))); },
+  swatches(onUser) {
+    const sws = $$('.sws button'), name = $('.cur-f'), img = $('.sframe .b img'); let cur = -1;
+    const pick = i => { if (i === cur) return; cur = i; const b = sws[i]; sws.forEach(x => x.setAttribute('aria-pressed', x === b)); img.style.filter = b.dataset.f; if (name) name.textContent = b.dataset.n; };
+    sws.forEach((b, i) => b.addEventListener('click', () => { onUser?.(); pick(i); }));
+    pick(0); return pick;
+  },
+  passes(c) { $$('.seg button').forEach(b => b.addEventListener('click', () => { $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.a img', c).src = b.dataset.src; $('.la', c).textContent = b.textContent; })); }
+};
+
 // ---------- scenes ----------
 const S = {};
 
 // Havan: one phone, four moments. Screens hold, then slide; the phone turns through the scroll
 S.havan = () => {
   const strip = $('.strip'), rig = $('.rig'), phone = $('.phone'), floats = $$('.float'), done = $('.done'), check = $('.done path');
-  let bag = 1; const badges = $$('.badge');
-  $$('[data-add]').forEach(b => b.addEventListener('click', () => { bag++; badges.forEach(x => { x.textContent = bag; G && gsap.fromTo(x, { scale: 1.6 }, { scale: 1, duration: .6, ease: 'back.out(3)' }); }); }));
+  ctl.bag();
   if (G && fine) {
     const qx = gsap.quickTo(phone, 'rotationY', { duration: 1, ease: 'expo.out' }), qy = gsap.quickTo(phone, 'rotationX', { duration: 1, ease: 'expo.out' });
     $('.hv .vis').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 14); qy(-((e.clientY - r.top) / r.height - .5) * 10); });
@@ -75,7 +90,7 @@ S.ibm = () => {
   svg.innerHTML = paths.map(p => `<path pathLength="1" d="${p}"/>`).join('');
   const P = $$('path', svg), shapes = $$('.shape'), cps = $$('.cp'), tok = $('.tokens'), toks = $$('.tok');
   P.forEach(p => { p.style.strokeDasharray = 1; });
-  $$('.tg button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true')));
+  ctl.toggles();
   return p => {
     P.forEach((el, k) => el.style.strokeDashoffset = 1 - smooth(range(p, k * .007, .12 + k * .007)));
     const dim = 1 - .7 * range(p, .5, .58);
@@ -89,10 +104,8 @@ S.ibm = () => {
 // Simular: scan the store, choose a finish, see it in place, compare
 S.simular = () => {
   const fr = $('.sframe'), scan = $('.scan'), bxs = $$('.bx'), sws = $$('.sws button'), name = $('.cur-f'), hdl = $('.sframe .hdl'), img = $('.sframe .b img'), placed = $('#placed'), labs = $$('.sframe .la, .sframe .lb');
-  let user = false, cur = -1;
-  const pick = i => { if (i === cur) return; cur = i; const b = sws[i]; sws.forEach(x => x.setAttribute('aria-pressed', x === b)); img.style.filter = b.dataset.f; if (name) name.textContent = b.dataset.n; };
-  sws.forEach((b, i) => b.addEventListener('click', () => { user = true; pick(i); }));
-  pick(0);
+  let user = false;
+  const pick = ctl.swatches(() => { user = true; });
   const setSplit = compare(fr);
   return p => {
     const sp = range(p, .02, .22); scan.style.transform = `translateY(${sp * fr.clientHeight}px)`; scan.style.opacity = sp > 0 && sp < 1 ? 1 : 0;
@@ -198,7 +211,10 @@ if (!G) {
   LW.forEach(w => w.style.color = 'var(--ink)');
   if (scene === 'pavilion') { const s = MV.Seq($('#pvCv'), 'hero', { d: 150, m: 75 }, { base: '../' }); s.start(2); s.draw(149); }
   if (scene === 'simular') compare($('.sframe'));
-  $$('.c-cmp .cmp').forEach(c => compare(c));
+  $$('.c-cmp .cmp').forEach(c => { compare(c); ctl.passes(c); });
+  if (scene === 'havan') ctl.bag();
+  if (scene === 'ibm') ctl.toggles();
+  if (scene === 'simular') ctl.swatches();
   if (['whitelabel', 'educme', 'dataviz'].includes(scene)) S[scene]()(1);
   MV.lift();
   return;
@@ -277,7 +293,7 @@ $$('.hstep').forEach(st => gsap.fromTo($('.bar', st), { scaleX: 0 }, { scaleX: 1
 $$('.c-cmp .cmp').forEach(c => {
   const set = compare(c);
   gsap.fromTo({ v: 0 }, { v: 0 }, { v: 50, ease: 'none', scrollTrigger: { trigger: c, start: 'top 85%', end: 'top 35%', scrub: true }, onUpdate: function () { if (!c.dataset.user) set(this.targets()[0].v); } });
-  $$('.seg button').forEach(b => b.addEventListener('click', () => { $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('.a img', c).src = b.dataset.src; $('.la', c).textContent = b.textContent; }));
+  ctl.passes(c);
 });
 
 // ---------- contact monogram ----------
