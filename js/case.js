@@ -361,7 +361,7 @@ if (proto) {
   };
   const go = k => { const n = N(), t = ((k % n) + n) % n; if (t === i) return; i = t; render(); };
   const setApp = k => { if (k === app) return; app = k; i = 0; apps.forEach((b, j) => b.setAttribute('aria-pressed', j === k));
-    const swap = () => { const A = D[app]; scr.forEach((b, j) => { const st = A.steps[j], im = $('img', b); im.src = st.src; im.alt = `${A.name} App Store preview: ${st.tab}`; b.setAttribute('aria-label', st.tab); });
+    const swap = () => { const A = D[app]; scr.forEach((b, j) => { const st = A.steps[j], im = $('img', b); im.srcset = st.set; im.src = st.src; im.alt = `${A.name} App Store preview: ${st.tab}`; b.setAttribute('aria-label', st.tab); });
       tabs.forEach((b, j) => b.lastChild.textContent = A.steps[j].tab); store.href = A.store; store.firstChild.textContent = `${A.name} on the App Store `; render(); requestAnimationFrame(() => dev.classList.remove('sw')); };
     if (rm) return swap(); dev.classList.add('sw'); setTimeout(swap, 180); };
   scr.forEach((b, k) => b.addEventListener('click', () => { if (dev.dataset.dragged) return; b.dataset.o === '0' ? go(i + 1) : go(k); }));
