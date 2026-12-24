@@ -24,7 +24,7 @@ Tokens are CSS custom properties. There is no token file and no transform step.
 --ink:#f4efe6; --mute:#98a0ad; --dim:rgba(244,239,230,.32); /* text */
 --acc:#c4a574;                                        /* accent, overridden per case */
 --line:rgba(244,239,230,.13);                         /* hairlines */
---serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+--serif:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
 --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
 --g:max(4.5vw,18px);                                  /* page gutter */
 --ease:cubic-bezier(.16,1,.3,1); --ease-soft:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
@@ -33,7 +33,7 @@ Tokens are CSS custom properties. There is no token file and no transform step.
 `css/cinema.css`, `:root`:
 
 ```css
---disp:"Bricolage Grotesque",Manrope,system-ui,sans-serif; /* poster type */
+--disp:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif; /* poster type */
 --eo:cubic-bezier(.23,1,.32,1);   /* UI ease-out, use for new interactions */
 --eio:cubic-bezier(.77,0,.175,1); /* on-screen movement */
 ```
@@ -46,9 +46,9 @@ Tokens are CSS custom properties. There is no token file and no transform step.
 
 | Role | Treatment |
 | --- | --- |
-| Poster headline | `--disp`, weight 800, `font-stretch:75%`, uppercase |
-| Counterpoint inside a headline | `<em>`: `--serif` italic, sentence case |
-| Editorial statement, sub-heads | `--serif` 400 |
+| Poster headline | `--disp`, weight 200, uppercase |
+| Counterpoint inside a headline | `<em>`: weight 200, upright, sentence case |
+| Editorial statement, sub-heads | `--serif` (now Manrope) 200, or 300 below 34px |
 | Body, UI | `--sans` 300 to 600, 16px / 1.6 |
 | Small label | `.lbl` (13px, `--mute`); `.lbl.up` for the tracked uppercase variant |
 

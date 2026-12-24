@@ -2,9 +2,9 @@
 /* preloader */
 .pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;grid-template-rows:auto 1fr auto;padding:22px var(--g)}
 .pre .top{display:flex;justify-content:space-between;gap:16px}
-.pre .mid{align-self:center;justify-self:center;text-align:center;font-family:var(--serif);font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em}
+.pre .mid{align-self:center;justify-self:center;text-align:center;font-family:var(--serif);font-size:clamp(30px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:300;font-style:normal}
 .pre .bot{display:flex;align-items:end;justify-content:space-between;gap:16px}
-.pre .num{font-family:var(--serif);font-size:clamp(88px,16vw,220px);line-height:.8;letter-spacing:-.03em}
+.pre .num{font-family:var(--serif);font-size:clamp(88px,16vw,220px);line-height:.8;letter-spacing:-.03em;font-weight:200;font-style:normal}
 .pre .rule{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
 /* hero */
 /* hero pin: 380svh total (≈280svh of film). CSS sticky, not a JS pin, so touch scroll is never captured */
@@ -14,10 +14,10 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,14,.55),rgba(4,7,14,0) 55%),linear-gradient(rgba(4,7,14,0) 52%,rgba(4,7,14,.82))}
 .layer{position:absolute;z-index:4;left:var(--g);right:var(--g);pointer-events:none}
 .ta{top:17svh}
-.big{font-family:var(--serif);font-size:clamp(68px,14vw,232px);line-height:.88;letter-spacing:-.03em}
+.big{font-family:var(--serif);font-size:clamp(68px,14vw,232px);line-height:.88;letter-spacing:-.03em;font-weight:200;font-style:normal}
 .layer .big,.tb{text-shadow:0 2px 30px rgba(4,7,14,.55)}
 .ta .rmo{display:none}
-.tb{bottom:19svh;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.6vw,52px);line-height:1.1;letter-spacing:-.02em}
+.tb{bottom:19svh;text-align:center;font-family:var(--serif);font-size:clamp(30px,3.6vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:300;font-style:normal}
 .tb>div{position:absolute;inset:auto 0 0}
 .tc{bottom:14svh}
 .td{bottom:clamp(60px,10svh,100px);display:grid;gap:22px}
@@ -115,10 +115,10 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ag .ph{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--bg2)}
 .ag .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ag .tx{display:grid;gap:22px;align-content:center}
-.lit{font-family:var(--serif);font-size:clamp(40px,5.2vw,84px);line-height:1.02;letter-spacing:-.025em;max-width:16ch}
+.lit{font-family:var(--serif);font-size:clamp(40px,5.2vw,84px);line-height:1.02;letter-spacing:-.025em;max-width:16ch;font-weight:200;font-style:normal}
 /* about statement: words sit dim; scrub raises plain words to .45 and the keywords to full ink */
 .lit .w{color:rgba(244,239,230,.16)}
-.lit .w.kw{font-style:italic}
+.lit .w.kw{font-weight:400}
 .loc{font-size:17px;color:#d9d5cd}
 .bio{font-size:16px;color:var(--mute);max-width:44ch}
 .bio .kw{color:var(--mute);font-weight:500}.bio .kw.is-lit{color:var(--ink)}
@@ -138,7 +138,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(hover:none),(pointer:coarse){.peek{display:none}}
 /* about: three numbers from the work */
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px;margin-top:6px}
-.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.02em;color:var(--ink)}
+.stats b{display:block;font-family:var(--serif);font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-weight:200;font-style:normal}
 .stats span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
 .facts{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;color:var(--mute)}
 .facts b{font-weight:500;color:#d9d5cd}
@@ -147,7 +147,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wcard.all .zm{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
 .wcard.all .zm img{position:relative;inset:auto;filter:grayscale(.6) brightness(.45)}
 .wcard.all .allt{position:absolute;inset:0;z-index:3;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:16px}
-.wcard.all .allt b{font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.6vw,64px);line-height:.9;letter-spacing:-.03em}
+.wcard.all .allt b{font-family:var(--serif);font-size:clamp(40px,3.6vw,64px);line-height:.9;letter-spacing:-.03em;font-weight:200;font-style:normal}
 .wcard.all .allt span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .wcard.all:hover .allt b em{color:var(--acc)}
 
@@ -164,7 +164,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the wall: a sideways walk driven by scroll (js/home.js adds .reel on wide, tall screens) */
 .work.reel{padding-block:0;overflow-x:clip}
 .work.reel>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;--fh:min(calc(100svh - 400px),600px)}
-.work.reel .whd .h2{font-size:min(13vw,17svh,220px)}
+.work.reel .whd .h2{font-size:min(9.4vw,14svh,160px)}
 .work.reel .whd{margin-bottom:28px}
 .work.reel .wgrid{display:flex;align-items:flex-start;gap:clamp(20px,2.4vw,36px);width:max-content;margin-top:0}
 .work.reel .wcard{width:max(calc(var(--fh)*.68 + 20px),280px);flex:none}
@@ -186,7 +186,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .imm.lens .imm-ring{opacity:1}
 .imm-door::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,7,14,.82));pointer-events:none}
 .imm-tx{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(32px,7vh,80px);display:grid;justify-items:start;gap:14px;text-shadow:0 2px 24px rgba(4,7,14,.7)}
-.imm-tx h2{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.035em}
+.imm-tx h2{font-family:var(--serif);font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.035em;font-weight:200;font-style:normal}
 .imm-tx p{color:var(--ink);font-size:clamp(15px,1.3vw,18px)}
 
 /* step inside: the drawing around the doorway, and a marker above each screen on the wall */

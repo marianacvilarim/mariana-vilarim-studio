@@ -30,7 +30,7 @@
 .w-row a{display:grid;grid-template-columns:54px minmax(0,1fr) 28px;gap:6px 14px;align-items:baseline;padding:clamp(26px,4.4svh,44px) 0;opacity:.44;transition:opacity .6s var(--ease)}
 .w-row.on a,.w-row a:focus-visible{opacity:1}
 .w-row .n{font-size:13px;color:var(--mute);letter-spacing:.08em}
-.w-t{font-family:var(--serif);font-size:clamp(42px,5.4vw,96px);line-height:.94;letter-spacing:-.03em;transition:transform .3s var(--eo,cubic-bezier(.23,1,.32,1)),color .25s}
+.w-t{font-family:var(--serif);font-size:clamp(42px,5.4vw,96px);line-height:.94;letter-spacing:-.03em;transition:transform .3s var(--eo,cubic-bezier(.23,1,.32,1)),color .25s;font-weight:200;font-style:normal}
 
 .w-row.on .w-t em{color:var(--acc)}
 .w-k2,.w-d,.w-r{grid-column:2;font-size:15px;color:var(--mute)}
