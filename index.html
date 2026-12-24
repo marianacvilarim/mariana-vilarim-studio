@@ -9,17 +9,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mariana Vilarim Studio — From interfaces to interiors">
 <meta property="og:description" content="Product designer with a background in architecture. Digital products, design systems, 3D rendering and motion.">
-<meta property="og:image" content="img/og.jpg">
+<meta property="og:image" content="https://marianacvilarim.github.io/mariana-vilarim-studio/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>try{if(sessionStorage.getItem('mv-veil'))document.documentElement.classList.add('veiled')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="seq/hero/d/000.webp" media="(min-aspect-ratio: 4/5)">
 <link rel="preload" as="image" href="seq/hero/m/000.webp" media="(max-aspect-ratio: 4/5)">
 <link rel="stylesheet" href="css/core.css">
 <link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/cinema.css">
 </head>
 <body class="lock">
 <a class="skip" href="#work">Skip to work</a>
@@ -50,15 +51,16 @@
   <section class="hero" id="hero">
     <h1 class="sr">Mariana Vilarim — from interfaces to interiors. Product designer with a background in architecture.</h1>
     <div class="stage bars" id="stage">
-      <canvas class="seq" id="heroCv" aria-hidden="true"></canvas>
+      <div class="cam"><canvas class="seq" id="heroCv" aria-hidden="true"></canvas></div>
+      <div class="flare" aria-hidden="true"></div>
       <div class="shade"></div>
       <div class="layer ta" aria-hidden="true">
-        <div class="big"><span class="ln"><span>From</span></span><span class="ln"><span>interfaces</span></span><span class="ln rmo"><span>to <em>interiors.</em></span></span></div>
+        <div class="big"><span class="ln kick"><span><em>From</em></span></span><span class="ln mega"><span>Interfaces</span></span><span class="ln rmo"><span>to <em>interiors.</em></span></span></div>
       </div>
       <div class="layer tb" aria-hidden="true">
         <div id="sub1"><span class="ln"><span>The work lives on the <em>wall.</em></span></span></div>
       </div>
-      <div class="layer tc" aria-hidden="true"><div class="big"><span class="ln"><span>to</span></span><span class="ln"><span><em>interiors.</em></span></span></div></div>
+      <div class="layer tc" aria-hidden="true"><div class="big"><span class="ln kick"><span><em>to</em></span></span><span class="ln mega"><span>Interiors</span></span></div></div>
       <div class="layer td" id="intro">
         <p>Product designer with a background in architecture.</p>
         <div class="acts"><a class="ul" href="#work">View work ↓</a><a class="play" href="work/pavilion.html" data-go="Pavilion Study" data-kicker="Case 04 / 07"><i><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 10 6 0 12z"/></svg></i>Pavilion Study</a></div>
@@ -66,6 +68,13 @@
       <div class="cue" aria-hidden="true">Scroll</div>
       <div class="hud" aria-hidden="true"><span class="tnum rec" id="tc">00:00:00:00</span><div class="bar" id="hbarWrap"><i id="hbar"></i></div><span id="hlabel">Outside</span></div>
     </div>
+  </section>
+
+  <!-- what the work is made of -->
+  <section class="kin" aria-label="What I do">
+    <div class="kin-row "><span class="t">Product design</span><a class="kin-pill" href="work/havan.html" data-go="Havan Super App" data-kicker="Work" data-cursor="View" aria-label="Havan Super App"><img src="img/cover-havan.webp" alt="" loading="lazy" style="object-position:50% 46%"></a><span class="t">Design systems</span><a class="kin-pill" href="work/ibm.html" data-go="IBM Design Toolkit" data-kicker="Work" data-cursor="View" aria-label="IBM Design Toolkit"><img src="img/cover-ibm.webp" alt="" loading="lazy" style="object-position:50% 60%"></a><span class="t" aria-hidden="true">Product design</span><a class="kin-pill" href="work/havan.html" data-go="Havan Super App" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/cover-havan.webp" alt="" loading="lazy" style="object-position:50% 46%"></a><span class="t" aria-hidden="true">Design systems</span><a class="kin-pill" href="work/ibm.html" data-go="IBM Design Toolkit" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/cover-ibm.webp" alt="" loading="lazy" style="object-position:50% 60%"></a></div>
+    <div class="kin-row serif"><span class="t">research</span><a class="kin-pill" href="work/educme.html" data-go="Educme" data-kicker="Work" data-cursor="View" aria-label="Educme"><img src="img/work/educme/key.webp" alt="" loading="lazy" style="object-position:70% 40%"></a><span class="t">prototyping</span><a class="kin-pill" href="work/white-label.html" data-go="White Label" data-kicker="Work" data-cursor="View" aria-label="White Label"><img src="img/work/whitelabel/key.webp" alt="" loading="lazy" style="object-position:50% 50%"></a><span class="t" aria-hidden="true">research</span><a class="kin-pill" href="work/educme.html" data-go="Educme" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/work/educme/key.webp" alt="" loading="lazy" style="object-position:70% 40%"></a><span class="t" aria-hidden="true">prototyping</span><a class="kin-pill" href="work/white-label.html" data-go="White Label" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/work/whitelabel/key.webp" alt="" loading="lazy" style="object-position:50% 50%"></a></div>
+    <div class="kin-row line"><span class="t">3D rendering</span><a class="kin-pill" href="work/pavilion.html" data-go="Pavilion Study" data-kicker="Work" data-cursor="View" aria-label="Pavilion Study"><img src="img/cover-pavilion.webp" alt="" loading="lazy" style="object-position:50% 62%"></a><span class="t">Motion</span><a class="kin-pill" href="work/simular.html" data-go="Simular Smart Store" data-kicker="Work" data-cursor="View" aria-label="Simular Smart Store"><img src="img/cover-simular.webp" alt="" loading="lazy" style="object-position:50% 68%"></a><span class="t" aria-hidden="true">3D rendering</span><a class="kin-pill" href="work/pavilion.html" data-go="Pavilion Study" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/cover-pavilion.webp" alt="" loading="lazy" style="object-position:50% 62%"></a><span class="t" aria-hidden="true">Motion</span><a class="kin-pill" href="work/simular.html" data-go="Simular Smart Store" data-kicker="Work" data-cursor="View" aria-hidden="true" tabindex="-1"><img src="img/cover-simular.webp" alt="" loading="lazy" style="object-position:50% 68%"></a></div>
   </section>
 
   <!-- Chapter 2: selected work -->
@@ -137,5 +146,6 @@
 <script src="js/core.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/home.js"></script>
+<script src="js/cinema.js"></script>
 </body>
 </html>

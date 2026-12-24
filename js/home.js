@@ -56,7 +56,7 @@ function enter() {
   const jump = () => { const t = location.hash && document.querySelector(location.hash); if (t) MV.lenis ? MV.lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); };
   if (quick) {
     jump(); MV.lift(); tl.set('#pre', { display: 'none' }, 0);
-    if (scrollY < 40) tl.from('.ta .ln>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, .5).from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, .85);
+    if (scrollY < 40) tl.from('.ta .ln:not(.mega)>span', { y: () => innerHeight * .22, duration: 1.6, ease: 'expo.out', stagger: .1 }, .5).from('#intro', { autoAlpha: 0, y: 24, duration: 1.2, ease: 'expo.out' }, .85);
     return;
   }
   // One move, not a queue: the wipe uncovers a hero that is already in place.
@@ -67,7 +67,7 @@ function enter() {
   tl.to('#pre', { clipPath: 'inset(0 0 100% 0)', duration: .9, ease: 'power3.inOut' }, 0)
     .to('#pre .mid, #pre .top, #pre .bot', { y: () => -innerHeight * .06, duration: .9, ease: 'power3.inOut' }, 0)
     .set('#pre', { display: 'none' })
-    .from('.ta .ln>span', { y: i => innerHeight * (i ? .09 : .13), duration: 1.2, ease: 'expo.out', stagger: .09 }, .38)
+    .from('.ta .ln:not(.mega)>span', { y: i => innerHeight * (i ? .09 : .13), duration: 1.2, ease: 'expo.out', stagger: .09 }, .38)
     .from('#intro', { autoAlpha: 0, y: 14, duration: .9, ease: 'expo.out' }, .62)
     .from('.hud, .cue, .nav', { autoAlpha: 0, duration: .7, ease: 'power1.out' }, .62);
 }

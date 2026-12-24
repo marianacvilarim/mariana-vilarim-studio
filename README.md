@@ -34,6 +34,11 @@ Order: 01 Havan · 02 IBM Design Toolkit · 03 Simular · 04 Pavilion · 05 IBM 
 - `img/work/whitelabel/flow-map.webp` — the main flow of the White Label navigation map, cropped to fit the details frame
 - `vid/ibm-toolkit-tour.mp4` — from IBM-Toolkit-v2.mp4, the first IBM Design Toolkit tab (library, controls, contrast, type, icons)
 
+## Cinema layer
+`css/cinema.css` and `js/cinema.js` load last on every page: poster type (Bricolage Grotesque condensed against Instrument Serif), the hero title sequence, the kinetic band on the home page, card tilt, and on each case a sampled colour palette, running title, poster annotations and the zoom viewer.
+
+**Commentary** shown in the viewer and beside the hero poster is in the `NOTES` and `ANNO` objects in `js/cinema.js`. It was drafted from what is visible in each image; edit it in your own voice.
+
 ## Sources and notes
 Copy and metrics come from the published cases at marianavilarim-portfolio.com, without independent validation. Workflow diagrams are editorial reconstructions. The Havan illustration was AI-generated. Havan films are guided galleries of Havan's App Store images, not recordings of the installed app. IBM and White Label films are conceptual reconstructions with sample data, because the original Adobe XD and Figma prototypes could not be played.
 
@@ -41,8 +46,7 @@ Copy and metrics come from the published cases at marianavilarim-portfolio.com, 
 - GitHub Pages: live at https://marianacvilarim.github.io/mariana-vilarim-studio/ (published from the `main` branch root).
 - Netlify: drag this folder onto app.netlify.com/drop (or connect a repo, publish directory = this folder).
 - Vercel: `vercel deploy` from this folder, or drag it into vercel.com/new.
-- After deploy, change the `og:image` meta in each page to the full URL
-  (e.g. `https://your-domain/img/og.jpg`) so link previews show the image.
+- `og:image` points at the GitHub Pages URL; change it if you move to another domain.
 
 ## Run locally
     python3 -m http.server 8000
