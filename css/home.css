@@ -26,7 +26,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .play{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:500}
 .play i{width:38px;height:38px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;transition:background .25s,color .25s}
 .play i svg{width:10px;height:12px;margin-left:2px;fill:currentColor}
-.play:hover i{background:var(--ink);color:var(--bg)}
+@media(hover:hover) and (pointer:fine){.play:hover i{background:var(--ink);color:var(--bg)}}
 .cue{position:absolute;z-index:5;right:var(--g);top:50%;writing-mode:vertical-rl;font-size:12px;color:var(--mute);display:flex;align-items:center;gap:12px}
 .cue::after{content:"";width:1px;height:56px;background:linear-gradient(var(--ink),transparent);animation:cue 2.2s var(--ease) infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -37,7 +37,8 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vt{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mute)}
 .vt button{display:inline-flex;align-items:center;gap:8px;padding:8px 0;transition:color .25s}
 .vt button svg{width:14px;height:14px;fill:currentColor}
-.vt button[aria-pressed=true],.vt button:hover{color:var(--ink)}
+.vt button[aria-pressed=true]{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.vt button:hover{color:var(--ink)}}
 .vt .sep{width:1px;height:16px;background:var(--line)}
 .wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
 /* the whole card is the link: frame + caption + padding, one large hit area */
@@ -53,7 +54,8 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cap .k{font-size:14px;color:var(--mute)}
 .cap::after,.wrow::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--line)}
 .wcard:focus-visible .zm{transform:scale(1.03)}
-.wcard:hover .fr::after,.wcard:focus-visible .fr::after{opacity:1}
+.wcard:focus-visible .fr::after{opacity:1}
+@media(hover:hover) and (pointer:fine){.wcard:hover .fr::after{opacity:1}}
 .wcard:focus-visible .cap h3,.wrow:focus-visible h3{color:var(--acc);transform:translateY(-8px)}
 
 @media(hover:hover){.wgrid:hover .wcard:not(:hover) .fr::after{opacity:.55}}
@@ -149,7 +151,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wcard.all .allt{position:absolute;inset:0;z-index:3;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:16px}
 .wcard.all .allt b{font-family:var(--serif);font-size:clamp(40px,3.6vw,64px);line-height:.9;letter-spacing:-.03em;font-weight:200;font-style:normal}
 .wcard.all .allt span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
-.wcard.all:hover .allt b em{color:var(--acc)}
+@media(hover:hover) and (pointer:fine){.wcard.all:hover .allt b em{color:var(--acc)}}
 
 @media(hover:hover) and (pointer:fine){/* accent 2 of 3: project hover. scale 1.03 + dark overlay + title rises 8px in the accent */
 .wcard:hover .zm{transform:scale(1.03)}.wcard:hover .cap h3,.wrow:hover h3{color:var(--acc);transform:translateY(-8px)}.wcard:hover .ar,.wrow:hover .ar{transform:translate(3px,-3px)}}

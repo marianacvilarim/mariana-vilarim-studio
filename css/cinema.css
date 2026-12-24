@@ -107,7 +107,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 @media(max-width:899px){.c-shot:has(img[src*="cover-"]){width:78vw}}
 .zoomable{cursor:zoom-in}
 .zchip{position:absolute;z-index:3;right:12px;bottom:12px;min-height:36px;padding:0 14px;border-radius:99px;background:rgba(4,7,14,.66);color:#f4efe6;font-size:12px;display:inline-flex;align-items:center;gap:8px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:scale .16s var(--eo),background .2s ease}
-.zchip:hover{background:rgba(4,7,14,.9)}
+@media(hover:hover) and (pointer:fine){.zchip:hover{background:rgba(4,7,14,.9)}}
 .zchip:active{scale:.97}
 .zchip b{font-weight:600;color:var(--acc)}
 @media(pointer:coarse){.zchip{min-height:44px}}
@@ -123,7 +123,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 .vw-top p b{color:var(--ink);font-weight:500;margin-right:10px}
 .vw-btns{display:flex;gap:6px;flex:none}
 .vw button.k{min-width:44px;height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);font-size:13px;transition:scale .16s var(--eo),background .2s ease,border-color .2s ease}
-.vw button.k:hover{border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.vw button.k:hover{border-color:var(--ink)}}
 .vw button.k:active{scale:.97}
 .vw button.k[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .vw button.k:disabled{opacity:.3}
@@ -143,7 +143,8 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 .vw-notes li button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;width:100%;text-align:left;padding:14px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--mute);transition:color .2s ease}
 .vw-notes li button b{display:block;color:var(--ink);font-weight:500}
 .vw-notes li button i{font-style:normal;color:var(--acc)}
-.vw-notes li button:hover,.vw-notes li button.on{color:var(--ink)}
+.vw-notes li button.on{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.vw-notes li button:hover{color:var(--ink)}}
 .vw-bot p{font-size:13px;color:var(--mute);text-align:center;flex:1}
 @media(max-width:899px){
   .vw-mid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
