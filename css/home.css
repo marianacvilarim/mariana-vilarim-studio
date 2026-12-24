@@ -76,7 +76,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:899px){.wgrid{grid-template-columns:1fr;gap:40px}.wcard .fr{aspect-ratio:4/3.4}}
 
 /* process: numbered steps beside the framed film */
-.method{position:relative;height:480svh}
+.method{position:relative;height:340svh}
 .mstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.45fr);gap:clamp(32px,5vw,80px);align-items:center;padding:84px var(--g) 36px;background:var(--bg);overflow:hidden}
 .mcol{display:grid;align-content:center}
 .mcount{display:flex;align-items:baseline;gap:10px;margin-top:clamp(18px,2.4vw,30px);color:var(--mute);font-size:13px}
@@ -104,7 +104,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mframe .vig{position:absolute;inset:0;background:linear-gradient(rgba(4,7,14,0) 60%,rgba(4,7,14,.7));pointer-events:none}
 .mtag{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink)}
 @media(max-width:899px){
-  .method{height:320svh}
+  .method{height:260svh}
   .mstage{grid-template-columns:1fr;align-content:start;align-items:start;gap:0;padding:66px var(--g) 16px}
   .mcol{display:contents}
   .mcol .h2{order:0}.mframe{order:1;height:27svh;margin-top:14px}.mcount{order:2;margin-top:12px}.mcount b{font-size:40px}.plist{order:3;margin-top:10px}
@@ -182,11 +182,12 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .imm.live{height:190svh}
 .imm.live .imm-st{position:sticky;top:0}
 .imm-door{position:absolute;inset:0;overflow:hidden}
+.imm-pic{position:absolute;inset:0}
 .imm-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
 .imm-lines{clip-path:circle(0px at 50% 50%)}
 .imm-ring{position:absolute;left:0;top:0;width:0;height:0;border:1px solid rgba(236,231,221,.7);border-radius:50%;opacity:0;pointer-events:none}
 .imm.lens .imm-ring{opacity:1}
-.imm-door::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,7,14,.82));pointer-events:none}
+.imm-door::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(4,7,14,.82));opacity:var(--shade,1);pointer-events:none}
 .imm-tx{position:absolute;z-index:2;left:var(--g);right:var(--g);bottom:clamp(32px,7vh,80px);display:grid;justify-items:start;gap:14px;text-shadow:0 2px 24px rgba(4,7,14,.7)}
 .imm-tx h2{font-family:var(--serif);font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.035em;font-weight:200;font-style:normal}
 .imm-tx p{color:var(--ink);font-size:clamp(15px,1.3vw,18px)}
@@ -203,3 +204,24 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .imm-pin:focus-visible span{border-color:var(--acc);color:var(--acc)}
 .imm-pin:active span{transform:scale(.97)}
 @media(hover:hover) and (pointer:fine){.imm-pin:hover span{border-color:var(--acc);color:var(--acc)}}
+
+/* ---- story: how one section hands over to the next ---- */
+.mfrom{display:none}
+/* step inside -> process: the process stage takes over at the exact moment the drawing has landed in its frame */
+.imm.live.join{height:230svh}
+.method.join{margin-top:-100svh;pointer-events:none;scroll-margin-top:-72px}
+.method.join .mstage{visibility:hidden}
+.method.join.here .mstage{visibility:visible;pointer-events:auto}
+.method.join .mfrom{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.method.join .mcol,.method.join .mtag{opacity:0;transition:opacity .4s cubic-bezier(.23,1,.32,1)}
+.method.join.here .mcol,.method.join.here .mtag{opacity:1}
+/* hero -> words: the band slides over the hero as it falls back */
+.kin{z-index:1;background:var(--bg)}
+.imm.join{pointer-events:none}
+.imm.join .imm-door,.imm.join .imm-pins a,.imm.join .imm-tx{pointer-events:auto}
+/* work -> doorway: the outline starts while the last covers are leaving */
+@media(min-width:900px) and (min-height:640px){.imm{margin-top:-12svh}}
+/* the drawn line */
+main{position:relative}
+.thread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--acc);stroke-width:1;opacity:.7}
+@media(max-width:899px){.thread{display:none}}

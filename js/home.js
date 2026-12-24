@@ -155,22 +155,26 @@ const wallWalk = () => {
 (() => {
   const sec = $('#inside'), door = $('.imm-door', sec), lines = $('.imm-lines', sec), ring = $('.imm-ring', sec), tx = $('.imm-tx', sec);
   sec.classList.add('live');
-  let prog = 0, px = null, py = null;
+  let prog = 0, px = null, py = null, join = false;
+  const out = { full: 0, t: 0 }, pic = $('.imm-pic', sec), pinsBox = $('.imm-pins', sec);
   // the lens follows the pointer; with touch (or before the pointer arrives) scrolling sweeps it across
   const lens = () => {
     const w = door.clientWidth, h = door.clientHeight, open = MV.clamp((prog - .5) / .12, 0, 1);
     const x = px ?? w * (.2 + .6 * MV.clamp((prog - .5) / .45, 0, 1)), y = py ?? h * .46;
     const R = Math.min(230, Math.max(110, w * .14));
-    lines.style.clipPath = `circle(${open * R}px at ${x}px ${y}px)`;
+    // at the end of the section the lens opens until the whole screen is the drawing
+    const reach = open * R + out.full * (Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) - R);
+    lines.style.clipPath = `circle(${reach}px at ${x}px ${y}px)`;
+    ring.style.opacity = out.full ? Math.max(0, 1 - out.full * 3) : '';
     ring.style.width = ring.style.height = `${R * 2}px`;
     ring.style.transform = `translate(${x - R}px, ${y - R}px) scale(${open})`;
     sec.classList.toggle('lens', open > 0);
   };
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4,
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: () => join ? `+=${innerHeight * .9}` : 'bottom bottom', scrub: true, invalidateOnRefresh: false,
     onUpdate: s => { prog = s.progress; lens(); } } });
   // the architect's drawing: the doorway outline and two dimension lines, drawn in as the section arrives
   const [frame, dimH, dimV] = $$('.imm-draw path', sec), draw = $('.imm-draw', sec);
-  gsap.to([frame, dimH, dimV], { strokeDashoffset: 0, ease: 'none', stagger: .15, scrollTrigger: { trigger: sec, start: 'top 75%', end: 'top top', scrub: .4 } });
+  gsap.to([frame, dimH, dimV], { strokeDashoffset: 0, ease: 'none', stagger: .15, scrollTrigger: { trigger: sec, start: 'top 95%', end: 'top top', scrub: .4 } });
   // markers: positioned on the picture's own coordinates (1280 × 720, object-fit: cover)
   const pins = $$('.imm-pin', sec);
   const place = () => {
@@ -185,9 +189,19 @@ const wallWalk = () => {
   place(); ScrollTrigger.addEventListener('refresh', place);
   // an arched doorway (round top, straight jambs) widening until it is the whole screen
   const arch = { t: 0 };
+  // the full-screen drawing shrinks into the exact rectangle of the process film, cropped the same way
+  const handOff = (w, h) => {
+    const t = out.t; door.style.setProperty('--shade', 1 - out.full);
+    if (!t) { pic.style.transform = ''; return; }
+    const stage = $('#mstage').getBoundingClientRect(), f = $('#mframe').getBoundingClientRect();
+    const l = f.left - stage.left, u = f.top - stage.top, k = Math.max(f.width / 1280, f.height / 720) / Math.max(w / 1280, h / 720);
+    door.style.clipPath = `inset(${u * t}px ${(w - l - f.width) * t}px ${(h - u - f.height) * t}px ${l * t}px round ${4 * t}px)`;
+    pic.style.transform = `translate(${(l + f.width / 2 - w / 2) * t}px, ${(u + f.height / 2 - h / 2) * t}px) scale(${1 + (k - 1) * t})`;
+  };
   const shape = () => {
     const w = door.clientWidth, h = door.clientHeight, k = 1 - arch.t, side = k * (w - Math.min(w * .7, h * .44)) / 2, top = k * h * .16, bot = k * h * .26, r = k * (w - side * 2) / 2;
     door.style.clipPath = `inset(${top}px ${side}px ${bot}px ${side}px round ${r}px ${r}px 0px 0px)`;
+    if (join) handOff(w, h);
     // outline 14px outside the opening; it fades as the doorway grows past it
     const g = 14, x0 = side - g, x1 = w - side + g, y0 = top - g, y1 = h - bot, a = r + g;
     frame.setAttribute('d', `M${x0} ${y1}V${y0 + a}A${a} ${a} 0 0 1 ${x0 + a} ${y0}H${x1 - a}A${a} ${a} 0 0 1 ${x1} ${y0 + a}V${y1}`);
@@ -202,6 +216,17 @@ const wallWalk = () => {
     .fromTo($$('.imm-pin i', sec), { scaleY: 0 }, { scaleY: 1, duration: .08, stagger: .05, ease: 'power2.out' }, .56)
     .to({}, { duration: .2 }, .8);
   shape(); ScrollTrigger.addEventListener('refresh', shape);
+  gsap.matchMedia().add('(min-width: 900px) and (min-height: 640px)', () => {
+    const next = $('#method');
+    join = true; sec.classList.add('join'); next.classList.add('join');
+    const fade = () => { const a = MV.clamp(out.full * 2, 0, 1); [tx, pinsBox].forEach(e => { e.style.filter = a ? `opacity(${1 - a})` : ''; e.style.visibility = a === 1 ? 'hidden' : ''; }); };
+    gsap.timeline({ defaults: { ease: 'none' }, onUpdate: () => { fade(); shape(); lens(); }, scrollTrigger: { trigger: sec, start: () => `top+=${innerHeight * .9} top`, end: 'bottom bottom', scrub: true, invalidateOnRefresh: true } })
+      .to(out, { full: 1, duration: .45, ease: 'power1.in' })
+      .to(out, { t: 1, duration: .55, ease: 'power2.inOut' });
+    ScrollTrigger.create({ trigger: next, start: 'top top+=2', end: 'max', onToggle: s => next.classList.toggle('here', s.isActive) });
+    gsap.fromTo('.mfrom', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: next, start: 'top+=2% top', end: 'top+=25% top', scrub: true } });
+    return () => { join = false; sec.classList.remove('join'); next.classList.remove('join', 'here'); out.full = out.t = 0; fade(); pic.style.transform = ''; door.style.removeProperty('--shade'); shape(); };
+  });
   if (fine) {
     door.parentElement.addEventListener('pointermove', e => { const r = door.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; lens(); });
     door.parentElement.addEventListener('pointerleave', () => { px = py = null; lens(); });
@@ -250,9 +275,10 @@ mm.add('(min-width: 900px) and (min-height: 640px)', () => {
   // refreshPriority (any value) makes ScrollTrigger sort every trigger into page order before each refresh.
   // Without it, triggers below this pin that were created earlier (reveals, the contact title) or the pin
   // re-created by matchMedia miss its 60% spacer and fire 540px early.
-  const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, refreshPriority: 0, onUpdate: s => lightAbout(s.progress) } });
-  tl.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .45, ease: 'power2.inOut' }, 0)
-    .fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+  const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, refreshPriority: 0 } });
+  ScrollTrigger.create({ trigger: '#about', start: 'top 60%', end: () => `+=${innerHeight * 1.2}`, onUpdate: s => lightAbout(s.progress) });
+  gsap.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '#about', start: 'top 70%', end: 'top 10%', scrub: .5 } });
+  tl.fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
 });
 mm.add('(max-width: 899px), (max-height: 639px)', () => {
   gsap.fromTo('.ag .ph img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -260,7 +286,7 @@ mm.add('(max-width: 899px), (max-height: 639px)', () => {
 });
 
 // ---- Contact: the monogram draws itself ----
-gsap.fromTo('.mvbig path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 75%', end: 'bottom bottom', scrub: true } });
+gsap.fromTo('.mvbig path', { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 40%', end: 'bottom bottom', scrub: true } });
 
 // ---- covers lean toward the pointer ----
 if (fine) $$('.wcard').forEach(c => {
