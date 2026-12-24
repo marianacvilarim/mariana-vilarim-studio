@@ -151,6 +151,38 @@ const wallWalk = () => {
     sec.classList.remove('reel'); sec.style.height = ''; bar.remove(); gsap.set(grid, { clearProps: 'transform' }); cards.forEach(c => { c.querySelector('.mg').style.transform = ''; });
   };
 };
+// ---- step inside: the doorway opens as you scroll, then a lens shows the line drawing under the render ----
+(() => {
+  const sec = $('#inside'), door = $('.imm-door', sec), lines = $('.imm-lines', sec), tx = $('.imm-tx', sec);
+  sec.classList.add('live');
+  let prog = 0, px = null, py = null;
+  // the lens follows the pointer; with touch (or before the pointer arrives) scrolling sweeps it across
+  const lens = () => {
+    const w = door.clientWidth, h = door.clientHeight, open = MV.clamp((prog - .5) / .12, 0, 1);
+    const x = px ?? w * (.2 + .6 * MV.clamp((prog - .5) / .45, 0, 1)), y = py ?? h * .46;
+    door.style.setProperty('--x', `${x}px`); door.style.setProperty('--y', `${y}px`);
+    door.style.setProperty('--r', `${open * Math.min(230, Math.max(110, w * .14))}px`);
+    sec.classList.toggle('lens', open > 0);
+  };
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
+    onUpdate: s => { prog = s.progress; lens(); } } });
+  // an arched doorway (round top, straight jambs) widening until it is the whole screen
+  const arch = { t: 0 };
+  const shape = () => {
+    const w = door.clientWidth, h = door.clientHeight, k = 1 - arch.t, side = k * (w - Math.min(w * .7, h * .44)) / 2, top = k * h * .16, bot = k * h * .26, r = k * (w - side * 2) / 2;
+    door.style.clipPath = `inset(${top}px ${side}px ${bot}px ${side}px round ${r}px ${r}px 0px 0px)`;
+  };
+  tl.fromTo(arch, { t: 0 }, { t: 1, duration: .5, ease: 'power2.inOut', onUpdate: shape }, 0)
+    .fromTo($$('.imm-img', sec), { scale: 1.25 }, { scale: 1, duration: .5 }, 0)
+    .fromTo(tx, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .14, ease: 'power2.out' }, .42)
+    .to({}, { duration: .44 }, .56);
+  shape(); ScrollTrigger.addEventListener('refresh', shape);
+  if (fine) {
+    door.parentElement.addEventListener('pointermove', e => { const r = door.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; lens(); });
+    door.parentElement.addEventListener('pointerleave', () => { px = py = null; lens(); });
+  }
+})();
+
 document.fonts.ready.then(() => {
   $$('.wcard .sl').forEach(MV.splitLines);
   mm.add('(min-width: 900px) and (min-height: 640px)', () => { reveal(true); return wallWalk(); });
