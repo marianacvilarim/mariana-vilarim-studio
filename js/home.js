@@ -164,18 +164,41 @@ const wallWalk = () => {
     door.style.setProperty('--r', `${open * Math.min(230, Math.max(110, w * .14))}px`);
     sec.classList.toggle('lens', open > 0);
   };
-  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
+  const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4,
     onUpdate: s => { prog = s.progress; lens(); } } });
+  // the architect's drawing: the doorway outline and two dimension lines, drawn in as the section arrives
+  const [frame, dimH, dimV] = $$('.imm-draw path', sec), draw = $('.imm-draw', sec);
+  gsap.to([frame, dimH, dimV], { strokeDashoffset: 0, ease: 'none', stagger: .15, scrollTrigger: { trigger: sec, start: 'top 75%', end: 'top top', scrub: .4 } });
+  // markers: positioned on the picture's own coordinates (1280 × 720, object-fit: cover)
+  const pins = $$('.imm-pin', sec);
+  const place = () => {
+    const w = door.clientWidth, h = door.clientHeight, s = Math.max(w / 1280, h / 720);
+    pins.forEach(p => {
+      const x = (w - 1280 * s) / 2 + p.dataset.x * s, y = (h - 720 * s) / 2 + p.dataset.y * s, half = p.firstChild.offsetWidth / 2 + 10;
+      p.style.left = `${x}px`; p.style.top = `${y}px`;
+      p.firstChild.style.marginLeft = `${MV.clamp(x, half, w - half) - x}px`;
+      p.hidden = x < 24 || x > w - 24;
+    });
+  };
+  place(); ScrollTrigger.addEventListener('refresh', place);
   // an arched doorway (round top, straight jambs) widening until it is the whole screen
   const arch = { t: 0 };
   const shape = () => {
     const w = door.clientWidth, h = door.clientHeight, k = 1 - arch.t, side = k * (w - Math.min(w * .7, h * .44)) / 2, top = k * h * .16, bot = k * h * .26, r = k * (w - side * 2) / 2;
     door.style.clipPath = `inset(${top}px ${side}px ${bot}px ${side}px round ${r}px ${r}px 0px 0px)`;
+    // outline 14px outside the opening; it fades as the doorway grows past it
+    const g = 14, x0 = side - g, x1 = w - side + g, y0 = top - g, y1 = h - bot, a = r + g;
+    frame.setAttribute('d', `M${x0} ${y1}V${y0 + a}A${a} ${a} 0 0 1 ${x0 + a} ${y0}H${x1 - a}A${a} ${a} 0 0 1 ${x1} ${y0 + a}V${y1}`);
+    dimH.setAttribute('d', `M${x0} ${y1 + 28}H${x1}M${x0} ${y1 + 20}v16M${x1} ${y1 + 20}v16`);
+    dimV.setAttribute('d', `M${x1 + 28} ${y0}V${y1}M${x1 + 20} ${y0}h16M${x1 + 20} ${y1}h16`);
+    draw.style.opacity = MV.clamp(1 - arch.t * 2.2, 0, 1);
   };
   tl.fromTo(arch, { t: 0 }, { t: 1, duration: .5, ease: 'power2.inOut', onUpdate: shape }, 0)
     .fromTo($$('.imm-img', sec), { scale: 1.25 }, { scale: 1, duration: .5 }, 0)
     .fromTo(tx, { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .14, ease: 'power2.out' }, .42)
-    .to({}, { duration: .44 }, .56);
+    .fromTo(pins, { autoAlpha: 0 }, { autoAlpha: 1, duration: .04, stagger: .05 }, .56)
+    .fromTo($$('.imm-pin i', sec), { scaleY: 0 }, { scaleY: 1, duration: .08, stagger: .05, ease: 'power2.out' }, .56)
+    .to({}, { duration: .2 }, .8);
   shape(); ScrollTrigger.addEventListener('refresh', shape);
   if (fine) {
     door.parentElement.addEventListener('pointermove', e => { const r = door.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; lens(); });
