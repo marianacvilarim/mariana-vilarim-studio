@@ -242,7 +242,7 @@ const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: 
     $('#hlabel').textContent = p < .12 ? 'On the wall' : p < .42 ? 'Into frame' : 'Tilt down'; } } });
 T.fromTo(pic, { scale: () => geo().s0, y: () => geo().y0, borderRadius: 10 }, { scale: 1, y: 0, borderRadius: 0, duration: .42, ease: 'power2.inOut' }, 0)
  .to(pic, { y: () => { const g = geo(); return Math.min(0, g.vh - g.h); }, duration: .58, ease: 'power1.inOut' }, .42)
- .to('.c-h', { yPercent: -18, autoAlpha: 0, duration: .14, ease: 'power2.in' }, .04)
+ .to('.c-h', { yPercent: -18, autoAlpha: 0, duration: .14, ease: 'power2.inOut' }, .04)
  .to('.c-k, .c-meta', { autoAlpha: 0, y: -16, duration: .08 }, .03)
  .to('.c-amb', { autoAlpha: 0, duration: .3 }, .12)
  .to('.c-stage', { '--lb': 0, duration: .3, ease: 'power2.inOut' }, .1);
@@ -368,7 +368,9 @@ if (proto) {
   tabs.forEach((b, k) => b.addEventListener('click', () => go(k)));
   apps.forEach((b, k) => b.addEventListener('click', () => setApp(k)));
   back.addEventListener('click', () => go(i - 1)); next.addEventListener('click', () => go(i + 1));
+  proto.addEventListener('click', e => proto.classList.toggle('kb', !e.detail), true);
   proto.addEventListener('keydown', e => {
+    if (e.key.startsWith('Arrow')) proto.classList.add('kb');
     if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); } else if (e.key === 'ArrowLeft' && i) { go(i - 1); e.preventDefault(); } else return;
     if (e.target.classList.contains('pt-scr')) scr.find(b => b.dataset.o === '0')?.focus({ preventScroll: true }); });
   // swipe: a short flick counts (distance or speed); vertical scroll stays native (touch-action: pan-y)

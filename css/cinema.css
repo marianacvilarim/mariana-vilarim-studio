@@ -152,3 +152,8 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
   .vw-bot p{display:none}
 }
 @media(prefers-reduced-motion:reduce){.vw,.vw[open]{transform:none}.pre::after,.flare::before,.flare::after{animation:none}}
+
+/* keyboard actions are instant */
+.vw.kb{transition:none}
+.c-proto.kb .pt-scr{transition:none}
+.c-proto.kb .pt-copy.in h3,.c-proto.kb .pt-copy.in p{animation:none}

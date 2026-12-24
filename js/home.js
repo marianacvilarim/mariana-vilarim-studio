@@ -96,11 +96,11 @@ const H = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: 
 H.to('.cue', { autoAlpha: 0, duration: .03 }, .01)
  .fromTo('#intro > *', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .04, stagger: .01, immediateRender: false }, .05)
  .to('#stage', { '--lb': 0, duration: .18, ease: 'power2.inOut' }, .08)
- .to(ln('.ta'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.in' }, .11)
+ .to(ln('.ta'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.inOut' }, .11)
  .to(ln('#sub1'), { yPercent: 0, duration: .05, ease: 'power3.out' }, .20)
- .to(ln('#sub1'), { yPercent: -110, duration: .04, ease: 'power3.in' }, .37)
+ .to(ln('#sub1'), { yPercent: -110, duration: .04, ease: 'power3.inOut' }, .37)
  .to(ln('.tc'), { yPercent: 0, duration: .06, stagger: .02, ease: 'power3.out' }, .47)
- .to(ln('.tc'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.in' }, .62)
+ .to(ln('.tc'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.inOut' }, .62)
  .fromTo('#intro > *', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .08, stagger: .03, ease: 'power3.out', immediateRender: false }, .80)
  .to({}, { duration: .06 }, .94);
 [.20, .47, .80].forEach(x => { const t = document.createElement('span'); t.className = 'tk'; t.style.left = x * 100 + '%'; $('#hbarWrap').append(t); });

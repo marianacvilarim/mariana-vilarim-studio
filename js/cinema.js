@@ -176,7 +176,7 @@ if (targets.length && 'HTMLDialogElement' in window) {
     notes.forEach(([px, py, t, d], k) => {
       const pin = h('button', 'pin', k + 1); pin.type = 'button'; pin.style.left = px + '%'; pin.style.top = py + '%'; pin.setAttribute('aria-label', t);
       const li = h('li', '', `<button type="button"><i class="tnum">${k + 1}</i><span><b>${t}</b>${d}</span></button>`);
-      const go = () => { const ns = 2.4; s = ns; x = stage.clientWidth / 2 - W * px / 100 * ns; y = stage.clientHeight / 2 - H * py / 100 * ns; paint(true);
+      const go = e => { const ns = 2.4; s = ns; x = stage.clientWidth / 2 - W * px / 100 * ns; y = stage.clientHeight / 2 - H * py / 100 * ns; paint(e.detail > 0);
         $$('.pin', pan).forEach((q, j) => q.classList.toggle('on', j === k)); $$('button', list).forEach((q, j) => q.classList.toggle('on', j === k)); };
       pin.addEventListener('click', go); li.firstChild.addEventListener('click', go);
       pan.append(pin); list.append(li);
@@ -187,6 +187,7 @@ if (targets.length && 'HTMLDialogElement' in window) {
     img.alt = it.alt; img.onload = fit; img.src = it.src; if (img.complete) fit();
   };
   const open = i => { dlg.showModal(); MV.lenis?.stop(); document.documentElement.style.overflow = 'hidden'; show(i); };
+  dlg.addEventListener('cancel', () => dlg.classList.add('kb'));
   dlg.addEventListener('close', () => { MV.lenis?.start(); document.documentElement.style.overflow = ''; });
   $('[data-x]', dlg).addEventListener('click', () => dlg.close());
   $$('[data-d]', dlg).forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.d)));
