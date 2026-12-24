@@ -37,7 +37,7 @@
   <nav><a href="../index.html" data-go="Mariana Vilarim" data-kicker="Index">Index <small>00</small></a><a href="index.html" data-go="All projects" data-kicker="Work">Work <small>07</small></a><a href="../index.html#method" data-go="Process" data-kicker="Index">Process <small>02</small></a><a href="../index.html#about" data-go="About" data-kicker="Index">About <small>03</small></a><a href="#contact">Let’s talk <small>↗</small></a></nav>
   <div class="df"><a href="mailto:marianavilarim@gmail.com">marianavilarim@gmail.com</a><span>Toronto, Canada</span></div>
 </div>
-<nav class="rail" id="rail" aria-label="Chapters"><a href="#question">Question<i></i></a><a href="#scene">Product<i></i></a><a href="#film">Film<i></i></a><a href="#data">Data<i></i></a><a href="#details">Details<i></i></a><a href="#workflow">Workflow<i></i></a><a href="#contact">Contact<i></i></a></nav>
+<nav class="rail" id="rail" aria-label="Chapters"><a href="#question">Question<i></i></a><a href="#scene">Product<i></i></a><a href="#film">Film<i></i></a><a href="#try">Demo<i></i></a><a href="#data">Data<i></i></a><a href="#details">Details<i></i></a><a href="#workflow">Workflow<i></i></a><a href="#contact">Contact<i></i></a></nav>
 
 <main id="top">
   <section class="c-hero kv land" aria-label="IBM Data Visualization">
@@ -97,6 +97,21 @@
     <div class="fcap"><p class="cap"><b class="tnum">01</b><span>Start with all regions, filter, explore June, trace the numbers</span></p><p class="note">Conceptual reconstruction with sample data. The report values demonstrate the interactions.</p></div>
   </div></section>
 
+  <section class="c-demo" id="try" aria-labelledby="tryH"><div class="wrap">
+    <div class="dm-head"><div><span class="lbl up">Try it</span><h2 class="h2 rv" id="tryH"><span class="ln"><span>Use the <em>report</em></span></span></h2></div><p class="fx">Filter by region, pick a month or a channel, and every figure follows. The controls stay in the same place.</p></div>
+    <div class="dm" id="demo">
+      <div class="dm-top"><div><h3>Operations overview</h3><p class="dm-scope"></p></div><span class="dm-tag">Sample data</span></div>
+      <div class="dm-filters"><div role="group" aria-label="Region"><button type="button" data-region="-1" aria-pressed="true">All</button><button type="button" data-region="0" aria-pressed="false">Americas</button><button type="button" data-region="1" aria-pressed="false">EMEA</button><button type="button" data-region="2" aria-pressed="false">APAC</button></div><button type="button" class="dm-reset" disabled>Clear filters</button></div>
+      <dl class="dm-kpis"><div><dt>Tickets</dt><dd data-kpi="opened"></dd></div><div><dt>Resolved</dt><dd data-kpi="rate"></dd></div><div><dt>Average response</dt><dd data-kpi="resp"></dd></div></dl>
+      <div class="dm-card dm-months"><h4>Tickets by month</h4><div role="group" aria-label="Drill into a month"><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>Jan</small></button><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>Feb</small></button><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>Mar</small></button><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>Apr</small></button><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>May</small></button><button type="button" class="dm-bar" aria-pressed="false"><b></b><span><i></i></span><small>Jun</small></button></div></div>
+      <div class="dm-card dm-chans"><h4>By channel</h4><div role="group" aria-label="Filter by channel"><button type="button" class="dm-chan" aria-pressed="false"><span>Web</span><b></b><em><i></i></em></button><button type="button" class="dm-chan" aria-pressed="false"><span>App</span><b></b><em><i></i></em></button><button type="button" class="dm-chan" aria-pressed="false"><span>Store</span><b></b><em><i></i></em></button></div></div>
+      <div class="dm-card dm-table"><table><caption class="sr">Tickets, share resolved and average response by region</caption><thead><tr><th scope="col">Region</th><th scope="col" data-sort="opened"><button type="button">Tickets</button></th><th scope="col" data-sort="rate"><button type="button">Resolved</button></th><th scope="col" data-sort="resp"><button type="button">Response</button></th></tr></thead><tbody></tbody></table></div>
+      <p class="dm-src">Source: figures generated for this page. Snapshot 30 Jun, 18:00.</p>
+      <p class="sr dm-say" aria-live="polite"></p>
+    </div>
+    <p class="dm-note">A web sketch of how the template behaves, made for this portfolio. It is not the Power BI file and shows no IBM data.</p>
+  </div></section>
+
   <section class="c-data" id="data" aria-label="Project data"><div class="wrap">
     <div class="dg"><div class="dt"><span class="lbl up">Project data</span><h2 class="h2 rv"><span class="ln"><span>Report <em>priorities</em></span></span></h2><p class="fx">Counts reflect the recommendations listed in each opportunity area. They describe the scope of the guidelines.</p></div>
     <div class="dbars"><div class="dr"><div class="dl"><span>Filtering and drill-down</span><b class="tnum"><span data-count="3" data-suffix="">3</span></b></div><div class="dtrack" aria-hidden="true"><i style="--w:0.600"></i></div></div><div class="dr"><div class="dl"><span>Report structure</span><b class="tnum"><span data-count="5" data-suffix="">5</span></b></div><div class="dtrack" aria-hidden="true"><i style="--w:1.000"></i></div></div><div class="dr"><div class="dl"><span>Source transparency</span><b class="tnum"><span data-count="2" data-suffix="">2</span></b></div><div class="dtrack" aria-hidden="true"><i style="--w:0.400"></i></div></div><div class="dr"><div class="dl"><span>Data quality</span><b class="tnum"><span data-count="2" data-suffix="">2</span></b></div><div class="dtrack" aria-hidden="true"><i style="--w:0.400"></i></div></div><p class="dfoot">4 design stages · Sketch to final layout</p></div></div>
@@ -153,6 +168,7 @@
 <script src="../lib/ScrollTrigger.min.js"></script>
 <script src="../lib/lenis.min.js"></script>
 <script src="../js/core.js"></script>
+<script src="../js/demo.js"></script>
 <script src="../js/case.js"></script>
 <script src="../js/cinema.js"></script>
 </body>

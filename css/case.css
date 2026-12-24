@@ -611,3 +611,49 @@
   .pt-tabs{display:grid;grid-template-columns:repeat(4,1fr)}.pt-tabs button{justify-content:center;padding:0 6px}.pt-tabs button b{display:none}
 }
 .rm .pt-scr,.rm .pt-dev.sw .pt-scr{transition:none}.rm .pt-copy.in h3,.rm .pt-copy.in p{animation:none}
+
+/* ---- working report demo (data visualization case) ---- */
+.c-demo{padding:clamp(96px,11vw,160px) var(--g) 0}
+.c-demo .wrap{display:grid;gap:clamp(28px,4vw,48px)}
+.dm-head{display:grid;gap:18px;align-items:end}.dm-head p{color:var(--mute);max-width:40ch}
+@media(min-width:900px){.dm-head{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:6vw}}
+.dm{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);padding:clamp(14px,2.4vw,28px);border-radius:6px;background:#f4f4f4;color:#161616;font-size:14px;font-variant-numeric:tabular-nums}
+.dm h3,.dm h4{margin:0;font-weight:600}.dm h3{font-size:20px}.dm h4{font-size:14px;margin-bottom:14px}
+.dm-top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.dm-scope,.dm-src{margin:0;color:#525252;font-size:13px}
+.dm-tag{padding:4px 10px;border-radius:99px;border:1px solid #8d8d8d;font-size:12px;white-space:nowrap}
+.dm-filters{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.dm-filters div{display:flex;flex-wrap:wrap;gap:4px}
+.dm-filters button{min-height:36px;padding:0 14px;border-radius:99px;background:#e0e0e0;color:#262626;transition:background .15s ease,color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.dm-filters [aria-pressed=true]{background:#0f62fe;color:#fff}
+.dm-reset:disabled{opacity:.45;cursor:default}
+.dm button:active:not(:disabled){transform:scale(.97)}
+.dm button:focus-visible{outline:2px solid #0f62fe;outline-offset:2px}
+.dm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.dm-kpis div,.dm-card{background:#fff;padding:clamp(12px,1.6vw,20px)}
+.dm-kpis dt{color:#525252;font-size:13px}.dm-kpis dd{margin:4px 0 0;font-size:clamp(24px,3.4vw,40px);font-weight:300;line-height:1.1;letter-spacing:-.02em}
+.dm-months>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dm-bar{display:grid;grid-template-rows:auto 140px auto;gap:6px;justify-items:center;padding:6px 0;color:#161616;transition:background .15s ease}
+.dm-bar span{position:relative;width:min(100%,40px);height:100%}
+.dm-bar i,.dm-chan i{position:absolute;inset:0;background:#0f62fe;transition:transform .25s cubic-bezier(.23,1,.32,1),opacity .15s ease}
+.dm-bar i{transform-origin:50% 100%}
+.dm-bar b{font-size:12px;font-weight:500}.dm-bar small{color:#525252;font-size:12px}
+.dm-bar[aria-pressed=true]{background:#e8e8e8}
+.dm-months div:has([aria-pressed=true]) [aria-pressed=false] i,.dm-chans div:has([aria-pressed=true]) [aria-pressed=false] i{opacity:.3}
+.dm-chans>div{display:grid;gap:6px}
+.dm-chan{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:8px;text-align:left;color:#161616;transition:background .15s ease}
+.dm-chan b{font-weight:500}
+.dm-chan em{grid-column:1/-1;position:relative;height:8px;background:#e0e0e0;overflow:hidden}
+.dm-chan i{transform-origin:0 50%}
+.dm-chan[aria-pressed=true]{background:#e8e8e8}
+@media(hover:hover) and (pointer:fine){.dm-bar:hover,.dm-chan:hover{background:#e8e8e8}.dm-filters [aria-pressed=false]:hover{background:#d1d1d1}}
+.dm-table table{width:100%;border-collapse:collapse;text-align:right}
+.dm-table th,.dm-table td{padding:10px 4px;border-bottom:1px solid #e0e0e0;font-weight:400}
+.dm-table tr>:first-child{text-align:left}
+.dm-table thead th{color:#525252;font-size:13px}
+.dm-table th button{min-height:28px;color:inherit;font:inherit}
+.dm-table [aria-sort=descending] button::after{content:" ↓"}.dm-table [aria-sort=ascending] button::after{content:" ↑"}
+.dm-table tr.off{color:#6f6f6f}.dm-table tr.off th{color:#6f6f6f}
+.dm-note{margin:0;color:var(--mute);font-size:13px}
+@media(min-width:900px){.dm{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.dm>*{grid-column:1/-1}.dm>.dm-months{grid-column:1}.dm>.dm-chans{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.dm *{transition:none!important}}
