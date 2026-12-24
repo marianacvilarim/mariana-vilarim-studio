@@ -25,8 +25,10 @@ const W = MV.words($('#lit'));
 $$('.vt button').forEach(b => b.addEventListener('click', () => {
   const idx = b.dataset.v === 'index';
   $$('.vt button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const sec = $('#work'), inside = sec.getBoundingClientRect().top < 0;
   $('#wgrid').hidden = idx; $('#wlist').hidden = !idx;
   window.ScrollTrigger && ScrollTrigger.refresh();
+  if (inside && G) { const y = sec.getBoundingClientRect().top + scrollY; MV.lenis ? MV.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); }
 }));
 MV.trackSections(['work', 'method', 'about', 'contact']);
 
@@ -119,9 +121,41 @@ const reveal = desktop => {
       .fromTo(c.querySelector('.cap .k'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .9, ease: 'expo.inOut' }, desktop ? .7 : .2);
   });
 };
+// The wall: on wide screens the covers hang in one row and scrolling walks along it, like the hero's gallery.
+// Sticky stage (no pin); the section grows by exactly the distance the row has to travel.
+const wallWalk = () => {
+  const sec = $('#work'), grid = $('#wgrid'), wrap = grid.parentElement, cards = $$('.wcard', grid);
+  const bar = document.createElement('div'); bar.className = 'wbar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>'; grid.after(bar);
+  const fill = bar.firstChild;
+  let dist = 0;
+  const size = () => {
+    const on = !grid.hidden; sec.classList.toggle('reel', on); bar.hidden = !on; sec.style.height = ''; dist = 0;
+    if (!on) return;
+    dist = Math.max(0, grid.scrollWidth - wrap.clientWidth); sec.style.height = `${innerHeight + dist}px`;
+  };
+  // each picture slides a little inside its frame as the frame crosses the screen
+  const drift = () => cards.forEach(c => { const r = c.getBoundingClientRect(), p = MV.clamp((r.left + r.width / 2) / innerWidth, 0, 1); c.querySelector('.mg').style.transform = `translateX(${((p - .5) * 5).toFixed(2)}%)`; });
+  size(); ScrollTrigger.addEventListener('refreshInit', size);
+  const tw = gsap.to(grid, { x: () => -dist, ease: 'none', onUpdate: drift, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
+    onUpdate: s => { fill.style.transform = `scaleX(${s.progress})`; }, onRefresh: drift } });
+  // keyboard: bring the focused cover into view at once
+  const focus = e => {
+    const c = e.target.closest('.wcard'); if (!c || !dist || !e.target.matches(':focus-visible')) return;
+    const x = MV.clamp(c.offsetLeft - (wrap.clientWidth - c.offsetWidth) / 2, 0, dist), y = sec.getBoundingClientRect().top + scrollY + x;
+    MV.lenis ? MV.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
+  };
+  grid.addEventListener('focusin', focus);
+  ScrollTrigger.sort();
+  return () => {
+    ScrollTrigger.removeEventListener('refreshInit', size); grid.removeEventListener('focusin', focus); tw.scrollTrigger?.kill(); tw.kill();
+    sec.classList.remove('reel'); sec.style.height = ''; bar.remove(); gsap.set(grid, { clearProps: 'transform' }); cards.forEach(c => { c.querySelector('.mg').style.transform = ''; });
+  };
+};
 document.fonts.ready.then(() => {
   $$('.wcard .sl').forEach(MV.splitLines);
-  mm.add('(min-width: 900px)', () => {
+  mm.add('(min-width: 900px) and (min-height: 640px)', () => { reveal(true); return wallWalk(); });
+  // wide but short screens keep the grid
+  mm.add('(min-width: 900px) and (max-height: 639px)', () => {
     reveal(true);
     // velocity lean: the covers skew a touch with scroll speed and settle back
     const sk = gsap.quickTo('.wcard .fr', 'skewY', { duration: .8, ease: 'expo.out' });

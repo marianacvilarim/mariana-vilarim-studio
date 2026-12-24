@@ -160,3 +160,16 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(max-width:899px){.hero .tb{bottom:11svh}.tb>div::before{height:340%;background:radial-gradient(closest-side,rgba(4,7,14,.8),rgba(4,7,14,.45) 60%,transparent)}}
 /* the card number sits on a small shade so it reads on light and busy art */
 .wcard .num{mix-blend-mode:normal;padding:5px 9px 4px;border-radius:99px;background:rgba(4,7,14,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* the wall: a sideways walk driven by scroll (js/home.js adds .reel on wide, tall screens) */
+.work.reel{padding-block:0;overflow-x:clip}
+.work.reel>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;--fh:min(calc(100svh - 400px),600px)}
+.work.reel .whd .h2{font-size:min(13vw,17svh,220px)}
+.work.reel .whd{margin-bottom:28px}
+.work.reel .wgrid{display:flex;align-items:flex-start;gap:clamp(20px,2.4vw,36px);width:max-content;margin-top:0}
+.work.reel .wcard{width:max(calc(var(--fh)*.68 + 20px),280px);flex:none}
+.work.reel .wcard .fr{height:var(--fh);aspect-ratio:auto}
+.wbar{height:1px;margin-top:28px;background:var(--line)}
+.wbar i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
+.wbar[hidden]{display:none}
+.work.reel .wft{margin-top:18px}
