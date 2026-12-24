@@ -64,16 +64,25 @@ const R = [
 const ROUTE = 'M14 150 H40 C60 150 70 90 138 90 S215 106 235 106 S300 96 310 107 S300 170 295 190 S200 193 142 193';
 const map = document.createElement('nav');
 map.className = 'plan'; map.setAttribute('aria-label', 'Plan of the site');
-map.innerHTML = `<svg viewBox="0 12 360 218">
+map.innerHTML = `<button class="plan-btn" type="button" aria-expanded="false" aria-controls="planPanel" aria-label="Plan of the site">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7M14 6h7v14H3V6M10 6v5M10 15v5M14 6v8h7"/></svg></button>
+  <div class="plan-panel" id="planPanel"><svg viewBox="0 12 360 218">
   <path class="pl" d="M8 96H74M8 192H74M8 96V136M8 164V192M74 52Q138 18 202 52M74 52V126M202 52V58M202 154H268M268 70H352V226H238V154M192 160H92V226H192ZM74 126H112M164 126H202V154"/>
   <path class="pl thin" d="M112 126A26 26 0 0 1 138 152M164 126A26 26 0 0 0 138 152M8 136A28 28 0 0 1 36 164M84 58Q138 30 192 58M92 68h20M124 61h20M156 61h20M180 70h14M286 96h46M286 104h46M112 204h56M288 200a12 12 0 1 0 24 0a12 12 0 1 0-24 0M323 182a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/>
   <path class="route" d="${ROUTE}"/><path class="walked" d="${ROUTE}"/>
   ${R.map(([n, href, , [x, y, w, h]]) => `<a class="room" href="${href}"><rect x="${x + 2}" y="${y + 2}" width="${w - 4}" height="${h - 4}"/><text x="${x + 8}" y="${y + h - 8}">${n}</text></a>`).join('')}
   <g class="me"><circle class="halo" r="9"/><circle class="you" r="3.5"/></g></svg>
-  <p aria-hidden="true"><span>You are in <b></b></span><span>Click a room</span></p>`;
+  <p aria-hidden="true"><span>You are in <b></b></span><span>Click a room</span></p></div>`;
 document.body.append(map);
 const path = $('.walked', map), me = $('.me', map), rooms = $$('.room', map), name = $('b', map);
 let L = 0, at = [];
+// folded to an icon until asked for; a keyboard opens and closes it at once
+const btn = $('.plan-btn', map);
+const open = (on, instant) => { map.classList.toggle('instant', instant); map.classList.toggle('open', on); btn.setAttribute('aria-expanded', on); };
+btn.addEventListener('click', e => open(!map.classList.contains('open'), e.detail === 0));
+rooms.forEach(r => r.addEventListener('click', e => open(false, e.detail === 0)));
+addEventListener('pointerdown', e => { if (!map.contains(e.target)) open(false, false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && map.classList.contains('open')) { open(false, true); btn.focus(); } });
 const measure = () => {
   L = path.getTotalLength(); path.style.strokeDasharray = `${L} ${L}`;
   at = R.map(r => { let best = 0, d = 1e9; for (let l = 0; l <= L; l += 2) { const p = path.getPointAtLength(l), q = (p.x - r[4][0]) ** 2 + (p.y - r[4][1]) ** 2; if (q < d) { d = q; best = l; } } return best; });
@@ -90,9 +99,10 @@ const update = () => {
   const p = path.getPointAtLength(l); me.setAttribute('transform', `translate(${p.x} ${p.y})`); path.style.strokeDashoffset = L - l;
   rooms.forEach((r, k) => { r.classList.toggle('on', k === i); k === i ? r.setAttribute('aria-current', 'location') : r.removeAttribute('aria-current'); });
   name.textContent = R[i][0];
-  map.classList.toggle('high', R[i][0] === 'About'); // the stats sit in the bottom corner there
   // out of the way on the first screen and over the contact footer
-  map.classList.toggle('show', box[0].bottom < innerHeight * .9 && box[box.length - 1].top > innerHeight * .55);
+  const show = box[0].bottom < innerHeight * .9 && box[box.length - 1].top > innerHeight * .55;
+  map.classList.toggle('show', show);
+  if (!show) open(false, true);
 };
 addEventListener('scroll', update, { passive: true });
 addEventListener('resize', update);
