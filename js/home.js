@@ -134,7 +134,7 @@ const wallWalk = () => {
     dist = Math.max(0, grid.scrollWidth - wrap.clientWidth); sec.style.height = `${innerHeight + dist}px`;
   };
   // each picture slides a little inside its frame as the frame crosses the screen
-  const drift = () => cards.forEach(c => { const r = c.getBoundingClientRect(), p = MV.clamp((r.left + r.width / 2) / innerWidth, 0, 1); c.querySelector('.mg').style.transform = `translateX(${((p - .5) * 5).toFixed(2)}%)`; });
+  const drift = () => cards.forEach(c => { const r = c.getBoundingClientRect(), p = MV.clamp((r.left + r.width / 2) / innerWidth, 0, 1); gsap.set(c.querySelector('.mg'), { xPercent: (p - .5) * 5 }); });
   size(); ScrollTrigger.addEventListener('refreshInit', size);
   const tw = gsap.to(grid, { x: () => -dist, ease: 'none', onUpdate: drift, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
     onUpdate: s => { fill.style.transform = `scaleX(${s.progress})`; }, onRefresh: drift } });
@@ -148,20 +148,22 @@ const wallWalk = () => {
   ScrollTrigger.sort();
   return () => {
     ScrollTrigger.removeEventListener('refreshInit', size); grid.removeEventListener('focusin', focus); tw.scrollTrigger?.kill(); tw.kill();
-    sec.classList.remove('reel'); sec.style.height = ''; bar.remove(); gsap.set(grid, { clearProps: 'transform' }); cards.forEach(c => { c.querySelector('.mg').style.transform = ''; });
+    sec.classList.remove('reel'); sec.style.height = ''; bar.remove(); gsap.set(grid, { clearProps: 'transform' }); cards.forEach(c => gsap.set(c.querySelector('.mg'), { xPercent: 0 }));
   };
 };
 // ---- step inside: the doorway opens as you scroll, then a lens shows the line drawing under the render ----
 (() => {
-  const sec = $('#inside'), door = $('.imm-door', sec), lines = $('.imm-lines', sec), tx = $('.imm-tx', sec);
+  const sec = $('#inside'), door = $('.imm-door', sec), lines = $('.imm-lines', sec), ring = $('.imm-ring', sec), tx = $('.imm-tx', sec);
   sec.classList.add('live');
   let prog = 0, px = null, py = null;
   // the lens follows the pointer; with touch (or before the pointer arrives) scrolling sweeps it across
   const lens = () => {
     const w = door.clientWidth, h = door.clientHeight, open = MV.clamp((prog - .5) / .12, 0, 1);
     const x = px ?? w * (.2 + .6 * MV.clamp((prog - .5) / .45, 0, 1)), y = py ?? h * .46;
-    door.style.setProperty('--x', `${x}px`); door.style.setProperty('--y', `${y}px`);
-    door.style.setProperty('--r', `${open * Math.min(230, Math.max(110, w * .14))}px`);
+    const R = Math.min(230, Math.max(110, w * .14));
+    lines.style.clipPath = `circle(${open * R}px at ${x}px ${y}px)`;
+    ring.style.width = ring.style.height = `${R * 2}px`;
+    ring.style.transform = `translate(${x - R}px, ${y - R}px) scale(${open})`;
     sec.classList.toggle('lens', open > 0);
   };
   const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4,
