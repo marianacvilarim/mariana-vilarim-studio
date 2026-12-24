@@ -10,7 +10,7 @@
 .w-sub p{max-width:52ch;color:#cfcbc3;font-size:clamp(16px,1.3vw,19px);line-height:1.55}
 .w-f{display:flex;flex-wrap:wrap;gap:8px}
 .w-f .pill{min-height:40px;font-size:13px;gap:8px}
-.w-f .pill span{color:var(--mute);font-size:11px;transition:color .25s}
+.w-f .pill span{color:var(--mute);font-size:12px;transition:color .25s}
 .w-f .pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .w-f .pill[aria-pressed=true] span{color:rgba(7,11,20,.68)}
 @media(min-width:1000px){.w-sub{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.w-f{justify-content:flex-end}}

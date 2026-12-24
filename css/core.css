@@ -29,6 +29,8 @@ img{max-width:100%;display:block}
 h1,h2{font-family:var(--serif);line-height:1;margin:0;letter-spacing:-.02em;font-weight:200;font-style:normal}
 h3{font-family:var(--sans);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.015em}
 p{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
 em{font-style:normal;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:12px;top:12px;z-index:200;padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;transform:translateY(-200%)}
@@ -44,7 +46,7 @@ em{font-style:normal;color:inherit}
 .mv{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1320px;margin:0 auto}
 .h2{font-size:clamp(60px,11vw,184px);line-height:.9;letter-spacing:-.035em}
-sup{font-family:var(--sans);font-size:clamp(12px,1vw,15px);letter-spacing:0;vertical-align:top;margin-left:.5em;color:var(--mute);font-style:normal}
+sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);letter-spacing:0;vertical-align:top;margin-left:.5em;color:var(--mute);font-style:normal}
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background .25s,border-color .25s,color .25s}
 .pill:hover{border-color:var(--ink)}
 .pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
