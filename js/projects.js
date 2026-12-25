@@ -44,7 +44,7 @@ window.MV_PROJECTS = [
   "k": "3D · Motion",
   "d": "Houses, interiors and pavilions in stills and camera films, including the one on the home page.",
   "img": "img/cover-pavilion.webp",
-  "pos": "50% 0",
+  "pos": "50% 42%",
   "kick": "Case 04 / 07",
   "tags": [
    "3D & motion"
