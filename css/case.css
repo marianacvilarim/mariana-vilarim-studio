@@ -685,3 +685,7 @@
 .rm .c-hero:not(.kv):not(.land) .c-pic{width:27svh;height:54svh;top:13svh;bottom:auto;transform:translateX(-50%)}
 @media(min-width:900px){.rm .c-hero:not(.kv):not(.land) .c-pic{width:36svh;height:72svh;left:70%;top:12svh}}
 @media(max-width:700px){.c-hero:not(.kv):not(.land) .c-h{font-size:clamp(48px,13.5vw,96px)}}
+
+/* Pavilion's cover is a frame of its film: the title sits low on it, and the three-level trail fits a phone */
+@media(min-width:701px){.c-hero.land:not(.kv) .c-h{font-size:clamp(56px,8vw,140px);align-content:end;padding-bottom:128px}}
+@media(max-width:700px){.c-hero.land:not(.kv) .crumb li:first-child{display:none}.c-hero.land:not(.kv) .crumb li:nth-child(2)::before{content:none}}

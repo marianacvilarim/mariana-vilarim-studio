@@ -279,7 +279,7 @@ if (NB) ScrollTrigger.create({ trigger: '.c-scene', start: 'top top', end: 'bott
   ticks.forEach((t, k) => t.style.transform = `scaleX(${clamp(p * NB - k)})`);
   run?.(p);
 }, onRefresh: s => run?.(s.progress) });
-ScrollTrigger.create({ trigger: '.c-scene', start: 'top 60%', once: true, onEnter: () => curB < 0 && setBeat(0) });
+if (NB) ScrollTrigger.create({ trigger: '.c-scene', start: 'top 60%', once: true, onEnter: () => curB < 0 && setBeat(0) });
 run?.(0);
 
 // ---------- reel: pinned, slides sideways; each image drifts inside its frame ----------

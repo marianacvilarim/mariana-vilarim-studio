@@ -142,7 +142,7 @@ Inline `<svg>` in the markup; no icon files or library. Stroke icons use `fill:n
 ```
 index.html            home
 work/index.html       all projects
-work/<slug>.html      seven case studies
+work/<slug>.html      seven case studies (case 04 is rendering.html, a collection; pavilion.html is its project 01)
 css/  core · home | case | work · cinema
 js/   core · projects · home | case | work · cinema
 lib/  vendored GSAP, ScrollTrigger, Lenis
@@ -150,7 +150,8 @@ img/ seq/ vid/        assets
 ```
 
 - `js/projects.js` drives the home cards. Its header says it was generated with the case pages, but the generator is **not in this repo**: edit it by hand, and keep `work/index.html` rows and the previous / next links in step.
-- Shared markup (nav, drawer, footer) is duplicated in every page: change all nine.
+- Renders and motion pieces live in `js/renders.js` (one block per project, files in `img/render/<folder>/`: `name.webp` + `name-720.webp`, or `video.mp4` + `video.webp`). The page draws itself from that list; update the `05` project counts in `rendering.html` and `pavilion.html` when adding one.
+- Shared markup (nav, drawer, footer) is duplicated in every page: change all ten.
 - Commentary text lives in `NOTES` and `ANNO` in `js/cinema.js`.
 
 ## 9. Content rules

@@ -15,7 +15,7 @@ const steps = [
   { t: 'Research', tag: 'Lines', d: 'Every project starts as *lines*: who comes in, what they need, where they go. *Plans* and *flows* before any colour.' },
   { t: 'UX strategy', tag: 'Volume', d: 'The plan becomes *structure*. *Hierarchy*, *proportion* and components are tested in neutral clay.' },
   { t: 'Interface design', tag: 'Material', d: '*Type*, *colour* and *material* go on together, so every surface has a reason.' },
-  { t: '3D & motion', tag: 'Camera', d: 'Then the *camera* moves: renders, transitions and *scroll stories* that walk people through the idea.' },
+  { t: '3D & motion', tag: 'Camera', d: 'Then the *camera* moves: renders, transitions and *scroll stories* that walk people through the idea. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
 ];
 $('#plist').innerHTML = steps.map((s, i) => `<div class="prow"><div class="ph"><span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i></div><div class="pd"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
 

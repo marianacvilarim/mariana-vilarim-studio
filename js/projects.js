@@ -39,10 +39,10 @@ window.MV_PROJECTS = [
   ]
  },
  {
-  "slug": "pavilion",
-  "t": "Pavilion Study",
+  "slug": "rendering",
+  "t": "3D Rendering + Motion",
   "k": "3D · Motion",
-  "d": "The blue-hour pavilion on the home page: modelled, lit and filmed as one camera move.",
+  "d": "Houses, interiors and pavilions in stills and camera films, including the one on the home page.",
   "img": "img/cover-pavilion.webp",
   "pos": "50% 0",
   "kick": "Case 04 / 07",
@@ -55,8 +55,8 @@ window.MV_PROJECTS = [
   "t": "IBM Data Visualization",
   "k": "Data viz · Guidelines",
   "d": "A Power BI template and guidelines that keep every IBM data story consistent.",
-  "img": "img/work/dataviz/poster.webp",
-  "pos": "50% 46%",
+  "img": "img/cover-dataviz.webp",
+  "pos": "50% 45%",
   "kick": "Case 05 / 07",
   "tags": [
    "Data",
@@ -69,8 +69,8 @@ window.MV_PROJECTS = [
   "t": "White Label",
   "k": "SaaS · Platform",
   "d": "People and projects in one platform, matched by skill and tracked live.",
-  "img": "img/work/whitelabel/poster.webp",
-  "pos": "50% 46%",
+  "img": "img/cover-whitelabel.webp",
+  "pos": "50% 45%",
   "kick": "Case 06 / 07",
   "tags": [
    "SaaS",
@@ -82,8 +82,8 @@ window.MV_PROJECTS = [
   "t": "Educme",
   "k": "Education · UX research",
   "d": "An inclusive learning app for children with ADHD and their teachers.",
-  "img": "img/work/educme/poster.webp",
-  "pos": "50% 46%",
+  "img": "img/cover-educme.webp",
+  "pos": "50% 45%",
   "kick": "Case 07 / 07",
   "tags": [
    "Mobile",

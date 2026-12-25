@@ -61,7 +61,7 @@ const PAL = {
   havan: [['#000b7a', 26], ['#f3dcca', 25], ['#b69888', 21], ['#7c6769', 16], ['#1337c4', 12]],
   ibm: [['#052884', 26], ['#537eda', 23], ['#01134e', 19], ['#0a47c4', 18], ['#9db8ee', 15]],
   simular: [['#3e0406', 27], ['#7f422a', 25], ['#9d6f55', 18], ['#dbb59b', 15], ['#fbead3', 15]],
-  pavilion: [['#3b1706', 28], ['#663516', 21], ['#d9a370', 20], ['#f4c896', 16], ['#b87947', 15]],
+  rendering: [['#3b1706', 28], ['#663516', 21], ['#d9a370', 20], ['#f4c896', 16], ['#b87947', 15]],
   'data-visualization': [['#092461', 24], ['#040c20', 23], ['#032da8', 22], ['#0544da', 19], ['#e7e9ed', 13]],
   'white-label': [['#0c0750', 24], ['#233a79', 21], ['#ebefde', 20], ['#c9e469', 19], ['#485e90', 17]],
   educme: [['#2f6fe6', 29], ['#add2fb', 19], ['#dcebfd', 19], ['#3f3448', 16], ['#7caef7', 16]],
@@ -71,7 +71,7 @@ const ANNO = {
   havan: [['Wordmark', 'The Havan mark sits alone at the top; the name below is set heavy and tight so it reads from across a room.'], ['Rope handle', 'One saturated blue cord ties the paper bag back to the brand colour.'], ['Studio light', 'Headphones, lamp and plinths, lit warm from one side: a department store in a few objects.']],
   ibm: [['Headline on the grid', 'The three lines of the title sit inside the same rules the shapes are built on.'], ['One lit sphere', 'A single volume among flat quarter circles gives the grid depth.'], ['Striped mark', 'The IBM stripes are echoed by the vertical rules around them.']],
   simular: [['Tall type', 'Condensed cream capitals on oxblood, with the Deca mark held in the opposite corner.'], ['The arch', 'A curved opening and cove light frame the display table.'], ['Real samples', 'Finish swatches break the bottom edge: what you scan is something you can touch.']],
-  pavilion: [['Motion', 'The lettering follows the ellipse of the skylight, as if projected on the ceiling.'], ['3D rendering', 'A curved timber wall carries the title and leads the eye down the corridor.'], ['Leaf light', 'Shadows across the floor pull you toward the next room and the olive tree.']],
+  rendering: [['Motion', 'The lettering follows the ellipse of the skylight, as if projected on the ceiling.'], ['3D rendering', 'A curved timber wall carries the title and leads the eye down the corridor.'], ['Leaf light', 'Shadows across the floor pull you toward the next room and the olive tree.']],
 };
 
 if (document.body.classList.contains('case')) {
@@ -139,7 +139,7 @@ const NOTES = {
 };
 const noteKey = src => { const f = src.split('/').pop(); return f === 'cover.webp' ? `cover.webp@${slug}` : f; };
 
-const targets = $$('.c-shot .fr, .qf .qi, .ag .ph');
+const targets = $$('.c-shot .fr, .qf .qi, .ag .ph, .rd-ph');
 if (targets.length && 'HTMLDialogElement' in window) {
   const items = [], seen = new Map();
   const dlg = h('dialog', 'vw', `
