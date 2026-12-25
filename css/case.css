@@ -554,6 +554,8 @@
 /* key-art covers carry their own title: on desktop the poster is the headline */
 @media(min-width:701px){.kv .c-h,.kv .c-h *{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0}}
 .c-nimg.kv img{filter:blur(10px) brightness(.5) saturate(1.15);transform:scale(1.08)}
+/* upright covers are blown up about four times here, so their lettering needs a much wider blur to stay behind the title */
+.c-nimg:not(.kv) img{filter:blur(36px) brightness(.62) saturate(1.2)}
 /* phones: key-art cases swap to their tall mounted poster (poster.webp, 1260x1950) so the hero fills like Havan's */
 @media(max-width:700px){.c-pic[style*="--arm"]{--ar:var(--arm)!important}}
 .c-pic picture{display:contents}

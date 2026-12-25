@@ -43,9 +43,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 .cam{position:absolute;inset:0;will-change:transform}
 .flare{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
 .flare::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-30vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,90,.34),rgba(255,140,70,.08) 60%,transparent);animation:flare 11s ease-in-out infinite alternate}
-.flare::after{content:"";position:absolute;left:-10%;right:-10%;top:31%;height:1px;background:linear-gradient(90deg,transparent,rgba(150,185,255,.55) 55%,transparent);box-shadow:0 0 22px 3px rgba(120,160,255,.22);animation:streak 9s ease-in-out infinite alternate}
 @keyframes flare{to{transform:translate(-14vmax,10vmax) scale(1.18);opacity:.65}}
-@keyframes streak{from{transform:translateX(-12%);opacity:.25}to{transform:translateX(12%);opacity:.8}}
 @media(max-width:700px){.hero .ta{top:13svh}.hero .tc{bottom:26svh}.hero .tb{bottom:13svh}}
 .rm .hero .ln.mega{font-size:clamp(46px,13vw,200px)}
 .rm .flare{display:none}
@@ -152,7 +150,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
   .vw-notes h3{display:none}
   .vw-bot p{display:none}
 }
-@media(prefers-reduced-motion:reduce){.vw,.vw[open]{transform:none}.pre::after,.flare::before,.flare::after{animation:none}}
+@media(prefers-reduced-motion:reduce){.vw,.vw[open]{transform:none}.pre::after,.flare::before{animation:none}}
 
 /* keyboard actions are instant */
 .vw.kb{transition:none}
