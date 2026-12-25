@@ -77,7 +77,9 @@ const ANNO = {
 if (document.body.classList.contains('case')) {
   const brief = $('#brief'), cols = PAL[slug];
   if (brief && cols) {
-    const ink = c => { const n = parseInt(c.slice(1), 16); return ((n >> 16) * .299 + ((n >> 8) & 255) * .587 + (n & 255) * .114) > 140 ? '#0a0c12' : '#f7f4ee'; };
+    // whichever of the two inks contrasts more with the swatch
+    const lum = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+    const ink = c => { const l = lum(c); return (l + .05) / (lum('#05060a') + .05) > (lum('#ffffff') + .05) / (l + .05) ? '#05060a' : '#fff'; };
     const s = h('section', 'c-pal', `<div class="wrap"><h2>Colour, sampled from the key visual</h2><div class="pal">${cols.map(([c, p]) => `<button type="button" style="--f:${p};background:${c};color:${ink(c)}" data-hex="${c}" aria-label="Copy colour ${c}"><small>${p}%</small><span aria-live="polite">${c.toUpperCase()}</span></button>`).join('')}</div></div>`);
     s.setAttribute('aria-label', 'Colour palette');
     brief.after(s);
