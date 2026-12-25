@@ -44,8 +44,6 @@ heroSeq.onload = () => {
   const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);
   $('#preNum').textContent = Math.round(p * 100); $('#preRule').style.transform = `scaleX(${p})`;
   if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 700 - (performance.now() - t0))); }
-  // one film at a time: the process film waits until every hero frame is in (or the visitor scrolls near it)
-  if (heroSeq.loaded >= heroSeq.N) methSeq.start(4);
 };
 if (G && !quick) gsap.from('#pre .mid .ln>span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08 });
 heroSeq.start(8);
@@ -262,6 +260,7 @@ ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom
 } });
 P[0].classList.add('on');
 gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: '#method', start: 'top bottom', end: 'top top', scrub: true } });
+// the process film downloads only for visitors who get near it
 ScrollTrigger.create({ trigger: '#method', start: 'top 200%', onEnter: () => methSeq.start(4) });
 
 // ---- About: the statement lights word by word ----

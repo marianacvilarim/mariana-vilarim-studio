@@ -89,7 +89,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 .pal button{position:relative;flex:var(--f) 1 0;min-width:0;border-radius:4px;text-align:left;display:flex;align-items:flex-end;padding:14px;font-size:13px;font-variant-numeric:tabular-nums;transition:translate .25s var(--eo),scale .16s var(--eo)}
 .pal button:active{scale:.98}
 .pal button span{white-space:nowrap}
-.pal button small{position:absolute;left:14px;top:12px;font-size:12px;opacity:.75}
+.pal button small{position:absolute;left:14px;top:12px;font-size:12px}
 @media(hover:hover) and (pointer:fine){.pal button:hover{translate:0 -8px}}
 @media(max-width:700px){.pal{flex-direction:column;height:360px}.pal button{align-items:center;padding:0 14px}.pal button small{left:auto;right:14px;top:50%;translate:0 -50%}}
 
