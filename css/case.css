@@ -624,7 +624,7 @@
 .dm-head .h2{font-size:clamp(40px,4.6vw,68px)}.dm-head p{color:var(--mute);max-width:44ch}
 .dm{--card:#111a2d;--rule:rgba(244,239,230,.12);--soft:#aab2c0;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);padding:12px;border-radius:8px;background:#0a1020;border:1px solid var(--line);color:var(--ink);font-size:13px;font-variant-numeric:tabular-nums}
 .dm h3,.dm h4{margin:0;font-weight:500}.dm h3{font-size:17px}.dm h4{font-size:13px}
-.dm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:0 4px}
+.dm-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
 .dm-scope,.dm-src{margin:0;color:var(--soft);font-size:12px}
 .dm-tag{padding:3px 10px;border-radius:99px;border:1px solid var(--rule);font-size:12px;color:var(--soft);white-space:nowrap}
 .dm-filters,.dm-filters div{display:flex;flex-wrap:wrap;gap:4px}
@@ -667,7 +667,7 @@
 .dm-table th button{min-height:26px;color:inherit;font:inherit}
 .dm-table [aria-sort=descending] button::after{content:" ↓"}.dm-table [aria-sort=ascending] button::after{content:" ↑"}
 .dm-table tr.off,.dm-table tr.off th{color:#8b93a3}.dm-table tr.off em{opacity:.3}
-.dm-src{padding:0 4px}
+.dm-src{padding:0}
 .dm-note{margin:0;color:var(--mute);font-size:13px}
 @media(min-width:900px){.dm{grid-template-columns:repeat(2,minmax(0,1fr))}.dm>*{grid-column:1/-1}.dm>.dm-card{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.dm *{transition:none!important}}
