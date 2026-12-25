@@ -669,3 +669,17 @@
 .dm-note{margin:0;color:var(--mute);font-size:13px}
 @media(min-width:900px){.dm{grid-template-columns:repeat(2,minmax(0,1fr))}.dm>*{grid-column:1/-1}.dm>.dm-card{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){.dm *{transition:none!important}}
+
+/* upright covers carry lettering the title must not cross: title and cover each get their own side.
+   The cover travels back to the centre as it grows (js/case.js reads this margin). */
+@media(min-width:900px){
+  .c-hero:not(.kv):not(.land) .c-h{font-size:clamp(56px,9vw,170px)}
+  .c-hero:not(.kv):not(.land) .c-h .ln:nth-child(2){text-align:left}
+  html:not(.rm) .c-hero:not(.kv):not(.land) :is(.c-pic,.c-ghost){margin-left:20vw}
+}
+/* too narrow for two columns: title under the cover, as on phones */
+@media(min-width:701px) and (max-width:899px){.c-hero:not(.kv):not(.land) .c-h{font-size:10.5vw;align-content:end;padding-bottom:142px}}
+/* reduced motion: the same arrangement, held still */
+.rm .c-hero:not(.kv):not(.land) .c-pic{width:27svh;height:54svh;top:13svh;bottom:auto;transform:translateX(-50%)}
+@media(min-width:900px){.rm .c-hero:not(.kv):not(.land) .c-pic{width:36svh;height:72svh;left:70%;top:12svh}}
+@media(max-width:700px){.c-hero:not(.kv):not(.land) .c-h{font-size:clamp(48px,13.5vw,96px)}}

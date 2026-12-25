@@ -233,14 +233,16 @@ document.fonts.ready.then(() => MV.lift()).then(() => {
 
 // ---------- hero: poster on the wall → full frame → tilt down the image ----------
 const pic = $('.c-pic');
-const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < 701, s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
+const upright = !$('.c-hero').matches('.kv, .land');
+const shift = () => parseFloat(getComputedStyle(pic).marginLeft) || 0;
+const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < (upright ? 900 : 701), s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
 pic.style.transform = ''; pic.style.borderRadius = ''; // the inline starter in the page hands over to GSAP
 gsap.set(pic, { xPercent: -50 });
 const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
   onUpdate: s => { const p = s.progress, f = Math.round(p * 240);
     $('#hbar').style.transform = `scaleX(${p})`; $('#tc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
     $('#hlabel').textContent = p < .12 ? 'On the wall' : p < .42 ? 'Into frame' : 'Tilt down'; } } });
-T.fromTo(pic, { scale: () => geo().s0, y: () => geo().y0, borderRadius: 10 }, { scale: 1, y: 0, borderRadius: 0, duration: .42, ease: 'power2.inOut' }, 0)
+T.fromTo(pic, { scale: () => geo().s0, x: 0, y: () => geo().y0, borderRadius: 10 }, { scale: 1, x: () => -shift(), y: 0, borderRadius: 0, duration: .42, ease: 'power2.inOut' }, 0)
  .to(pic, { y: () => { const g = geo(); return Math.min(0, g.vh - g.h); }, duration: .58, ease: 'power1.inOut' }, .42)
  .to('.c-h', { yPercent: -18, autoAlpha: 0, duration: .14, ease: 'power2.inOut' }, .04)
  .to('.c-k, .c-meta', { autoAlpha: 0, y: -16, duration: .08 }, .03)
