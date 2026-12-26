@@ -32,7 +32,7 @@ Two practices with equal weight, offered as distinct services: product design (U
 
 - Existing static site (HTML, CSS, JavaScript, no build step), published with GitHub Pages. Code rules are in `CLAUDE.md`.
 - The site's copy is in English.
-- **Figures are pending the owner's review.** Do not repeat them in new places or add to them until she confirms them. This covers the home figures (10M+ downloads, 1,000+ icons, 40% faster delivery) and the figures on the case pages.
+- **Figures are pending the owner's review.** Do not repeat them in new places or add to them until she confirms them. This covers the home figures (10M+ downloads, 1,000+ icons, 40% faster allocation) and the figures on the case pages.
 - **The 3D project names and descriptions are provisional** drafts, not yet approved by the owner.
 
 ## Evidence on Hand
