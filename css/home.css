@@ -6,6 +6,7 @@
 .pre .bot{display:flex;align-items:end;justify-content:space-between;gap:16px}
 .pre .num{font-family:var(--serif);font-size:clamp(88px,16vw,220px);line-height:.8;letter-spacing:-.03em;font-weight:200;font-style:normal}
 .pre .rule{position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.seen .pre{display:none}
 /* hero */
 /* hero pin: 380svh total (≈280svh of film). CSS sticky, not a JS pin, so touch scroll is never captured */
 .hero{position:relative;height:380svh}
