@@ -441,3 +441,11 @@ if (fl) {
   });
 }
 })();
+
+// drawings keep their type at a real pixel size, whatever the frame scales them to
+{
+  const sized = new ResizeObserver(es => es.forEach(({ target: s }) => {
+    const v = s.viewBox.baseVal, r = s.getBoundingClientRect(); if (r.width && r.height) s.style.setProperty('--k', (1 / Math.min(r.width / v.width, r.height / v.height)).toFixed(3));
+  }));
+  document.querySelectorAll('.bd svg').forEach(s => sized.observe(s));
+}
