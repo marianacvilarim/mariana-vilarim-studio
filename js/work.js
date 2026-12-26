@@ -42,7 +42,7 @@ pills.forEach(b => b.addEventListener('click', () => {
   if (G) gsap.fromTo(vis.map(r => r.firstElementChild), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'expo.out', stagger: .05, clearProps: 'opacity,visibility,transform' });
   window.ScrollTrigger && ScrollTrigger.refresh();
   const top = $('#list').getBoundingClientRect().top + scrollY - 20;
-  if (scrollY > top) MV.lenis ? MV.lenis.scrollTo(top, { duration: 1.2 }) : scrollTo(0, top);
+  if (scrollY > top) MV.lenis ? MV.lenis.scrollTo(top, { duration: .6 }) : scrollTo(0, top);
   cur = -1; requestAnimationFrame(pick);
 }));
 

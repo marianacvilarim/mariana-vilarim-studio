@@ -37,8 +37,9 @@ const heroSeq = MV.Seq($('#heroCv'), 'hero', { d: 150, m: 75 });
 // the process film is a landscape frame at every width: phones get the 720px cut, wider screens the 1280px one
 const methSeq = MV.Seq($('#methodCv'), 'method', 110, { set: innerWidth < 900 ? 'm' : 'd' });
 
-// ---------- preloader: real progress = key frames decoded. Skipped when arriving from a case ----------
-let entered = false; const t0 = performance.now(), quick = MV.arrived;
+// ---------- preloader: real progress = key frames decoded. Skipped when arriving from a case, or after the first visit of a session ----------
+let seen = false; try { seen = !!sessionStorage.getItem('mv-seen'); sessionStorage.setItem('mv-seen', '1'); } catch (e) {}
+let entered = false; const t0 = performance.now(), quick = MV.arrived || seen;
 if (quick) $('#pre').style.display = 'none';
 heroSeq.onload = () => {
   const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);

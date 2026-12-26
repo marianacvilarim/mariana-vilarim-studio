@@ -61,7 +61,7 @@ const nav = $('#nav'), drawer = $('#drawer'), burger = $('#burger');
 let navHidden = false, lastY = scrollY, navFocus = false;
 function showNav(show) {
   if (!nav || show === !navHidden) return; navHidden = !show;
-  if (G) gsap.to(nav, { yPercent: show ? 0 : -110, duration: show ? .7 : .35, ease: show ? 'expo.out' : 'power2.out', overwrite: 'auto' });
+  if (G) gsap.to(nav, { yPercent: show ? 0 : -110, duration: show ? .25 : .2, ease: 'power3.out', overwrite: 'auto' });
   else nav.classList.toggle('hide-css', !show);
 }
 MV.navScroll = (y, dir) => {
@@ -107,9 +107,9 @@ MV.go = (href, title = '', kicker = '') => {
   MV.lenis?.stop();
   gsap.timeline({ onComplete: () => { location.href = href; } })
     .set(veil, { visibility: 'visible', pointerEvents: 'auto' })
-    .fromTo(veil, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .9, ease: 'expo.inOut' })
-    .fromTo($$('.veil-in > *', veil), { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .7, stagger: .06, ease: 'expo.out' }, '-=.35')
-    .fromTo($('.veil-bar i', veil), { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power2.inOut' }, '-=.4');
+    .fromTo(veil, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .35, ease: 'power3.inOut' })
+    .fromTo($$('.veil-in > *', veil), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .25, stagger: .03, ease: 'power3.out' }, '-=.15')
+    .fromTo($('.veil-bar i', veil), { scaleX: 0 }, { scaleX: 1, duration: .2, ease: 'power2.inOut' }, '-=.3');
 };
 // lift the veil when the page arrives through one
 MV.arrived = (() => { let v = false; try { v = !!sessionStorage.getItem('mv-veil'); sessionStorage.removeItem('mv-veil'); } catch (e) {} return v; })();
@@ -118,8 +118,8 @@ MV.lift = () => new Promise(res => {
   if (!veil || !root.classList.contains('veiled')) return res();
   if (!window.gsap || rm) { root.classList.remove('veiled'); return res(); }
   gsap.timeline({ onComplete: () => { root.classList.remove('veiled'); gsap.set(veil, { clearProps: 'all' }); res(); } })
-    .to($$('.veil-in > *', veil), { y: -20, autoAlpha: 0, duration: .3, stagger: .03, ease: 'power2.out' })
-    .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.15');
+    .to($$('.veil-in > *', veil), { y: -12, autoAlpha: 0, duration: .12, stagger: .01, ease: 'power2.out' })
+    .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: .3, ease: 'power3.inOut' }, '-=.08');
 });
 // ---------- cover → case: the clicked cover grows into the case hero (cross-document view transition).
 // Only that one element morphs; the pages crossfade under it (css/core.css). Without support, or with
@@ -171,17 +171,17 @@ if (G) {
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || !lenis) return;
     const id = a.getAttribute('href'); const el = id === '#top' || id === '#' ? 0 : $(id);
-    if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: 2, easing: t => 1 - Math.pow(1 - t, 4) }); }
+    if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: .8, easing: t => 1 - Math.pow(1 - t, 4) }); }
   });
   // masked line reveals for anything marked .rv
-  MV.reveals = (root = document) => $$('.rv .ln>span', root).forEach(el => gsap.from(el, { yPercent: 115, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+  MV.reveals = (root = document) => $$('.rv .ln>span', root).forEach(el => gsap.from(el, { yPercent: 115, duration: .7, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
   // fade-rise for blocks marked .fx
-  MV.rise = (root = document) => $$('.fx', root).forEach(el => gsap.from(el, { y: 36, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  MV.rise = (root = document) => $$('.fx', root).forEach(el => gsap.from(el, { y: 24, autoAlpha: 0, duration: .6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   // counters: data-count="10" data-suffix="M+"
   MV.counters = (root = document) => $$('[data-count]', root).forEach(el => {
     const to = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 }, fmt = v => (to >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + (el.dataset.suffix || '');
     el.textContent = (el.dataset.prefix || '') + fmt(0);
-    gsap.to(o, { v: to, duration: 2.2, ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.to(o, { v: to, duration: 1.2, ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   // fonts and images change heights after first layout: re-measure once each settles
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
