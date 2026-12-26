@@ -17,7 +17,7 @@ const steps = [
   { t: 'Interface design', tag: 'Material', d: '*Type*, *colour* and *material* go on together, so every surface has a reason.' },
   { t: '3D & motion', tag: 'Camera', d: 'Then the *camera* moves: renders, transitions and *scroll stories* that walk people through the idea. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
 ];
-$('#plist').innerHTML = steps.map((s, i) => `<div class="prow"><div class="ph"><span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i></div><div class="pd"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
+$('#plist').innerHTML = steps.map((s, i) => `<div class="prow">${G ? `<button type="button" class="ph" aria-expanded="false" aria-controls="pd-${i + 1}">` : '<div class="ph">'}<span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i>${G ? '</button>' : '</div>'}<div class="pd" id="pd-${i + 1}"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
 
 const W = MV.words($('#lit'));
 
@@ -250,16 +250,26 @@ document.fonts.ready.then(() => {
 
 // ---- Chapter 3: process. 110 frames; step number, row and its bar follow the frames ----
 const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .3, .58, .82], PK = P.map(r => [...r.querySelectorAll('.kw')]);
-ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom', onUpdate: s => {
+const PH = $$('.prow .ph');
+const method = ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom', onUpdate: s => {
   const p = s.progress, fr = Math.round(p * 109); methSeq.draw(fr);
   const i = Math.max(0, at.filter(a => p >= a).length - 1);
   P.forEach((r, k) => r.classList.toggle('on', k === i));
+  PH.forEach((h, k) => h.setAttribute('aria-expanded', k === i));
   PF.forEach((f, k) => { const a = at[k], b = at[k + 1] ?? 1; f.style.transform = `scaleX(${MV.clamp((p - a) / (b - a))})`; });
   const a = at[i], b = at[i + 1] ?? 1, local = (p - a) / (b - a);
   PK.forEach((ks, k) => ks.forEach((w, j) => w.classList.toggle('is-lit', k === i && local >= (j + .4) / ks.length * .7)));
   $('#mnum').textContent = '0' + (i + 1); $('#mtag').textContent = steps[i].tag; $('#mfr').textContent = `F ${String(fr + 1).padStart(3, '0')} / 110`;
 } });
 P[0].classList.add('on');
+PH[0].setAttribute('aria-expanded', 'true');
+// a tap or click on a row scrolls to its step, so scroll position stays the only thing that opens rows
+PH.forEach((h, i) => h.addEventListener('click', e => {
+  const a = at[i], b = at[i + 1] ?? 1;
+  const y = method.start + (method.end - method.start) * (a + (b - a) * .75); // far enough in that the step's keywords are lit
+  if (!e.detail) MV.lenis ? MV.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); // keyboard: no animation
+  else MV.lenis ? MV.lenis.scrollTo(y, { duration: .8, easing: t => 1 - Math.pow(1 - t, 4) }) : scrollTo({ top: y, behavior: 'smooth' });
+}));
 gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: '#method', start: 'top bottom', end: 'top top', scrub: true } });
 // the process film downloads only for visitors who get near it
 ScrollTrigger.create({ trigger: '#method', start: 'top 200%', onEnter: () => methSeq.start(4) });

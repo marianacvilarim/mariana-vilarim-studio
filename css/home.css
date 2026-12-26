@@ -84,18 +84,28 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kw.is-lit{color:var(--ink)}
 .plist{margin-top:clamp(16px,2vw,24px);border-top:1px solid var(--line)}
 .prow{position:relative;border-bottom:1px solid var(--line)}
-.prow .ph{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;padding:16px 0;font-size:17px;color:var(--mute);transition:color .3s}
+.prow .ph{display:grid;grid-template-columns:40px minmax(0,1fr) 16px;align-items:center;width:100%;text-align:left;padding:16px 0;font-size:17px;color:var(--mute);transition:color .3s}
+/* hover: the row answers before the click */
+.prow .n,.prow b{transition:color .2s,translate .2s var(--eo,cubic-bezier(.23,1,.32,1))}
+@media(hover:hover) and (pointer:fine){
+  .prow button.ph:hover{color:var(--ink)}
+  .prow button.ph:hover .n,.prow button.ph:hover .pm{color:var(--acc)}
+  .prow button.ph:hover b{translate:6px 0}
+}
+.mhint{margin-left:auto;align-self:center;font-size:13px;color:var(--mute)}
+.mhint .t,.rm .mhint{display:none}
+@media(hover:none){.mhint .t{display:inline}.mhint .c{display:none}}
 .prow .n{font-size:13px}
 .prow b{font-weight:500}
 .prow .pm{position:relative;width:14px;height:14px}
 .prow .pm::before,.prow .pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor}
 .prow .pm::after{transform:rotate(90deg);transition:transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
 .prow .pd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s var(--eo,cubic-bezier(.23,1,.32,1))}
-.prow .pd>div{overflow:hidden}
+.prow .pd>div{overflow:hidden;visibility:hidden;transition:visibility .3s}
 .prow .pd p{padding:0 0 18px 40px;max-width:46ch;color:var(--mute);font-size:15px;line-height:1.55}
 .prow .pd .kw{color:var(--mute);font-weight:500}.prow .pd .kw.is-lit{color:var(--ink)}
 .prow .pf{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left}
-.prow.on .ph{color:var(--ink)}.prow.on .pm::after{transform:rotate(0)}.prow.on .pd{grid-template-rows:1fr}
+.prow.on .ph{color:var(--ink)}.prow.on .pm::after{transform:rotate(0)}.prow.on .pd{grid-template-rows:1fr}.prow.on .pd>div{visibility:visible}
 .mframe{position:relative;height:min(74svh,46vw);border-radius:4px;overflow:hidden;background:#04070e}
 .mframe canvas{filter:saturate(.55) brightness(.86) contrast(1.06)}
 .mframe .tint{position:absolute;inset:0;background:#1c2c4d;mix-blend-mode:multiply;opacity:.42;pointer-events:none}
@@ -125,7 +135,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(min-width:900px){.about .ag{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;align-items:center}.ag .ph{aspect-ratio:auto;height:min(72svh,46vw)}}
 .rm .hero,.rm .method{height:auto}.rm .stage,.rm .mstage{position:relative}
 .rm .tb,.rm .tc{display:none}.rm .ta .rmo{display:block}.rm .ta .big{font-size:clamp(56px,9vw,150px)}.rm .bars::before,.rm .bars::after{display:none}
-.rm .mstage{height:auto;min-height:100svh}.rm .prow .pd{grid-template-rows:1fr}.rm .prow .ph{color:var(--ink)}.rm .prow .pm::after{transform:none}
+.rm .mstage{height:auto;min-height:100svh}.rm .prow .pd{grid-template-rows:1fr}.rm .prow .pd>div{visibility:visible}.rm .prow .ph{color:var(--ink)}.rm .prow .pm::after{transform:none}
 .rm .lit .w,.rm .kw{color:var(--ink)}.rm .grain{animation:none}.rm .cur{display:none}
 
 /* ---- additions: final pass ---- */
