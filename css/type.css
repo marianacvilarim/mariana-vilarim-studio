@@ -1,0 +1,10 @@
+/* one type scale, phone first. Display words (hero, page titles, contact) keep their own fitted sizes. */
+:root{--t-label:11px;--t-cap:13px;--t-body:15px;--t-sub:20px;--t-board:26px;--t-sec:48px}
+@media(min-width:900px){:root{--t-label:12px;--t-cap:14px;--t-body:17px;--t-sub:24px;--t-board:40px;--t-sec:96px}}
+.lbl,.up,.beat .n,.c-meta dt,.veil-k,.mtag,.c-shot .tag,.rd-k li,.hud,.dd .lab,.opp,.cmp .la,.cmp .lb{font-size:var(--t-label)}
+.copy,.foot,.c-shot figcaption,.c-rhead .tnum,.fcap .note,.fcap .cap b,.c-proto .note,.rd-t figcaption,.art figcaption,.dfoot,.stats span,.imp small.s,.c-meta dd,.facts,.wrow .k,.cap .k,.hstep .n,.ws .n,.pt-n,.anno span{font-size:var(--t-cap)}
+.beat p,.hstep p,.c-body,.c-facts div,.feats p,.imp .it>span,.qp,.dt p,.ws p,.pt-copy p,.wrow .d,.prow .pd p,.bio,.imm-tx p,.w-sub p,.w-d,.fcap .cap,.loc{font-size:var(--t-body)}
+.hstep h3,.cap h3,.feats b,.prow .ph,.dm h3{font-size:var(--t-sub)}
+/* section titles */
+.h2,.whd .h2,.method .h2,.c-rhead .h2,.c-how .h2,.c-ntx .h2,.c-cmp .h2,.c-impact .h2,.fh .h2,.dt .h2,.wh .h2,.pt-head .h2,.dm-head .h2,.work.reel .whd .h2,.imm-tx h2,.imm-tx .h2,.c-pal h2,.rd-h h3{font-size:var(--t-sec);line-height:1.02}
+@media(orientation:landscape) and (max-height:520px){:root{--t-sec:40px}.c-meta dd{font-size:12px}}

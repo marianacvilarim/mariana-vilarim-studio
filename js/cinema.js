@@ -12,7 +12,11 @@ if (hero) {
   const fit = () => megas.forEach(l => {
     const s = l.firstElementChild; l.style.fontSize = '100px';
     const w = s.getBoundingClientRect().width, max = l.parentElement.parentElement.clientWidth;
-    if (w) l.style.fontSize = Math.floor(Math.min(100 * max / w * .995, innerHeight * .36)) + 'px';
+    if (!w) return;
+    // desktop: the word takes about 70% of the width. Phones: the full measure
+    const wide = innerWidth > 700, size = Math.floor(Math.min(100 * max / w * (wide ? .775 : .995), innerHeight * .36));
+    l.style.fontSize = size + 'px';
+    const kick = $('.kick', l.parentElement); if (kick) kick.style.fontSize = Math.round(size * (wide ? .4 : .45)) + 'px';
   });
   megas.forEach(l => {
     const s = l.firstElementChild, t = s.textContent.trim();
