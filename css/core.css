@@ -160,7 +160,7 @@ sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);lette
 @keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
 
 /* reduced motion */
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before,.cue::after{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before,.scue i{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
 .rm .grain,.rm .rec::before{animation:none}.rm .cur{display:none}
 .rm .bars::before,.rm .bars::after{display:none}
 
@@ -210,3 +210,9 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
   :is(.nav a,.drawer a,.foot a,.crumb a,.rail a,a.ul,a.mail,a.pv,a.nx,.pt-tabs button,.dm-reset,.ppl .pr,.tg button,.fchips button,.c-ntx a):active{opacity:.55}
   :is(.wcard,.wrow,.w-row a):active{filter:brightness(.72)}
 }
+
+/* scroll indication: says the page moves, then gets out of the way */
+.scue{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .3s,visibility .3s}
+.scue i{font-style:normal;letter-spacing:0;animation:scue 1.6s cubic-bezier(.4,0,.2,1) infinite}
+.scue.gone{opacity:0;visibility:hidden}
+@keyframes scue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}

@@ -214,3 +214,12 @@ if (fine && G) {
   });
 }
 })();
+
+// scroll indication on the home page and the cases: shown at the top, gone on the first scroll
+if (document.querySelector('.hero, .c-hero')) {
+  const cue = document.createElement('div');
+  cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = 'Scroll<i>↓</i>';
+  document.body.append(cue);
+  const sync = () => cue.classList.toggle('gone', scrollY > 40);
+  addEventListener('scroll', sync, { passive: true }); sync();
+}

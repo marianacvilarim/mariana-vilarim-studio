@@ -141,7 +141,7 @@ const NOTES = {
 };
 const noteKey = src => { const f = src.split('/').pop(); return f === 'cover.webp' ? `cover.webp@${slug}` : f; };
 
-const targets = $$('.c-shot .fr, .qf .qi, .ag .ph, .rd-ph');
+const targets = $$('.c-shot:not(.dg-shot) .fr, .qf .qi, .ag .ph, .rd-ph');
 if (targets.length && 'HTMLDialogElement' in window) {
   const items = [], seen = new Map();
   const dlg = h('dialog', 'vw', `

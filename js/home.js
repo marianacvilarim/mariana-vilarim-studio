@@ -69,7 +69,7 @@ function enter() {
     .set('#pre', { display: 'none' })
     .from('.ta .ln:not(.mega)>span', { y: i => innerHeight * (i ? .09 : .13), duration: 1.2, ease: 'expo.out', stagger: .09 }, .38)
     .from('#intro', { autoAlpha: 0, y: 14, duration: .9, ease: 'expo.out' }, .62)
-    .from('.hud, .cue, .nav', { autoAlpha: 0, duration: .7, ease: 'power1.out' }, .62);
+    .from('.hud, .nav', { autoAlpha: 0, duration: .7, ease: 'power1.out' }, .62);
 }
 
 // ---------- index view: preview follows the pointer ----------
@@ -93,7 +93,7 @@ const H = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: 
     $('#tc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
     const p = s.progress; $('#hlabel').textContent = p < .18 ? 'Outside' : p < .44 ? 'The wall' : p < .74 ? 'Interiors' : 'Work';
   } } });
-H.to('.cue', { autoAlpha: 0, duration: .03 }, .01)
+H.to({}, { duration: .03 }, .01)
  .fromTo('#intro > *', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0, duration: .04, stagger: .01, immediateRender: false }, .05)
  .to('#stage', { '--lb': 0, duration: .18, ease: 'power2.inOut' }, .08)
  .to(ln('.ta'), { yPercent: -110, duration: .04, stagger: .012, ease: 'power3.inOut' }, .11)
