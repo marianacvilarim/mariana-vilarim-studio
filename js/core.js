@@ -220,6 +220,13 @@ if (document.querySelector('.hero, .c-hero')) {
   const cue = document.createElement('div');
   cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = 'Scroll<i>↓</i>';
   document.body.append(cue);
-  const sync = () => cue.classList.toggle('gone', scrollY > 40);
+  // home: the cue comes back in every section once scrolling stops, until the last screen. Cases: top only
+  const home = !!document.querySelector('.hero');
+  let idle;
+  const sync = () => {
+    cue.classList.toggle('gone', scrollY > 40);
+    clearTimeout(idle);
+    if (home && scrollY > 40) idle = setTimeout(() => cue.classList.toggle('gone', scrollY + innerHeight * 1.6 > document.documentElement.scrollHeight), 900);
+  };
   addEventListener('scroll', sync, { passive: true }); sync();
 }

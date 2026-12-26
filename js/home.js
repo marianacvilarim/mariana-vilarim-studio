@@ -11,11 +11,12 @@ $('#wgrid').innerHTML = cases.map((c, i) => `<a class="wcard" ${go(c)} data-curs
 $('#wlist').innerHTML = cases.map((c, i) => `<a class="wrow" ${go(c)} data-img="${c.img}"><span class="n tnum">${String(i + 1).padStart(2, '0')}</span><h3>${c.t}</h3><span class="k">${c.k}</span><span class="d">${c.d}</span><span class="ar" aria-hidden="true">→</span></a>`).join('');
 document.querySelectorAll('.wcount').forEach(el => el.textContent = NN);
 
+// the four phases of the Double Diamond
 const steps = [
-  { t: 'Research', tag: 'Lines', d: 'Every project starts as *lines*: who comes in, what they need, where they go. *Plans* and *flows* before any colour.' },
-  { t: 'UX strategy', tag: 'Volume', d: 'The plan becomes *structure*. *Hierarchy*, *proportion* and components are tested in neutral clay.' },
-  { t: 'Interface design', tag: 'Material', d: '*Type*, *colour* and *material* go on together, so every surface has a reason.' },
-  { t: '3D & motion', tag: 'Camera', d: 'Then the *camera* moves: renders, transitions and *scroll stories* that walk people through the idea. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
+  { t: 'Discover', tag: 'Sketch', d: 'It starts as a rough *sketch*: who comes in, what they need, where they go. *Research* before answers.' },
+  { t: 'Define', tag: 'Structure', d: 'The sketch gets *structure*: the problem, the *priorities* and the *flows* the design has to serve.' },
+  { t: 'Develop', tag: 'Volume', d: 'Ideas take *volume* in black and white: *wireframes*, *models* and tests, before any colour.' },
+  { t: 'Deliver', tag: 'Colour', d: 'The last step is a *digital product* in full colour: *UX design* or *3D and motion*. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
 ];
 $('#plist').innerHTML = steps.map((s, i) => `<div class="prow">${G ? `<button type="button" class="ph" aria-expanded="false" aria-controls="pd-${i + 1}">` : '<div class="ph">'}<span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i>${G ? '</button>' : '</div>'}<div class="pd" id="pd-${i + 1}"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
 
@@ -42,6 +43,7 @@ let seen = false; try { seen = !!sessionStorage.getItem('mv-seen'); sessionStora
 let entered = false; const t0 = performance.now(), quick = MV.arrived || seen;
 if (quick) $('#pre').style.display = 'none';
 heroSeq.onload = () => {
+  if (!$('#pre')) return; // removed under reduced motion, while frames are still arriving
   const need = quick ? 1 : heroSeq.keyCount, p = Math.min(1, heroSeq.loaded / need);
   $('#preNum').textContent = Math.round(p * 100); $('#preRule').style.transform = `scaleX(${p})`;
   if (p >= 1 && !entered) { entered = true; setTimeout(enter, quick ? 0 : Math.max(0, 700 - (performance.now() - t0))); }
@@ -52,7 +54,7 @@ setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : 
 
 function enter() {
   document.body.classList.remove('lock');
-  if (!G) { methSeq.start(4); $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); W.forEach(w => w.style.color = 'var(--ink)'); return; }
+  if (!G) { methSeq.start(4); $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); $('#mframe').classList.add('full'); W.forEach(w => w.style.color = 'var(--ink)'); return; }
   const tl = gsap.timeline();
   const jump = () => { const t = location.hash && document.querySelector(location.hash); if (t) MV.lenis ? MV.lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); };
   if (quick) {
@@ -223,7 +225,7 @@ const wallWalk = () => {
       .to(out, { full: 1, duration: .45, ease: 'power1.in' })
       .to(out, { t: 1, duration: .55, ease: 'power2.inOut' });
     ScrollTrigger.create({ trigger: next, start: 'top top+=2', end: 'max', onToggle: s => next.classList.toggle('here', s.isActive) });
-    gsap.fromTo('.mfrom', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: next, start: 'top+=2% top', end: 'top+=25% top', scrub: true } });
+    gsap.fromTo('.mfrom', { opacity: 1 }, { opacity: 0, ease: 'none', scrollTrigger: { trigger: next, start: 'top+=2% top', end: 'top+=8% top', scrub: true } });
     return () => { join = false; sec.classList.remove('join'); next.classList.remove('join', 'here'); out.full = out.t = 0; fade(); pic.style.transform = ''; door.style.removeProperty('--shade'); shape(); };
   });
   if (fine) {
@@ -249,11 +251,13 @@ document.fonts.ready.then(() => {
 });
 
 // ---- Chapter 3: process. 110 frames; step number, row and its bar follow the frames ----
-const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .3, .58, .82], PK = P.map(r => [...r.querySelectorAll('.kw')]);
+const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .25, .5, .75], FR = [0, 18, 36, 63, 110], PK = P.map(r => [...r.querySelectorAll('.kw')]);
 const PH = $$('.prow .ph');
 const method = ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom', onUpdate: s => {
-  const p = s.progress, fr = Math.round(p * 109); methSeq.draw(fr);
-  const i = Math.max(0, at.filter(a => p >= a).length - 1);
+  const p = s.progress, i = Math.max(0, at.filter(a => p >= a).length - 1);
+  // each phase gets an equal stretch of scroll and its own run of frames: rough sketch, clean sketch, black and white, colour
+  const fr = Math.min(109, Math.floor(FR[i] + (FR[i + 1] - FR[i]) * (p - at[i]) * 4)); methSeq.draw(fr);
+  $('#mframe').classList.toggle('full', i !== 2);
   P.forEach((r, k) => r.classList.toggle('on', k === i));
   PH.forEach((h, k) => h.setAttribute('aria-expanded', k === i));
   PF.forEach((f, k) => { const a = at[k], b = at[k + 1] ?? 1; f.style.transform = `scaleX(${MV.clamp((p - a) / (b - a))})`; });
@@ -261,7 +265,7 @@ const method = ScrollTrigger.create({ trigger: '#method', start: 'top top', end:
   PK.forEach((ks, k) => ks.forEach((w, j) => w.classList.toggle('is-lit', k === i && local >= (j + .4) / ks.length * .7)));
   $('#mnum').textContent = '0' + (i + 1); $('#mtag').textContent = steps[i].tag; $('#mfr').textContent = `F ${String(fr + 1).padStart(3, '0')} / 110`;
 } });
-P[0].classList.add('on');
+P[0].classList.add('on'); $('#mframe').classList.add('full');
 PH[0].setAttribute('aria-expanded', 'true');
 // a tap or click on a row scrolls to its step, so scroll position stays the only thing that opens rows
 PH.forEach((h, i) => h.addEventListener('click', e => {
