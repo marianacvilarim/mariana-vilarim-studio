@@ -107,7 +107,7 @@ MV.go = (href, title = '', kicker = '') => {
   MV.lenis?.stop();
   gsap.timeline({ onComplete: () => { location.href = href; } })
     .set(veil, { visibility: 'visible', pointerEvents: 'auto' })
-    .fromTo(veil, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .35, ease: 'power3.inOut' })
+    .fromTo(veil, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: .35, ease: 'power4.out' })
     .fromTo($$('.veil-in > *', veil), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .25, stagger: .03, ease: 'power3.out' }, '-=.15')
     .fromTo($('.veil-bar i', veil), { scaleX: 0 }, { scaleX: 1, duration: .2, ease: 'power2.inOut' }, '-=.3');
 };
@@ -119,7 +119,7 @@ MV.lift = () => new Promise(res => {
   if (!window.gsap || rm) { root.classList.remove('veiled'); return res(); }
   gsap.timeline({ onComplete: () => { root.classList.remove('veiled'); gsap.set(veil, { clearProps: 'all' }); res(); } })
     .to($$('.veil-in > *', veil), { y: -12, autoAlpha: 0, duration: .12, stagger: .01, ease: 'power2.out' })
-    .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: .3, ease: 'power3.inOut' }, '-=.08');
+    .fromTo(veil, { clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)', duration: .3, ease: 'power4.out' }, '-=.08');
 });
 // ---------- cover → case: the clicked cover grows into the case hero (cross-document view transition).
 // Only that one element morphs; the pages crossfade under it (css/core.css). Without support, or with
@@ -169,7 +169,7 @@ if (G) {
     gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
   }
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a || !lenis) return;
+    const a = e.target.closest('a[href^="#"]'); if (!a || !lenis || !e.detail) return; // keyboard (detail 0): native jump, no animation, focus follows
     const id = a.getAttribute('href'); const el = id === '#top' || id === '#' ? 0 : $(id);
     if (el !== null) { e.preventDefault(); lenis.scrollTo(el, { duration: .8, easing: t => 1 - Math.pow(1 - t, 4) }); }
   });
