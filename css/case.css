@@ -279,7 +279,7 @@
 .c-links .pill{min-height:42px;font-size:13px}
 .c-links .pill span{transition:transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
 
-.rail{position:fixed;z-index:50;right:clamp(14px,1.6vw,26px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .5s}
+.rail{position:fixed;z-index:50;right:max(clamp(14px,1.6vw,26px),env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:4px;opacity:0;pointer-events:none;transition:opacity .5s}
 .rail.on{opacity:1;pointer-events:auto}
 .rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:5px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:transparent;transition:color .35s}
 .rail a i{width:14px;height:1px;background:rgba(244,239,230,.3);transition:width .5s var(--ease),background .3s}
@@ -698,3 +698,12 @@
 /* legible small print */
 .ftabs button b{color:var(--mute)}
 .inp span{color:#6f6f6f}
+
+/* a phone on its side: short and wide, so the title drops under the breadcrumb and sits left of the cover */
+@media(orientation:landscape) and (max-height:520px){
+  body.case .c-hero:not(.kv):not(.land) .c-h{font-size:clamp(36px,13svh,64px);align-content:end;padding-bottom:128px}
+  body.case .c-hero:not(.kv):not(.land) .c-h .ln:nth-child(2){text-align:left}
+  html:not(.rm) .c-hero:not(.kv):not(.land) :is(.c-pic,.c-ghost){margin-left:26vw}
+  body.case .c-hero.land:not(.kv) .c-h{font-size:clamp(36px,13svh,64px);padding-bottom:122px}
+  .c-meta{bottom:44px;padding-top:10px}.c-meta dd{font-size:12px;line-height:1.35}
+}

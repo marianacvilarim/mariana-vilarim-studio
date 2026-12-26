@@ -53,6 +53,9 @@ MV.Seq = (cv, name, N, opts = {}) => {
   return S;
 };
 
+// iOS only applies :active styles on tap when something listens for touchstart
+addEventListener('touchstart', () => {}, { passive: true });
+
 // ---------- nav: hides scrolling down, returns scrolling up; glass once scrolled; drawer ----------
 const nav = $('#nav'), drawer = $('#drawer'), burger = $('#burger');
 let navHidden = false, lastY = scrollY, navFocus = false;

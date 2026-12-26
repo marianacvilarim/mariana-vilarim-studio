@@ -160,3 +160,14 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 /* thin strokes over photography need a little shade */
 .hero .ln.mega,.hero .ln.kick,.tb{text-shadow:0 2px 34px rgba(4,7,14,.55)}
 .w-hero h1{font-size:clamp(48px,11.5vw,190px)}
+
+/* phones: the viewer and the chapter rail stay out of the notch and home bar */
+.vw-top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.vw-bot{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+
+/* a phone on its side: the home titles fit between the nav and the lower edge */
+@media(orientation:landscape) and (max-height:520px){
+  .hero .ta{top:68px}
+  .hero .ln.kick{font-size:28px}
+  .hero .ln.mega,.rm .hero .ln.mega{font-size:min(13.6vw,21svh)}
+}
