@@ -292,10 +292,10 @@ mm.add('(min-width: 900px) and (min-height: 640px)', () => {
   const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, refreshPriority: 0 } });
   ScrollTrigger.create({ trigger: '#about', start: 'top 60%', end: () => `+=${innerHeight * 1.2}`, onUpdate: s => lightAbout(s.progress) });
   gsap.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '#about', start: 'top 70%', end: 'top 10%', scrub: .5 } });
-  tl.fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+  tl.fromTo('.ag .ph video', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
 });
 mm.add('(max-width: 899px), (max-height: 639px)', () => {
-  gsap.fromTo('.ag .ph img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.ag .ph video', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
   ScrollTrigger.create({ trigger: '.ag .tx', start: 'top 80%', end: 'bottom 40%', onUpdate: s => lightAbout(s.progress) });
 });
 
@@ -308,4 +308,17 @@ if (fine) $$('.wcard').forEach(c => {
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 20); qy(((e.clientY - r.top) / r.height - .5) * 20); });
   c.addEventListener('pointerleave', () => { qx(0); qy(0); });
 });
+})();
+
+// About film: plays once when in view (never by itself under reduced motion); a tap or the button replays it
+(() => {
+  const v = document.querySelector('.ag .ph video'); if (!v) return;
+  const b = v.nextElementSibling;
+  const play = () => { b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
+  v.addEventListener('ended', () => { b.textContent = 'Replay'; b.hidden = false; });
+  b.addEventListener('click', () => { v.currentTime = 0; play(); });
+  v.addEventListener('click', () => v.paused ? play() : (v.pause(), b.textContent = 'Play', b.hidden = false));
+  if (MV.rm) { b.hidden = false; return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: .5 });
+  io.observe(v.parentElement);
 })();

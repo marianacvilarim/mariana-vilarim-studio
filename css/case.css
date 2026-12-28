@@ -708,3 +708,14 @@
   .c-meta{bottom:44px;padding-top:10px}.c-meta dd{font-size:12px;line-height:1.35}
 }
 .arts.dk{background:#0a1020}.arts.dk .art img{padding:0 0 28px}.arts.dk figcaption{color:var(--mute)}
+/* phones: the detail reel is swiped, not scrolled into */
+@media(max-width:899px){
+  .c-reel{height:auto}.c-rstage{position:relative;height:auto;padding:72px 0 40px}
+  .c-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:none;will-change:auto}
+  .c-track::-webkit-scrollbar{display:none}
+  .c-shot{scroll-snap-align:start}.c-shot .in{inset:0}
+  .c-rhead .tnum::before{content:'Swipe →';margin-right:14px}
+}
+.rm .c-rhead .tnum{display:none}
+/* reduced motion on phones: the picture gets its own row instead of collapsing to nothing under the text */
+@media(max-width:899px){.rm .c-scene:not(.pv) .c-sstage{grid-template-rows:auto auto;overflow:visible}.rm .c-scene:not(.pv) .vis{height:auto;min-height:min(60svh,560px);align-self:start}.rm .c-scene.sm .vis{min-height:0;padding-bottom:24px}}

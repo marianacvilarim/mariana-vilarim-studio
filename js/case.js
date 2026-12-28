@@ -286,9 +286,16 @@ run?.(0);
 const track = $('.c-track');
 if (track) {
   const n = $$('.c-shot:not(.end)').length, rn = $('#rn');
+  const count = i => rn && (rn.textContent = `${String(Math.min(n, Math.max(0, i) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`);
+  if (mobile()) {
+    const shots = $$('.c-shot:not(.end)', track);
+    // the shot whose left edge is nearest the gutter is the current one
+    track.addEventListener('scroll', () => { const at = track.scrollLeft + shots[0].offsetLeft; count(shots.reduce((b, s, i) => Math.abs(s.offsetLeft - at) < Math.abs(shots[b].offsetLeft - at) ? i : b, 0)); }, { passive: true });
+  } else {
   gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
     onUpdate: s => rn && (rn.textContent = `${String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`) } });
   $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  }
   gsap.from('.c-shot .fr', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.c-reel', start: 'top 70%' } });
 }
 
