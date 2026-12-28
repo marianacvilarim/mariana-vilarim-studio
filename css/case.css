@@ -707,3 +707,4 @@
   body.case .c-hero.land:not(.kv) .c-h{font-size:clamp(36px,13svh,64px);padding-bottom:122px}
   .c-meta{bottom:44px;padding-top:10px}.c-meta dd{font-size:12px;line-height:1.35}
 }
+.arts.dk{background:#0a1020}.arts.dk .art img{padding:0 0 28px}.arts.dk figcaption{color:var(--mute)}
