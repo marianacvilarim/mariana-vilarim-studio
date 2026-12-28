@@ -718,4 +718,4 @@
 }
 .rm .c-rhead .tnum{display:none}
 /* reduced motion on phones: the picture gets its own row instead of collapsing to nothing under the text */
-@media(max-width:899px){.rm .c-scene:not(.pv) .c-sstage{grid-template-rows:auto auto;overflow:visible}.rm .c-scene:not(.pv) .vis{height:auto;min-height:min(60svh,560px);align-self:start}.rm .c-scene.sm .vis{min-height:0;padding-bottom:24px}}
+@media(max-width:899px){.rm .c-scene:not(.pv) .c-sstage{display:flex;flex-direction:column;align-items:stretch;gap:32px;overflow:visible}.rm .c-scene:not(.pv) .c-sstage>*{flex:none}.rm .c-scene:not(.pv) .vis{height:auto;min-height:min(60svh,560px)}}
