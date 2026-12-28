@@ -317,11 +317,13 @@ mvb && gsap.fromTo(mvb, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDas
 const nx = $('.c-next');
 if (nx) {
   const go = () => MV.go(nx.dataset.href, nx.dataset.title, nx.dataset.kicker);
-  let fired = false;
+  let fired = false, byHand = false;
+  // a restored scroll position (Back button) must not send the visitor forward again
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(t => addEventListener(t, () => { byHand = true; }, { passive: true }));
   const from = () => mobile() ? 'inset(26% 24% 26% 24% round 6px)' : 'inset(22% 38% 22% 38% round 6px)';
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: nx, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
     onUpdate: s => { $('.c-nbar i').style.transform = `scaleX(${s.progress})`;
-      if (s.progress > .995 && !fired && s.direction > 0) { fired = true; go(); }
+      if (byHand && s.progress > .995 && !fired && s.direction > 0) { fired = true; go(); }
       if (s.progress < .9) fired = false; } } })
     .fromTo('.c-nimg', { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
     .fromTo('.c-nimg img', { scale: 1.15 }, { scale: 1, duration: 1 }, 0);
