@@ -1,5 +1,5 @@
 /* one type scale, phone first. Display words (hero, page titles, contact) keep their own fitted sizes. */
-:root{--t-label:11px;--t-cap:13px;--t-body:15px;--t-sub:20px;--t-board:26px;--t-sec:48px}
+:root{--t-label:12px;--t-cap:13px;--t-body:15px;--t-sub:20px;--t-board:26px;--t-sec:48px}
 @media(min-width:900px){:root{--t-label:12px;--t-cap:14px;--t-body:17px;--t-sub:24px;--t-board:40px;--t-sec:96px}}
 .lbl,.up,.beat .n,.c-meta dt,.veil-k,.mtag,.c-shot .tag,.rd-k li,.hud,.dd .lab,.opp,.cmp .la,.cmp .lb{font-size:var(--t-label)}
 .copy,.foot,.c-shot figcaption,.c-rhead .tnum,.fcap .note,.fcap .cap b,.c-proto .note,.rd-t figcaption,.art figcaption,.dfoot,.stats span,.imp small.s,.c-meta dd,.facts,.wrow .k,.cap .k,.hstep .n,.ws .n,.pt-n,.anno span{font-size:var(--t-cap)}
