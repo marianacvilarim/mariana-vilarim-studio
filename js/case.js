@@ -181,6 +181,26 @@ S.pavilion = () => {
   };
 };
 
+// ---------- process timeline: where you are between research and results ----------
+{
+  const parts = $$('[data-stage]'), names = [...new Set(parts.map(x => x.dataset.stage))];
+  if (names.length) {
+    const first = names.map(n => parts.find(x => x.dataset.stage === n));
+    const tl = document.createElement('nav'); tl.className = 'tl'; tl.setAttribute('aria-label', 'Design process');
+    tl.innerHTML = first.map((sec, i) => { sec.id ||= 'stage-' + i; return `<a href="#${sec.id}"><i><b></b></i><span><em class="tnum">0${i + 1}</em> ${names[i]}</span></a>`; }).join('');
+    document.body.append(tl);
+    const links = $$('a', tl), bars = $$('b', tl), top = el => el.getBoundingClientRect().top;
+    const draw = () => {
+      const at = innerHeight * .5, end = $('.contact'), edges = [...first.map(top), top(end || parts.at(-1))];
+      let cur = -1;
+      bars.forEach((b, i) => { const v = Math.max(0, Math.min(1, (at - edges[i]) / Math.max(1, edges[i + 1] - edges[i]))); b.style.transform = `scaleX(${v})`; if (at >= edges[i]) cur = i; });
+      links.forEach((a, i) => { a.classList.toggle('on', i === cur); i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+      tl.classList.toggle('on', cur > -1 && (!end || top(end) > innerHeight * .8));
+    };
+    addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
+  }
+}
+
 // ---------- no motion: a complete static page ----------
 if (!G) {
   LW.forEach(w => w.style.color = 'var(--ink)');

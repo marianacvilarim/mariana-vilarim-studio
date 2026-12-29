@@ -174,3 +174,5 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 .sn li{display:flex;gap:8px;align-items:baseline}
 .sn i{flex:none;font-style:normal;font-size:11px;color:var(--ink)}
 .sn b{font-weight:500;color:var(--ink)}
+.qf .sn{position:absolute;left:0;right:0;top:100%;margin-top:16px}
+.qf:has(.sn){margin-bottom:140px}

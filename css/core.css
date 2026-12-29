@@ -231,3 +231,5 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 .cform .fstat{align-self:center;font-size:14px;color:var(--mute);margin:0}
 @media(max-width:600px){.cform{grid-template-columns:1fr}}
 @media(max-width:899px){.scue{right:2px;bottom:6svh;font-size:9px;gap:6px}.scue i{height:24px}}
+
+.cform{border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}

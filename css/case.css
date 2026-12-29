@@ -747,3 +747,27 @@ body.case .dt .h2{font-size:min(var(--t-sec),14cqi)}
 @media(min-width:900px){.c-notes{padding-right:max(var(--g),150px)}}
 @media(max-width:1099px){.nts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
 @media(max-width:599px){.nts{grid-template-columns:1fr}.nt{max-width:340px;justify-self:center;width:100%}}
+
+/* process timeline, fixed to the foot of the screen */
+.tl{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:0 var(--g) env(safe-area-inset-bottom,0px);background:rgba(10,14,22,.92);border-top:1px solid var(--line);visibility:hidden;opacity:0;transform:translateY(100%);transition:opacity .25s var(--eo),transform .25s var(--eo),visibility 0s .25s}
+.tl.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.tl a{display:grid;gap:8px;align-content:center;min-height:48px;min-width:0;font-size:12px;color:var(--mute);white-space:nowrap;transition:color .2s ease}
+.tl a i{display:block;height:2px;background:var(--line);overflow:hidden}
+.tl a b{display:block;height:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
+.tl a em{font-style:normal;margin-right:4px}
+.tl a.on{color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.tl a:hover{color:var(--ink)}}
+@media(max-width:699px){.tl{gap:4px}.tl a span{opacity:0}.tl a.on span{opacity:1}.tl a:last-child span{justify-self:end}.tl a em{display:none}}
+body:has(.tl) .scue{bottom:max(64px,11svh)}
+/* research: two ways to shop */
+.tl-ways{padding:clamp(48px,7vw,96px) var(--g)}
+.tl-ways .h2{margin-bottom:clamp(28px,3vw,44px)}
+.tl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:clamp(16px,2vw,32px)}
+.tl-cols>div{border-top:1px solid var(--line);padding-top:16px}
+.tl-cols h3{margin:0 0 10px;font-size:18px;font-weight:400}
+.tl-cols ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;color:var(--mute);font-size:14px}
+/* flow: the screens the steps turn into */
+.tl-fig{margin:0 auto;max-width:calc(1440px + 2 * var(--g));padding:0 var(--g) clamp(48px,7vw,96px)}
+.tl-fig .fr{position:relative}
+.tl-fig img{display:block;width:100%;height:auto;border-radius:8px}
+.tl-fig figcaption{margin-top:12px;font-size:13px;color:var(--mute)}

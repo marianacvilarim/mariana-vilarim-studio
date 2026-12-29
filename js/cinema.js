@@ -72,7 +72,7 @@ const PAL = {
 };
 if (document.body.classList.contains('case')) {
   const brief = $('#brief'), cols = PAL[slug];
-  if (brief && cols) {
+  if (brief && cols && !$('[data-stage]')) {
     // whichever of the two inks contrasts more with the swatch
     const lum = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
     const ink = c => { const l = lum(c); return (l + .05) / (lum('#05060a') + .05) > (lum('#ffffff') + .05) / (l + .05) ? '#05060a' : '#fff'; };
@@ -129,7 +129,7 @@ const NOTES = {
 };
 const noteKey = src => { const f = src.split('/').pop(); return f === 'cover.webp' ? `cover.webp@${slug}` : f; };
 
-const targets = $$('.c-shot:not(.dg-shot) .fr, .qf .qi, .rd-ph');
+const targets = $$('.c-shot:not(.dg-shot) .fr, .qf .qi, .rd-ph, .tl-fig .fr');
 if (targets.length && 'HTMLDialogElement' in window) {
   const items = [], seen = new Map();
   const dlg = h('dialog', 'vw', `
