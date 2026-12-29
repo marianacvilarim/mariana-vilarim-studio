@@ -241,3 +241,9 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 main{position:relative}
 .thread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--acc);stroke-width:1;opacity:.7}
 @media(max-width:899px){.thread{display:none}}
+
+/* a still behind each film: the screen is never empty while its frames arrive */
+#heroCv{background:url(../seq/hero/d/000.webp) center/cover no-repeat}
+#methodCv{background:url(../seq/method/d/000.webp) center/cover no-repeat}
+@media(max-aspect-ratio:4/5){#heroCv{background-image:url(../seq/hero/m/000.webp)}}
+@media(max-width:899px){#methodCv{background-image:url(../seq/method/m/000.webp)}}

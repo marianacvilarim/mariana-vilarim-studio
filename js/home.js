@@ -276,7 +276,7 @@ PH.forEach((h, i) => h.addEventListener('click', e => {
 }));
 gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: '#method', start: 'top bottom', end: 'top top', scrub: true } });
 // the process film downloads only for visitors who get near it
-ScrollTrigger.create({ trigger: '#method', start: 'top 200%', onEnter: () => methSeq.start(4) });
+ScrollTrigger.create({ trigger: '#method', start: 'top 300%', end: 'max', onEnter: () => methSeq.start(6), onRefresh: s => { if (s.isActive) methSeq.start(6); } });
 
 // ---- About: the statement lights word by word ----
 const BK = $$('#bio .kw');

@@ -157,7 +157,7 @@ img/ seq/ vid/        assets
 ## 9. Content rules
 
 - Site copy is in English.
-- Do not invent metrics, clients or outcomes. Illustrations, sample data and reconstructions stay labelled as such (see README, "Sources and notes").
+- Do not invent metrics, clients or outcomes. Sample data and reconstructions stay labelled as such. AI illustrations carry no on-page label (owner's decision); keep "Illustration:" in their `alt` text and the note in README "Sources and notes".
 
 ## 10. Run and deploy
 

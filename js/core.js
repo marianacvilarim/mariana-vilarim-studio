@@ -38,19 +38,35 @@ MV.smooth = t => t * t * (3 - 2 * t);
 MV.Seq = (cv, name, N, opts = {}) => {
   const cx = cv.getContext('2d'), set = opts.set || (innerWidth / innerHeight < .8 ? 'm' : 'd'), base = opts.base || '';
   if (typeof N === 'object') N = N[set];
-  const fr = new Array(N); let cur = 0, loaded = 0, started = false;
+  const fr = new Array(N), tries = new Array(N).fill(0); let cur = 0, loaded = 0, started = false, shown = -1;
   const net = navigator.connection, lite = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
   const order = [...new Set([0, ...(lite ? [12, 6, 3] : [12, 6, 3, 1]).flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
   const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
   const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
-  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); };
+  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); shown = im.i; };
   S.size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); S.draw(); };
   let q = 0;
-  function next() { if (q >= order.length) return; const i = order[q++], im = new Image(); im.decoding = 'async';
-    im.onload = () => { im.ok = true; loaded++; if (Math.abs(i - cur) < 6 || i === 0) S.draw(); S.onload?.(); next(); }; im.onerror = next;
-    im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`; fr[i] = im; }
+  // the frames around the visitor jump the queue; the rest follow the key-frame order
+  const pickNext = () => {
+    for (let d = 0; d <= 4; d++) for (const i of [cur + d, cur - d]) if (i >= 0 && i < N && !fr[i] && tries[i] < 3) return i;
+    while (q < order.length) { const i = order[q++]; if (!fr[i] && tries[i] < 3) return i; }
+    return fr.findIndex((f, i) => !f && tries[i] > 0 && tries[i] < 3); // failed earlier: try again
+  };
+  function next() {
+    const i = pickNext(); if (i < 0 || i === undefined) return;
+    const im = new Image(); im.decoding = 'async'; im.i = i; tries[i]++; fr[i] = im;
+    let moved = false;
+    const go = () => { if (!moved) { moved = true; next(); } };
+    const slow = setTimeout(go, 6000); // a stalled file keeps loading, but no longer holds its lane
+    im.onload = () => { clearTimeout(slow); im.ok = true; loaded++; if (i === 0 || shown < 0 || Math.abs(i - cur) < Math.abs(shown - cur)) S.draw(); S.onload?.(); go(); };
+    im.onerror = () => { clearTimeout(slow); fr[i] = undefined; setTimeout(go, 800); };
+    im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`;
+  }
   S.start = (n = 6) => { if (started) return; started = true; for (let k = 0; k < n; k++) next(); };
   new ResizeObserver(S.size).observe(cv);
+  // a phone can drop the canvas while the tab is away: paint again on the way back
+  addEventListener('pageshow', () => S.draw());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) S.draw(); });
   return S;
 };
 
