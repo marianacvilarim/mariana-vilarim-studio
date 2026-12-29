@@ -40,7 +40,10 @@ MV.Seq = (cv, name, N, opts = {}) => {
   if (typeof N === 'object') N = N[set];
   const fr = new Array(N), tries = new Array(N).fill(0); let cur = 0, loaded = 0, started = false, shown = -1;
   const net = navigator.connection, lite = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
-  const order = [...new Set([0, ...(lite ? [12, 6, 3] : [12, 6, 3, 1]).flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const every = steps => [...new Set([0, ...steps.flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const order = every(lite ? [12, 6, 3] : [12, 6, 3, 1]);
+  // until the visitor scrolls, fetch only every third frame: most of the weight is in the other two thirds
+  const first = every([12, 6, 3]).length; let scrolled = scrollY > 0, idle = 0;
   const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
   const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
   S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); shown = im.i; };
@@ -49,11 +52,11 @@ MV.Seq = (cv, name, N, opts = {}) => {
   // the frames around the visitor jump the queue; the rest follow the key-frame order
   const pickNext = () => {
     for (let d = 0; d <= 4; d++) for (const i of [cur + d, cur - d]) if (i >= 0 && i < N && !fr[i] && tries[i] < 3) return i;
-    while (q < order.length) { const i = order[q++]; if (!fr[i] && tries[i] < 3) return i; }
+    while (q < (scrolled ? order.length : first)) { const i = order[q++]; if (!fr[i] && tries[i] < 3) return i; }
     return fr.findIndex((f, i) => !f && tries[i] > 0 && tries[i] < 3); // failed earlier: try again
   };
   function next() {
-    const i = pickNext(); if (i < 0 || i === undefined) return;
+    const i = pickNext(); if (i < 0 || i === undefined) { idle++; return; }
     const im = new Image(); im.decoding = 'async'; im.i = i; tries[i]++; fr[i] = im;
     let moved = false;
     const go = () => { if (!moved) { moved = true; next(); } };
@@ -63,6 +66,7 @@ MV.Seq = (cv, name, N, opts = {}) => {
     im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`;
   }
   S.start = (n = 6) => { if (started) return; started = true; for (let k = 0; k < n; k++) next(); };
+  if (!scrolled) addEventListener('scroll', () => { scrolled = true; const n = idle; idle = 0; for (let k = 0; k < n; k++) next(); }, { once: true, passive: true });
   new ResizeObserver(S.size).observe(cv);
   // a phone can drop the canvas while the tab is away: paint again on the way back
   addEventListener('pageshow', () => S.draw());
