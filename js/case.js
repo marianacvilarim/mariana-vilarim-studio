@@ -41,6 +41,10 @@ function compare(el, onUser) {
   return set;
 }
 
+// ---------- Havan gift flow: the pressed step picks the screen ----------
+$$('.hf').forEach(f => { const ph = $$('.hf-stack .hph', f), bt = $$('.hf-steps button', f);
+  bt.forEach((b, i) => b.addEventListener('click', () => { ph.forEach((el, k) => el.classList.toggle('on', k === i)); bt.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); })); });
+
 // ---------- brief statement ----------
 const lit = $('.c-lit'), LW = lit ? MV.words(lit) : [];
 const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.78)') : ''; });
