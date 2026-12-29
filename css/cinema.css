@@ -78,15 +78,6 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
   html:not(.rm) .c-hero:not(.land) .c-pic{width:min(100%,880px)}
   .c-hero:not(.land) .c-amb{opacity:.7!important;visibility:visible!important}
 }
-.anno{position:absolute;z-index:4;top:50%;width:calc((100vw - 880px)/2 - var(--g) - 18px);max-width:300px;opacity:0;transform:translateY(12px);transition:opacity .25s var(--eo),transform .3s var(--eo);pointer-events:none;display:none}
-.anno.on{opacity:1;transform:none}
-.anno.l{left:var(--g)}
-.anno.r{right:var(--g)}
-.anno::before{content:"";display:block;height:1px;margin-bottom:14px;background:var(--acc)}
-.anno b{display:block;font-family:var(--serif);font-size:clamp(26px,2.4vw,38px);line-height:1;margin-bottom:8px;font-weight:300;font-style:normal}
-.anno span{display:block;font-size:14px;line-height:1.5;color:#d9d5cd}
-@media(min-width:1280px){.anno{display:block}}
-.rm .anno{display:none}
 
 /* ---------- case: palette sampled from the key visual ---------- */
 .c-pal{padding:0 var(--g) clamp(48px,7vw,96px)}
@@ -177,3 +168,9 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
   .hero .ln.kick{font-size:28px}
   .hero .ln.mega,.rm .hero .ln.mega{font-size:min(13.6vw,21svh)}
 }
+
+/* notes under each picture */
+.sn{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:13px;line-height:1.45;color:var(--mute);max-width:64ch}
+.sn li{display:flex;gap:8px;align-items:baseline}
+.sn i{flex:none;font-style:normal;font-size:11px;color:var(--ink)}
+.sn b{font-weight:500;color:var(--ink)}

@@ -44,7 +44,7 @@
 </header>
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
   <nav><a href="#work">Work <small>01</small></a><a href="work/index.html" data-go="All projects" data-kicker="Work">All projects <small>07</small></a><a href="#method">Process <small>02</small></a><a href="#about">About <small>03</small></a><a href="#contact">Let’s talk <small>↗</small></a></nav>
-  <div class="df"><a href="mailto:marianacvilarim@gmail.com">marianacvilarim@gmail.com</a><span>Toronto, Canada</span></div>
+  <div class="df"><a href="#contact">Send a message</a><span>Toronto, Canada</span></div>
 </div>
 
 <main id="top">
@@ -111,6 +111,7 @@
         <a class="imm-pin" href="work/data-visualization.html" data-go="IBM Data Visualization" data-kicker="Guidelines" data-x="747" data-y="185"><span>IBM Data Visualization</span><i aria-hidden="true"></i></a>
         <a class="imm-pin" href="work/pavilion.html" data-go="Pavilion Study" data-kicker="3D · Motion" data-x="1061" data-y="141"><span>Pavilion Study</span><i aria-hidden="true"></i></a>
       </nav>
+      <p class="imm-cue" aria-hidden="true">Scroll to step inside<i></i></p>
       <div class="imm-tx">
         <h2 id="immT">Step <em>inside.</em></h2>
         <p class="imm-hint">Under every render, a drawing.</p>
@@ -123,12 +124,12 @@
   <section class="method" id="method">
     <div class="mstage" id="mstage">
       <div class="mcol">
-        <h2 class="h2 rv"><span class="ln"><span>Process</span></span></h2>
-        <p class="mdd">The Double Diamond method, from first sketch to digital product.</p>
+        <h2 class="h2 rv"><span class="ln"><span>Design <em>process</em></span></span></h2>
+        <p class="mdd">The Double Diamond, shown on one space: croqui, sketch, black and white, render.</p>
         <div class="mcount" aria-hidden="true"><b class="tnum" id="mnum">01</b><span>/ 04</span><span class="mhint"><span class="c">Scroll or click a step ↓</span><span class="t">Scroll or tap a step ↓</span></span></div>
         <div class="plist" id="plist"></div>
       </div>
-      <div class="mframe" id="mframe"><canvas class="seq" id="methodCv" aria-hidden="true"></canvas><div class="tint"></div><div class="vig"></div><img class="mfrom" src="img/passes/lines.webp" alt="" loading="lazy"><div class="mtag up" aria-hidden="true"><span id="mtag">Lines</span><span class="tnum" id="mfr">F 001 / 110</span></div></div>
+      <figure class="mframe" id="mframe"><div class="mshot" id="mshot"><img class="mst" src="img/process/1-croqui.webp" srcset="img/process/1-croqui-800.webp 800w, img/process/1-croqui.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" alt="Loose croqui of the pavilion gallery" width="1280" height="720" loading="lazy" decoding="async"><img class="mst" src="img/process/2-sketch.webp" srcset="img/process/2-sketch-800.webp 800w, img/process/2-sketch.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" alt="Line drawing of the pavilion gallery" width="1280" height="720" loading="lazy" decoding="async"><img class="mst" src="img/process/3-bw.webp" srcset="img/process/3-bw-800.webp 800w, img/process/3-bw.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" alt="Black and white study of the pavilion gallery" width="1280" height="720" loading="lazy" decoding="async"><img class="mst" src="img/process/4-render.webp" srcset="img/process/4-render-800.webp 800w, img/process/4-render.webp 1280w" sizes="(max-width: 899px) 100vw, 55vw" alt="Final render of the pavilion gallery" width="1280" height="720" loading="lazy" decoding="async"><img class="mfrom" src="img/passes/lines.webp" alt="" loading="lazy"></div><ol class="mstages" id="mstages"><li><span class="tnum">01</span>Croqui</li><li><span class="tnum">02</span>Sketch</li><li><span class="tnum">03</span>Black and white</li><li><span class="tnum">04</span>Render</li></ol></figure>
     </div>
   </section>
 
@@ -156,8 +157,15 @@
       <span class="lbl up" style="display:block;margin-bottom:24px">Contact</span>
       <div class="crow">
         <div>
-          <a class="ch rv" href="mailto:marianacvilarim@gmail.com"><span class="ln"><span>Let’s <em>talk</em> <span class="ar">↗</span></span></span></a>
-          <div class="mailrow"><a class="mail" href="mailto:marianacvilarim@gmail.com">marianacvilarim@gmail.com</a><button class="pill copy" type="button" data-copy="marianacvilarim@gmail.com">Copy email<span class="ok" aria-hidden="true">Copied</span></button></div>
+          <p class="ch rv"><span class="ln"><span>Let’s <em>talk</em></span></span></p>
+          <form class="cform" data-key="">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+            <label class="full">Message<textarea name="message" rows="3" required></textarea></label>
+            <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="pill" type="submit">Send message</button>
+            <p class="fstat" role="status"></p>
+          </form>
         </div>
         <svg class="mv mvbig" viewBox="0 0 68 54" aria-hidden="true"><path pathLength="1" d="M4 46 C8 10 18 10 22 28 C26 46 36 46 40 12 L52 46 L64 8"/></svg>
       </div>

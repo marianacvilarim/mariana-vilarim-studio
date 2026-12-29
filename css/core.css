@@ -7,11 +7,11 @@
   color-scheme:dark;
   --bg:#070b14;--bg2:#0c1220;--deep:#04070e;
   --ink:#f4efe6;--mute:#98a0ad;--dim:rgba(244,239,230,.32);
-  --acc:#c4a574;
+  --acc:#d5d9e0;
   --line:rgba(244,239,230,.13);
   --serif:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
   --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --g:max(4.5vw,18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --g:max(4.5vw,18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc((100vw - 1440px)/2));
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-soft:cubic-bezier(.22,1,.36,1);
   --ease-io:cubic-bezier(.65,0,.35,1);
@@ -51,7 +51,7 @@ em{font-style:normal;color:inherit}
 .ul{display:inline-flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid currentColor;font-size:15px;font-weight:500;transition:opacity .25s}
 @media(hover:hover) and (pointer:fine){.ul:hover{opacity:.7}}
 .mv{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
-.wrap{max-width:1320px;margin:0 auto}
+.wrap{max-width:1440px;margin:0 auto}
 .h2{font-size:clamp(60px,11vw,184px);line-height:.9;letter-spacing:-.035em}
 sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);letter-spacing:0;vertical-align:top;margin-left:.5em;color:var(--mute);font-style:normal}
 /* small text links keep their look and gain a 30px hit area */
@@ -89,12 +89,12 @@ sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);lette
 .links{position:relative;display:flex;align-items:center}
 .links a{font-size:14px;color:var(--mute);padding:10px 14px;transition:color .25s}
 @media(hover:hover) and (pointer:fine){.links a:hover{color:var(--ink)}}
-.links a.on{color:var(--acc)}
+.links a.on{color:var(--ink)}
 .ind{position:absolute;left:0;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc);opacity:0;transition:transform .3s var(--eo,cubic-bezier(.23,1,.32,1)),opacity .2s}
 .ind.on{opacity:1}
 .nr{justify-self:end;display:flex;align-items:center;gap:10px}
-.talk{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 20px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;transition:background .25s}
-@media(hover:hover) and (pointer:fine){.talk:hover{background:#fff}}
+.talk{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 2px;color:#b8bec8;font-size:14px;transition:color .25s}
+@media(hover:hover) and (pointer:fine){.talk:hover{color:var(--ink)}}
 .burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center;align-content:center;gap:5px}
 .burger i{display:block;width:16px;height:1.5px;background:var(--ink);transition:transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
 .burger[aria-expanded=true] i:first-of-type{transform:translateY(3.25px) rotate(45deg)}
@@ -105,7 +105,7 @@ sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);lette
 .drawer nav a{font-family:var(--serif);font-size:clamp(48px,13vw,72px);line-height:1;letter-spacing:-.02em;padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-weight:200;font-style:normal}
 .drawer nav a small{font-family:var(--sans);font-size:13px;color:var(--mute);letter-spacing:0}
 .drawer .df{display:grid;gap:8px;font-size:15px;color:var(--mute)}
-@media(max-width:899px){.nav{grid-template-columns:minmax(0,1fr) auto}.links{display:none}.burger{display:grid}.talk{min-height:40px;padding:0 16px}}
+@media(max-width:899px){.nav{grid-template-columns:minmax(0,1fr) auto}.links{display:none}.burger{display:grid}.talk{min-height:44px;padding:0 8px}}
 @media(min-width:900px){.drawer{display:none}}
 
 /* film HUD: timecode, progress, chapter. Same instrument on every page */
@@ -212,7 +212,22 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 }
 
 /* scroll indication: says the page moves, then gets out of the way */
-.scue{position:fixed;z-index:30;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));translate:-50% 0;display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;pointer-events:none;transition:opacity .3s,visibility .3s}
-.scue i{font-style:normal;letter-spacing:0;animation:scue 1.6s cubic-bezier(.4,0,.2,1) infinite}
+.scue{position:fixed;z-index:30;right:max(8px,calc(var(--g)/2 - 8px));bottom:max(24px,10svh);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:10px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);mix-blend-mode:difference;pointer-events:none;transition:opacity .3s,visibility .3s}
+.scue span{writing-mode:vertical-rl}
+.scue i{display:block;width:1px;height:36px;background:currentColor;transform-origin:top;animation:scueline 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scueline{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 .scue.gone,.lock .scue{opacity:0;visibility:hidden}
 @keyframes scue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+/* contact form */
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:32px;max-width:680px}
+.cform label{display:grid;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cform .full{grid-column:1/-1}
+.cform input,.cform textarea{width:100%;font:400 16px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;min-height:44px;transition:border-color .2s}
+.cform textarea{resize:vertical;min-height:96px}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:0;border-color:var(--ink)}
+.cform .hp{position:absolute;left:-9999px}
+.cform button{justify-self:start;background:transparent;color:var(--ink)}
+.cform .fstat{align-self:center;font-size:14px;color:var(--mute);margin:0}
+@media(max-width:600px){.cform{grid-template-columns:1fr}}
+@media(max-width:899px){.scue{right:2px;bottom:6svh;font-size:9px;gap:6px}.scue i{height:24px}}

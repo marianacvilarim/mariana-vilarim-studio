@@ -70,14 +70,6 @@ const PAL = {
   'white-label': [['#0c0750', 24], ['#233a79', 21], ['#ebefde', 20], ['#c9e469', 19], ['#485e90', 17]],
   educme: [['#2f6fe6', 29], ['#add2fb', 19], ['#dcebfd', 19], ['#3f3448', 16], ['#7caef7', 16]],
 };
-// three notes pinned beside the framed poster, one per third of the tilt
-const ANNO = {
-  havan: [['Wordmark', 'The Havan mark sits alone at the top; the name below is set heavy and tight so it reads from across a room.'], ['Rope handle', 'One saturated blue cord ties the paper bag back to the brand colour.'], ['Studio light', 'Headphones, lamp and plinths, lit warm from one side: a department store in a few objects.']],
-  ibm: [['Headline on the grid', 'The three lines of the title sit inside the same rules the shapes are built on.'], ['One lit sphere', 'A single volume among flat quarter circles gives the grid depth.'], ['Striped mark', 'The IBM stripes are echoed by the vertical rules around them.']],
-  simular: [['Tall type', 'Condensed cream capitals on oxblood, with the Deca mark held in the opposite corner.'], ['The arch', 'A curved opening and cove light frame the display table.'], ['Real samples', 'Finish swatches break the bottom edge: what you scan is something you can touch.']],
-  rendering: [['Motion', 'The lettering follows the ellipse of the skylight, as if projected on the ceiling.'], ['3D rendering', 'A curved timber wall carries the title and leads the eye down the corridor.'], ['Leaf light', 'Shadows across the floor pull you toward the next room and the olive tree.']],
-};
-
 if (document.body.classList.contains('case')) {
   const brief = $('#brief'), cols = PAL[slug];
   if (brief && cols) {
@@ -104,21 +96,13 @@ if (document.body.classList.contains('case')) {
     if (G) gsap.fromTo(mq.firstChild, { xPercent: 0 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: mq, start: 'top bottom', end: 'bottom top', scrub: .5 } });
   }
 
-  const heroC = $('.c-hero:not(.land)'), notes = ANNO[slug];
-  if (heroC && notes && G) {
-    const els = notes.map(([t, d], i) => h('div', `anno ${i % 2 ? 'r' : 'l'}`, `<b>${t}</b><span>${d}</span>`));
-    els.forEach(e => $('.c-stage', heroC).append(e));
-    ScrollTrigger.create({ trigger: heroC, start: 'top top', end: 'bottom bottom', onUpdate: s => {
-      const p = s.progress, i = p < .4 ? -1 : p < .6 ? 0 : p < .8 ? 1 : 2;
-      els.forEach((e, k) => e.classList.toggle('on', k === i && p < .995));
-    } });
-  }
   if (G) { ScrollTrigger.sort(); ScrollTrigger.refresh(); }
 }
 
 /* ======================= ZOOM VIEWER + COMMENTARY ======================= */
 // notes per image: [x%, y%, title, text]
 const NOTES = {
+  'havan-v2.webp': [[12.5, 45, 'The event', 'Date, countdown and the link to share.'], [35.6, 26, 'Add gifts', 'Search and categories over the store catalogue.'], [93.5, 45, 'The balance', 'What has been bought and what is still available.']],
   'screens.webp': [[72, 16, 'What matters first', 'Days to the event, gifts and credit sit at the top of the list screen.'], [72, 43, 'Six actions, one grid', 'Add gifts, guests, tasks, messages, event details and the list view, each with its own icon.'], [72, 56, 'One primary action', '“Compartilhar e convidar” is the only solid button: share the list and invite.']],
   'toolkit.webp': [[20, 6, 'The system cover', 'A plain title and rule, so the components carry the colour.'], [64, 27, 'Component in context', 'Greeting, card and actions assembled into a real screen rather than shown loose.'], [66, 92, 'Data tiles', 'Price and information tiles share one outline style.']],
   'cover.webp@data-visualization': [[25, 30, 'Ranked bars', 'One colour per category, values aligned at the right edge.'], [45, 75, 'Lines over time', 'Legend on top, months on the axis, the same order of colours.'], [72, 25, 'Card anatomy', 'Every chart shares a title, legend and action row.']],
@@ -230,6 +214,8 @@ if (targets.length && 'HTMLDialogElement' in window) {
     const chip = h('button', 'zchip', n ? `Zoom <b class="tnum">${n} ${n > 1 ? 'notes' : 'note'}</b>` : 'Zoom'); chip.type = 'button'; chip.setAttribute('aria-label', `Zoom: ${cap}`);
     const host = fr.classList.contains('qi') ? fr.parentElement : fr;
     host.append(chip); fr.classList.add('zoomable'); fr.dataset.cursor = 'Zoom';
+    const figure = fr.closest('figure');
+    if (n && figure) figure.append(h('ol', 'sn', NOTES[noteKey(src)].map(([, , t, d], k) => `<li><i class="tnum" aria-hidden="true">${k + 1}</i><span><b>${t}.</b> ${d}</span></li>`).join('')));
     chip.addEventListener('click', e => { e.stopPropagation(); open(i); });
     fr.addEventListener('click', () => open(i));
     // the frame leans into wherever the pointer is

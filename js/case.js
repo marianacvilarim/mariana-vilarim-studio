@@ -44,10 +44,6 @@ const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.leng
 
 // ---------- demo controls: wired with or without motion (reduced motion updates them instantly) ----------
 const ctl = {
-  bag() {
-    let bag = 1; const badges = $$('.badge');
-    $$('[data-add]').forEach(b => b.addEventListener('click', () => { bag++; badges.forEach(x => { x.textContent = bag; G && gsap.fromTo(x, { scale: 1.35 }, { scale: 1, duration: .32, ease: 'expo.out', overwrite: true }); }); }));
-  },
   toggles() { $$('.tg button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'))); },
   swatches(onUser) {
     const sws = $$('.sws button'), name = $('.cur-f'), img = $('.sframe .b img'); let cur = -1;
@@ -60,27 +56,6 @@ const ctl = {
 
 // ---------- scenes ----------
 const S = {};
-
-// Havan: one phone, four moments. Screens hold, then slide; the phone turns through the scroll
-S.havan = () => {
-  const strip = $('.strip'), rig = $('.rig'), phone = $('.phone'), floats = $$('.float'), done = $('.done'), check = $('.done path');
-  ctl.bag();
-  if (G && fine) {
-    const qx = gsap.quickTo(phone, 'rotationY', { duration: 1, ease: 'expo.out' }), qy = gsap.quickTo(phone, 'rotationX', { duration: 1, ease: 'expo.out' });
-    $('.hv .vis').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 14); qy(-((e.clientY - r.top) / r.height - .5) * 10); });
-    $('.hv .vis').addEventListener('pointerleave', () => { qx(0); qy(0); });
-  }
-  if (check) { check.style.strokeDasharray = 1; check.style.strokeDashoffset = 1; }
-  return (p) => {
-    const seg = Math.min(3, Math.floor(p * 4)), f = Math.min(3, seg + smooth(range(p * 4 - seg, .72, 1)));
-    strip.style.transform = `translateX(${-f * 100}%)`;
-    gsap.set(rig, { rotationY: -18 + 30 * smooth(p), rotationX: 8 - 12 * p, y: Math.sin(p * Math.PI) * -16 });
-    const vh = innerHeight, sc = mobile() ? .78 : 1;
-    floats.forEach((el, k) => gsap.set(el, { y: (.5 - p) * vh * (.35 + k * .18), z: 70 + k * 50, scale: sc, autoAlpha: range(p, .02 + k * .04, .1 + k * .04) * (1 - range(p, .86, .95)) }));
-    const d = range(p, .88, .97); done.style.clipPath = `circle(${d * 150}% at 50% 88%)`;
-    if (check) check.style.strokeDashoffset = 1 - range(p, .93, .99);
-  };
-};
 
 // IBM: the grid draws, shapes land, components fill the cells, tokens name everything
 S.ibm = () => {
@@ -212,7 +187,6 @@ if (!G) {
   if (scene === 'pavilion') { const s = MV.Seq($('#pvCv'), 'hero', { d: 150, m: 75 }, { base: '../' }); s.start(2); s.draw(149); }
   if (scene === 'simular') compare($('.sframe'));
   $$('.c-cmp .cmp').forEach(c => { compare(c); ctl.passes(c); });
-  if (scene === 'havan') ctl.bag();
   if (scene === 'ibm') ctl.toggles();
   if (scene === 'simular') ctl.swatches();
   if (['whitelabel', 'educme', 'dataviz'].includes(scene)) S[scene]()(1);

@@ -19,7 +19,7 @@ scenes are illustrations with sample data, and are labelled that way on the page
 - `js/home.js`, `js/case.js`, `js/work.js` — page timelines and the seven case scenes
 - `js/projects.js` — the project list the home page reads (generated together with the case pages)
 - `img/work/<project>/` — project images (covers, artifacts, screens)
-- `seq/hero` — hero film frames (d = landscape, m = portrait); `seq/method` — process film
+- `seq/hero` — hero film frames (d = landscape, m = portrait); `img/process` — the four process stages (croqui, sketch, black and white, render)
 - `img/` — covers, about photo, render passes, share image (`og.jpg`)
 
 ## v7 case-page sections

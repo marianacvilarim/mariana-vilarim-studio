@@ -168,10 +168,21 @@ $$('[data-clock]').forEach(el => {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false });
   const tick = () => el.textContent = f.format(new Date()); tick(); setInterval(tick, 15000);
 });
-$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { location.href = 'mailto:' + b.dataset.copy; return; }
-  b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800);
+// contact form: with a form-service key it sends straight to the inbox; without one it opens the visitor's mail app
+$$('.cform').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f)), say = t => { f.querySelector('.fstat').textContent = t; };
+  if (d.botcheck) return;
+  const mail = () => { location.href = `mailto:${['marianacvilarim', 'gmail.com'].join('@')}?subject=${encodeURIComponent('Portfolio: ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email)}`; say('Opening your email app.'); };
+  if (!f.dataset.key) return mail();
+  say('Sending…');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, access_key: f.dataset.key, subject: 'Portfolio: ' + d.name }) });
+    if (!r.ok) throw 0;
+    f.reset(); say('Thank you. Your message was sent.');
+  } catch (err) { mail(); }
 }));
+
 
 // ---------- Lenis + ScrollTrigger ----------
 if (G) {
@@ -233,17 +244,16 @@ if (fine && G) {
 })();
 
 // scroll indication on the home page and the cases: shown at the top, gone on the first scroll
-if (document.querySelector('.hero, .c-hero')) {
+{
   const cue = document.createElement('div');
-  cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = 'Scroll<i>↓</i>';
+  cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<span>Scroll</span><i></i>';
   document.body.append(cue);
-  // home: the cue comes back in every section once scrolling stops, until the last screen. Cases: top only
-  const home = !!document.querySelector('.hero');
+  // the cue comes back in every section once scrolling stops, on every page, until the last screen
   let idle;
   const sync = () => {
     cue.classList.toggle('gone', scrollY > 40);
     clearTimeout(idle);
-    if (home && scrollY > 40) idle = setTimeout(() => cue.classList.toggle('gone', scrollY + innerHeight * 1.6 > document.documentElement.scrollHeight), 900);
+    if (scrollY > 40) idle = setTimeout(() => cue.classList.toggle('gone', scrollY + innerHeight * 1.6 > document.documentElement.scrollHeight || (document.querySelector('.contact')?.getBoundingClientRect().top ?? 1e9) < innerHeight * .6), 900);
   };
   addEventListener('scroll', sync, { passive: true }); sync();
 }
