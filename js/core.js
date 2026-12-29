@@ -16,16 +16,17 @@ const MV = window.MV = { $, $$, rm, fine, G, lenis: null };
 // ---------- split a title into masked lines (after fonts load) ----------
 MV.splitLines = el => {
   const tail = el.querySelector('.ar'); tail && tail.remove();
-  const words = el.textContent.trim().split(/\s+/);
+  const words = el.textContent.trim().split(/[ \t\r\n]+/);
   el.innerHTML = words.map(w => `<span class="wd" style="display:inline-block">${w}</span>`).join(' ');
   const lines = []; let top = null;
   el.querySelectorAll('.wd').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines.at(-1).push(w.textContent); });
   el.innerHTML = lines.map((l, i) => `<span class="ln"><span>${l.join(' ')}${i === lines.length - 1 && tail ? tail.outerHTML : ''}</span></span>`).join('');
 };
+// (splitting on plain spaces keeps &nbsp; pairs together)
 // wrap every word of a statement; words listed in data-kw get .kw
 MV.words = el => {
   const KW = (el.dataset.kw || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w${KW.includes(w.replace(/[^\w’']/g, '').toLowerCase()) ? ' kw' : ''}">${w}</span>`).join(' ');
+  el.innerHTML = el.textContent.trim().split(/[ \t\r\n]+/).map(w => `<span class="w${KW.includes(w.replace(/[^\w’']/g, '').toLowerCase()) ? ' kw' : ''}">${w}</span>`).join(' ');
   return $$('.w', el);
 };
 MV.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

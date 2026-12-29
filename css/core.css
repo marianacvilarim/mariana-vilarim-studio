@@ -20,7 +20,7 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--bg)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body.lock{overflow:hidden}
 /* touch: no grey flash, no double-tap delay, controls answer the press and don't get text-selected */
 html{-webkit-tap-highlight-color:transparent}
