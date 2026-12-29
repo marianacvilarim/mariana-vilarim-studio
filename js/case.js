@@ -194,7 +194,7 @@ S.pavilion = () => {
   ScrollTrigger.create({ trigger: '.c-scene', start: 'top 250%', onEnter: () => seq.start(6) });
   const shots = ['01 · Walkway', '02 · The wall', '03 · Interior', '04 · Work wall'];
   return p => {
-    seq.draw(Math.round(p * (seq.N - 1)));
+    seq.draw(p * (seq.N - 1));
     const f = Math.round(p * 720);
     $('#pvF').textContent = String(Math.round(p * 149) + 1).padStart(3, '0');
     $('#pvTc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
@@ -254,7 +254,7 @@ const shift = () => parseFloat(getComputedStyle(pic).marginLeft) || 0;
 const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < (upright ? 900 : 701), s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
 pic.style.transform = ''; pic.style.borderRadius = ''; // the inline starter in the page hands over to GSAP
 gsap.set(pic, { xPercent: -50 });
-const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .9, invalidateOnRefresh: true,
   onUpdate: s => { const p = s.progress, f = Math.round(p * 240);
     $('#hbar').style.transform = `scaleX(${p})`; $('#tc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
     $('#hlabel').textContent = p < .12 ? 'On the wall' : p < .42 ? 'Into frame' : 'Tilt down'; } } });
@@ -308,9 +308,9 @@ if (track) {
     // the shot whose left edge is nearest the gutter is the current one
     track.addEventListener('scroll', () => { const at = track.scrollLeft + shots[0].offsetLeft; count(shots.reduce((b, s, i) => Math.abs(s.offsetLeft - at) < Math.abs(shots[b].offsetLeft - at) ? i : b, 0)); }, { passive: true });
   } else {
-  gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+  gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true,
     onUpdate: s => rn && (rn.textContent = `${String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`) } });
-  $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
   }
   gsap.from('.c-shot .fr', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.c-reel', start: 'top 70%' } });
 }

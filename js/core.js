@@ -38,7 +38,7 @@ MV.smooth = t => t * t * (3 - 2 * t);
 MV.Seq = (cv, name, N, opts = {}) => {
   const cx = cv.getContext('2d'), set = opts.set || (innerWidth / innerHeight < .8 ? 'm' : 'd'), base = opts.base || '';
   if (typeof N === 'object') N = N[set];
-  const fr = new Array(N), tries = new Array(N).fill(0); let cur = 0, loaded = 0, started = false, shown = -1;
+  const fr = new Array(N), tries = new Array(N).fill(0); let cur = 0, pos = 0, loaded = 0, started = false, shown = -1;
   const net = navigator.connection, lite = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
   const every = steps => [...new Set([0, ...steps.flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
   const order = every(lite ? [12, 6, 3] : [12, 6, 3, 1]);
@@ -46,7 +46,15 @@ MV.Seq = (cv, name, N, opts = {}) => {
   const first = every([12, 6, 3]).length; let scrolled = scrollY > 0, idle = 0;
   const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
   const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
-  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); shown = im.i; };
+  const paint = im => { const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); };
+  // i may fall between two frames: the next one is laid over at that fraction when both have arrived
+  S.draw = (i = pos) => {
+    pos = Math.max(0, Math.min(N - 1, i)); cur = Math.round(pos);
+    if (!cv.width) return;
+    const lo = Math.floor(pos), t = pos - lo, a = fr[lo], b = fr[lo + 1];
+    if (t > .02 && a?.ok && b?.ok) { paint(a); cx.globalAlpha = t; paint(b); cx.globalAlpha = 1; shown = cur; return; }
+    const im = pick(cur); if (!im) return; paint(im); shown = im.i;
+  };
   S.size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); S.draw(); };
   let q = 0;
   // the frames around the visitor jump the queue; the rest follow the key-frame order
