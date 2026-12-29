@@ -398,6 +398,7 @@ const film = $('.c-film');
 if (film) {
   const st = $('.c-fstage', film), scr = $('.fscreen', film), v = $('video', scr), tc = $('.ftc', scr), pr = $('.fprog', scr), btn = $('.fplay', scr), cap = $('.fcap .cap', film), tabs = $$('.ftabs button', film);
   let inView = false, held = false;
+  if (v.dataset.srcM && matchMedia('(max-width: 899px)').matches) { v.poster = v.dataset.posterM; v.src = v.dataset.srcM; scr.classList.add('tall'); }
   const sync = () => { scr.classList.toggle('paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play film' : 'Pause film'); scr.dataset.cursor = v.paused ? 'Play' : 'Pause'; };
   const play = () => { if (!held) { v.preload = 'auto'; v.play().catch(sync); } };
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
