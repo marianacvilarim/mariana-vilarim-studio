@@ -507,15 +507,14 @@ if (G && !rm) $$('.c-data .dbars').forEach(b => {
 const fl = $('.c-flow');
 if (fl) {
   const steps = $$('.ws', fl), n = steps.length;
-  steps.forEach(s => $$('svg *', s).forEach(e => e.setAttribute('pathLength', 1)));
-  const parts = new Map(steps.map(s => [s, [$('svg', s), $('.arr b', s)]]));
-  const one = (s, a, r) => { const [svg, b] = parts.get(s); s.style.opacity = (.22 + .78 * a).toFixed(3); svg.style.setProperty('--d', (1 - a).toFixed(3));
-    if (b) { b.style.transform = `scaleX(${r.toFixed(3)})`; b.style.setProperty('--r', r.toFixed(3)); } };
-  const all = p => steps.forEach((s, k) => one(s, smooth(range(p, k / n * .86, (k + .55) / n * .86)), smooth(range(p, (k + .5) / n * .86, (k + 1) / n * .86))));
+  const layers = steps.map((s, k) => $(`.wfig [data-s="${k}"]`, fl));
+  const one = (s, a) => { const g = layers[steps.indexOf(s)]; s.style.opacity = (.22 + .78 * a).toFixed(3);
+    if (g) { g.style.opacity = (.1 + .9 * a).toFixed(3); g.style.setProperty('--d', (1 - a).toFixed(3)); } };
+  const all = p => steps.forEach((s, k) => one(s, smooth(range(p, k / n * .86, (k + .8) / n * .86))));
   if (rm || !G) all(1);
   else mm.add({ d: '(min-width: 900px)', m: '(max-width: 899px)' }, c => {
     if (c.conditions.d) { const s = ST.create({ trigger: fl, start: 'top 35%', end: 'bottom bottom', onUpdate: s => all(s.progress) }); all(s.progress); }
-    else steps.forEach(s => { const t = ST.create({ trigger: s, start: 'top 88%', end: 'top 52%', onUpdate: t => one(s, smooth(t.progress), 0) }); one(s, smooth(t.progress), 0); });
+    else steps.forEach(s => { const t = ST.create({ trigger: s, start: 'top 88%', end: 'top 52%', onUpdate: t => one(s, smooth(t.progress)) }); one(s, smooth(t.progress)); });
   });
 }
 })();
@@ -526,4 +525,14 @@ if (fl) {
     const v = s.viewBox.baseVal, r = s.getBoundingClientRect(); if (r.width && r.height) s.style.setProperty('--k', (1 / Math.min(r.width / v.width, r.height / v.height)).toFixed(3));
   }));
   document.querySelectorAll('.bd svg').forEach(s => sized.observe(s));
+}
+
+// ---------- Rendering gallery: frame each picture as it comes into view ----------
+{
+  const root = document.getElementById('rd');
+  if (root) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .4 });
+    const scan = () => root.querySelectorAll('.rd-ph:not(.seen)').forEach(el => io.observe(el));
+    new MutationObserver(scan).observe(root, { childList: true, subtree: true }); scan();
+  }
 }

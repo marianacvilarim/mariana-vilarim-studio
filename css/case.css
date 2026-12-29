@@ -781,3 +781,33 @@ body:has(.tl) .scue{bottom:max(64px,11svh)}
 }
 .rm .hq-fan .hph{transition:none}
 .rm .hf-arc .hph{transition:opacity .2s}
+
+/* ---------- workflow drawings: one layer per step, drawn by the scroll ---------- */
+.wfig{margin:0 0 clamp(20px,4vh,44px)}
+.wfig svg{display:block;width:100%;height:min(40svh,420px);overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
+.wfig .l,.wfig .a{stroke:var(--mute);stroke-dasharray:1;stroke-dashoffset:var(--d,0)}
+.wfig .a{stroke:var(--acc);stroke-width:2}
+.wfig .g{stroke:var(--line);stroke-width:1}
+.wfig .d{stroke:var(--mute);stroke-dasharray:6 7}
+.wfig .f{fill:color-mix(in srgb,var(--acc) 22%,transparent);stroke:none}
+.wfig .s{fill:var(--acc);stroke:none}
+.wfig .m{fill:color-mix(in srgb,var(--mute) 32%,transparent);stroke:none}
+.wfig .w{fill:#e8a35a;stroke:none}
+.c-flow .wh .h2{margin-bottom:clamp(20px,4vh,48px)}
+@media(max-width:899px){
+  .wfig{position:sticky;top:64px;z-index:2;margin:0 calc(var(--g) * -1) 8px;padding:12px var(--g);background:var(--bg)}
+  .wfig svg{height:auto;aspect-ratio:12/5;stroke-width:2.8}
+  .wfig .a{stroke-width:3.4}
+  .ws{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- Rendering gallery: viewfinder corners settle around each picture ---------- */
+.rd-ph::after{content:"";position:absolute;inset:12px;pointer-events:none;opacity:0;transform:scale(1.06);transition:opacity .5s var(--eo),transform .5s var(--eo);
+  --c:rgba(255,255,255,.85);background:
+  linear-gradient(var(--c),var(--c)) 0 0/22px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 22px,
+  linear-gradient(var(--c),var(--c)) 100% 0/22px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 22px,
+  linear-gradient(var(--c),var(--c)) 0 100%/22px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 22px,
+  linear-gradient(var(--c),var(--c)) 100% 100%/22px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 22px;
+  background-repeat:no-repeat}
+.rd-ph.seen::after{opacity:1;transform:none}
+.rm .rd-ph::after{transform:none}
