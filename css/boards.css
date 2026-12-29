@@ -63,8 +63,8 @@
   .bd .split svg{max-height:270px}.bd .chain.down{gap:12px}
 }
 @media(max-width:899px){
-  .c-shot.dg-shot .fr{aspect-ratio:auto;max-height:none;height:clamp(340px,calc(100svh - 214px),540px)}
-  .c-shot.dg-shot{width:90vw}
+  .c-shot:not(.end) .fr{aspect-ratio:auto;max-height:none;height:clamp(340px,calc(100svh - 214px),540px)}
+  .c-shot:not(.end){width:90vw}
 }
 /* tall frame (phones): everything stacks; 11 label, 13 caption, 15 text */
 @container (max-aspect-ratio:1/1){
