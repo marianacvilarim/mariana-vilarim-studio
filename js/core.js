@@ -180,6 +180,8 @@ $$('[data-clock]').forEach(el => {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false });
   const tick = () => el.textContent = f.format(new Date()); tick(); setInterval(tick, 15000);
 });
+// Cmd/Ctrl+Enter sends from the message field
+$$('.cform textarea').forEach(t => t.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); t.form.requestSubmit(); } }));
 // contact form: with a form-service key it sends straight to the inbox; without one it opens the visitor's mail app
 $$('.cform').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();

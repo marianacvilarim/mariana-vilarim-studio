@@ -48,7 +48,7 @@ heroSeq.onload = () => {
 };
 if (G && !quick) gsap.from('#pre .mid .ln>span', { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .08 });
 heroSeq.start(8);
-setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : matchMedia('(pointer:coarse)').matches ? 5000 : 8000);
+setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : 3000);
 
 function enter() {
   document.body.classList.remove('lock');
