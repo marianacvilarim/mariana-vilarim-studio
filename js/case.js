@@ -310,7 +310,7 @@ if (track) {
   } else {
   gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true,
     onUpdate: s => rn && (rn.textContent = `${String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`) } });
-  $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
+  $$('.c-shot:not(.mat) .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
   }
   gsap.from('.c-shot .fr', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.c-reel', start: 'top 70%' } });
 }

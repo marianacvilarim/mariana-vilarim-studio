@@ -62,6 +62,15 @@
   .bd-dd{gap:10px}.bd-dd svg.w{max-height:110px}.bd-dd .cols li{padding:0}.bd-dd .cols section{padding-top:8px}.bd-dd .cols h4{margin-bottom:4px}
   .bd .split svg{max-height:270px}.bd .chain.down{gap:12px}
 }
+/* 1280×720 and similar: the two longest boards need one more step down */
+@container (min-aspect-ratio:1/1) and (max-height:380px){
+  .bd{gap:10px;padding:14px 24px;line-height:1.18}
+  .bd header h3{font-size:24px}
+  .bd-goal,.bd-site{font-size:13px}
+  .bd-goal li,.bd-site li{padding-block:0;margin-block:0;font-size:12px}
+  .bd-goal h4,.bd-site h4{margin-bottom:2px}
+  .bd-site .tree li{border:0;padding:0;margin:0}
+}
 @media(max-width:899px){
   .c-shot:not(.end) .fr{aspect-ratio:auto;max-height:none;height:clamp(340px,calc(100svh - 214px),540px)}
   .c-shot:not(.end){width:90vw}

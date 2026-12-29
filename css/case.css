@@ -241,10 +241,11 @@
 /* ---- reduced motion / no script: everything readable, nothing pinned ---- */
 .rm .c-hero,.rm .c-scene,.rm .c-reel,.rm .c-next{height:auto}
 .rm .c-stage,.rm .c-sstage,.rm .c-rstage,.rm .c-nstage{position:relative}
-.rm .c-stage{min-height:100svh}.rm .c-sstage{min-height:100svh}
+.rm .c-stage{min-height:100svh}.rm .c-sstage{min-height:100svh;height:auto;overflow:visible;padding-block:96px}
 .rm .c-pic{position:absolute;inset:0;width:100%;left:0;border-radius:0;transform:none}.rm .c-pic img{height:100%;object-fit:cover;object-position:50% 0}
 .rm .beat{position:relative}.rm .beat-wrap{height:auto;display:grid;gap:36px}
 .rm .c-track{width:auto;flex-wrap:wrap}.rm .c-rstage{height:auto}
+@media(min-width:900px){.rm .c-track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.rm .c-shot,.rm .c-shot:has(img[src*="cover-"]){width:auto}.rm .c-shot.end{grid-column:1/-1}}
 .rm .c-nimg{clip-path:none}.rm .c-next{min-height:100svh}.rm .c-nstage{min-height:100svh}
 .rm .c-lit .w{color:var(--ink)}.rm .bx{opacity:1}.rm .tokens,.rm .comps,.rm .shape{opacity:1}
 
@@ -422,7 +423,7 @@
 .c-q{position:relative;height:210svh}
 .c-qstage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,110px);align-items:center;padding:0 var(--g);overflow:hidden}
 .qt .lbl{display:block;margin-bottom:28px}
-.qh{font-family:var(--serif);font-size:clamp(44px,5.4vw,96px);line-height:.98;letter-spacing:-.025em;margin:0 0 30px;font-weight:200;font-style:normal}
+.qh{font-family:var(--serif);font-size:clamp(44px,4.4vw,80px);text-wrap:balance;line-height:1.02;letter-spacing:-.025em;margin:0 0 30px;font-weight:200;font-style:normal}
 .qh .w{opacity:var(--o,.14);transition:opacity .25s linear}
 .qh em{color:var(--acc)}
 .qp{color:var(--mute);font-size:clamp(16px,1.2vw,19px);line-height:1.6;max-width:44ch;opacity:var(--po,0);transform:translateY(calc((1 - var(--po,0)) * 24px))}
