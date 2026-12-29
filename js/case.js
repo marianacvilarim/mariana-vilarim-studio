@@ -24,7 +24,7 @@ const warm = new IntersectionObserver(es => es.forEach(e => {
   e.target.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
   warm.unobserve(e.target);
 }), { rootMargin: '100% 0px' });
-$$('.c-q, .c-scene, .c-reel').forEach(s => warm.observe(s));
+$$('.c-q, .c-scene, .c-reel, .hq, .hf').forEach(s => warm.observe(s));
 
 // ---------- compare slider (drag, click, keys) ----------
 function compare(el, onUser) {
@@ -41,9 +41,61 @@ function compare(el, onUser) {
   return set;
 }
 
-// ---------- Havan gift flow: the pressed step picks the screen ----------
-$$('.hf').forEach(f => { const ph = $$('.hf-stack .hph', f), bt = $$('.hf-steps button', f);
-  bt.forEach((b, i) => b.addEventListener('click', () => { ph.forEach((el, k) => el.classList.toggle('on', k === i)); bt.forEach((x, k) => x.setAttribute('aria-pressed', k === i)); })); });
+// ---------- Havan: the fan opens once; the gift flow is an arc the visitor turns ----------
+$$('.hq, .hf').forEach(s => {
+  if (rm) return;
+  s.classList.add('anim');
+  new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; s.classList.add('in'); s.dispatchEvent(new Event('enter')); o.disconnect(); }, { threshold: .35 }).observe(s);
+});
+if (!rm && window.gsap && window.ScrollTrigger) $$('.hq-word').forEach(w => gsap.fromTo(w, { xPercent: 7 }, { xPercent: -7, ease: 'none',
+  scrollTrigger: { trigger: w.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+$$('.hf').forEach(f => {
+  const arc = $('.hf-arc', f), ph = $$('.hph', arc), bt = $$('.hf-steps button', f), cap = $('.hf-cap', f);
+  const last = ph.length - 1;
+  let cur = 0, start = null, moved = false, spread = rm ? 1 : 0;
+  const draw = pos => ph.forEach((el, k) => {
+    const d = (k - pos) * spread, a = Math.abs(d);
+    el.style.transform = `translateX(calc(-50% + ${d * 108}%)) translateZ(${a * -220}px) rotateY(${d * -30}deg)`;
+    el.style.opacity = Math.max(.2, 1 - a * .28);
+    el.style.zIndex = Math.round(20 - Math.abs(k - pos) * 4);
+  });
+  const label = () => { $('b', cap).textContent = bt[cur].textContent; $('span', cap).textContent = bt[cur].dataset.d; cap.classList.remove('out'); };
+  const go = (i, now) => {
+    const next = clamp(i, 0, last), changed = next !== cur;
+    cur = next; spread = 1;
+    arc.classList.toggle('now', !!now);
+    draw(cur);
+    bt.forEach((b, k) => b.setAttribute('aria-pressed', k === cur));
+    if (!changed) return;
+    if (now || rm) return label();
+    cap.classList.add('out'); setTimeout(label, 160);
+  };
+  draw(0);
+  f.addEventListener('enter', () => go(cur));
+  // a keyboard press (detail 0) turns the arc at once
+  bt.forEach((b, i) => b.addEventListener('click', e => go(i, e.detail === 0)));
+  ph.forEach((el, i) => el.addEventListener('click', () => { if (!moved) go(i); }));
+  arc.addEventListener('pointerdown', e => { if (e.button || start) return; moved = false; start = { id: e.pointerId, x: e.clientX, t: performance.now(), pos: cur }; });
+  arc.addEventListener('pointermove', e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x;
+    if (!moved) { if (Math.abs(dx) < 8) return; moved = true; spread = 1; arc.setPointerCapture(e.pointerId); arc.classList.add('drag'); }
+    let pos = start.pos - dx / (ph[0].offsetWidth * 1.08);
+    if (pos < 0) pos *= .3; else if (pos > last) pos = last + (pos - last) * .3; // resists past either end
+    draw(pos);
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return;
+    const dx = e.clientX - start.x, v = dx / (performance.now() - start.t), from = start.pos;
+    start = null; arc.classList.remove('drag');
+    if (!moved) return;
+    let next = Math.round(from - dx / (ph[0].offsetWidth * 1.08));
+    if (next === from && (Math.abs(v) > .4 || Math.abs(dx) > 40)) next = from - Math.sign(dx); // a quick flick is enough
+    go(next);
+  };
+  arc.addEventListener('pointerup', end); arc.addEventListener('pointercancel', end);
+});
 
 // ---------- brief statement ----------
 const lit = $('.c-lit'), LW = lit ? MV.words(lit) : [];
