@@ -179,7 +179,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 /* numbers on the picture: each arrives with its line of text, once, in reading order */
 .hl{position:absolute;inset:0;z-index:2;pointer-events:none}
 .hl i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;background:var(--acc);color:#05070d;box-shadow:0 0 0 4px rgba(4,7,14,.55)}
-.noted .hl i,.noted .sn li{opacity:0;transition:opacity .25s var(--eo) calc(var(--i) * .18s),transform .25s var(--eo) calc(var(--i) * .18s)}
+.noted .hl i,.noted .sn li{opacity:0;transition:opacity .25s var(--eo) calc(var(--i) * .08s),transform .25s var(--eo) calc(var(--i) * .08s)}
 .noted .hl i{transform:scale(.9)}
 .noted .sn li{transform:translateY(6px)}
 .noted.seen .hl i,.noted.seen .sn li{opacity:1;transform:none}

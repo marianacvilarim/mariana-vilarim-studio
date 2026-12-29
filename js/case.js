@@ -29,7 +29,10 @@ $$('.c-q, .c-scene, .c-reel').forEach(s => warm.observe(s));
 // ---------- compare slider (drag, click, keys) ----------
 function compare(el, onUser) {
   const h = $('.hdl', el); let drag = false;
-  const set = (v, user) => { v = clamp(v, 0, 100); el.style.setProperty('--split', v + '%'); h?.setAttribute('aria-valuenow', Math.round(v)); if (user) { el.dataset.user = 1; onUser?.(v); } };
+  let at0 = null;
+  const move = () => { if (h && at0 != null) { h.style.left = '0'; h.style.transform = `translateX(${at0 / 100 * el.clientWidth}px)`; } };
+  new ResizeObserver(move).observe(el);
+  const set = (v, user) => { v = clamp(v, 0, 100); el.style.setProperty('--split', v + '%'); at0 = v; move(); h?.setAttribute('aria-valuenow', Math.round(v)); if (user) { el.dataset.user = 1; onUser?.(v); } };
   const at = e => { const r = el.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100, true); };
   el.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.target !== h && !h.contains(e.target)) return; drag = true; el.setPointerCapture(e.pointerId); at(e); });
   el.addEventListener('pointermove', e => drag && at(e));
