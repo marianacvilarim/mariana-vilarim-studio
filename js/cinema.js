@@ -68,8 +68,6 @@ if (document.body.classList.contains('case')) {
 /* ======================= ZOOM VIEWER + COMMENTARY ======================= */
 // notes per image: [x%, y%, title, text]
 const NOTES = {
-  'screens.webp': [[72, 16, 'What matters first', 'Days to the event, gifts and credit sit at the top of the list screen.'], [72, 43, 'Six actions, one grid', 'Add gifts, guests, tasks, messages, event details and the list view, each with its own icon.'], [64.5, 56, 'One primary action', '“Compartilhar e convidar” is the only solid button: share the list and invite.']],
-  'toolkit.webp': [[64, 7, 'The system cover', 'A plain title and rule, so the components carry the colour.'], [64, 27, 'Component in context', 'Greeting, card and actions assembled into a real screen rather than shown loose.'], [66, 92, 'Data tiles', 'Price and information tiles share one outline style.']],
   'cover.webp@data-visualization': [[25, 30, 'Ranked bars', 'One colour per category, values aligned at the right edge.'], [45, 75, 'Lines over time', 'Legend on top, months on the axis, the same order of colours.'], [72, 25, 'Card anatomy', 'Every chart shares a title, legend and action row.']],
   'loop.webp': [[50, 42, 'Observe, reflect, make', 'The IBM Design Thinking loop, drawn as one continuous path.'], [17, 80, 'Outcomes first', 'The first principle listed: put the user’s needs first.']],
   'insights-grid.webp': [[18, 33, 'Actionable data', 'Guidance and UX, not only charts.'], [73, 33, 'One source of truth', 'Standardisation as its own opportunity.']],

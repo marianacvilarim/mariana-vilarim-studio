@@ -6,7 +6,7 @@ const root = document.getElementById('demo');
 if (!root) return;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], REGIONS = ['Americas', 'EMEA', 'APAC'], CHANNELS = ['Web', 'App', 'Store'];
 // one colour per category, the same order in every chart (as the guidelines ask)
-const COLORS = ['#4fc3cf', '#f39a2e', '#e06bb4'];
+const COLORS = ['#00889e', '#d9730d', '#8a2a7e'];
 const $ = s => root.querySelector(s), $$ = s => [...root.querySelectorAll(s)];
 const fmt = new Intl.NumberFormat('en-US');
 

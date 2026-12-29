@@ -418,7 +418,7 @@ if (q) {
   };
   if (rm || !G) set(1);
   else mm.add({ d: '(min-width: 900px)', m: '(max-width: 899px)' }, c => {
-    const s = ST.create({ trigger: q, start: c.conditions.d ? 'top 55%' : 'top 85%', end: c.conditions.d ? 'bottom bottom' : 'bottom 55%', onUpdate: s => set(s.progress) });
+    const s = ST.create({ trigger: q, start: 'top 80%', end: c.conditions.d ? 'center center' : 'bottom 90%', onUpdate: s => set(s.progress) });
     set(s.progress);
   });
 }
@@ -508,13 +508,16 @@ const fl = $('.c-flow');
 if (fl) {
   const steps = $$('.ws', fl), n = steps.length;
   const layers = steps.map((s, k) => $(`.wfig [data-s="${k}"]`, fl));
-  const one = (s, a) => { const g = layers[steps.indexOf(s)]; s.style.opacity = (.22 + .78 * a).toFixed(3);
-    if (g) { g.style.opacity = (.1 + .9 * a).toFixed(3); g.style.setProperty('--d', (1 - a).toFixed(3)); } };
+  const paint = (g, a) => { if (g) { g.style.opacity = (.1 + .9 * a).toFixed(3); g.style.setProperty('--d', (1 - a).toFixed(3)); } };
+  const one = (s, a) => { s.style.opacity = (.22 + .78 * a).toFixed(3); paint(layers[steps.indexOf(s)], a); };
   const all = p => steps.forEach((s, k) => one(s, smooth(range(p, k / n * .86, (k + .8) / n * .86))));
   if (rm || !G) all(1);
   else mm.add({ d: '(min-width: 900px)', m: '(max-width: 899px)' }, c => {
-    if (c.conditions.d) { const s = ST.create({ trigger: fl, start: 'top 35%', end: 'bottom bottom', onUpdate: s => all(s.progress) }); all(s.progress); }
-    else steps.forEach(s => { const t = ST.create({ trigger: s, start: 'top 88%', end: 'top 52%', onUpdate: t => one(s, smooth(t.progress)) }); one(s, smooth(t.progress)); });
+    if (c.conditions.d) { const s = ST.create({ trigger: fl, start: 'top 75%', end: 'bottom bottom', onUpdate: s => all(s.progress) }); all(s.progress); return; }
+    // phone: the drawing builds as it crosses the screen, each step lights up as it arrives
+    const d = ST.create({ trigger: $('.wfig', fl), start: 'top 90%', end: 'bottom 40%', onUpdate: t => layers.forEach((g, k) => paint(g, smooth(range(t.progress, k / n * .8, (k + 1) / n * .8)))) });
+    layers.forEach((g, k) => paint(g, smooth(range(d.progress, k / n * .8, (k + 1) / n * .8))));
+    steps.forEach(s => { const light = t => s.style.opacity = (.22 + .78 * smooth(t.progress)).toFixed(3); light(ST.create({ trigger: s, start: 'top 90%', end: 'top 60%', onUpdate: light })); });
   });
 }
 })();

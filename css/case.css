@@ -795,7 +795,7 @@ body:has(.tl) .scue{bottom:max(64px,11svh)}
 .wfig .w{fill:#e8a35a;stroke:none}
 .c-flow .wh .h2{margin-bottom:clamp(20px,4vh,48px)}
 @media(max-width:899px){
-  .wfig{position:sticky;top:64px;z-index:2;margin:0 calc(var(--g) * -1) 8px;padding:12px var(--g);background:var(--bg)}
+  .wfig{margin:0 0 16px}
   .wfig svg{height:auto;aspect-ratio:12/5;stroke-width:2.8}
   .wfig .a{stroke-width:3.4}
   .ws{grid-template-columns:minmax(0,1fr)}
@@ -811,3 +811,30 @@ body:has(.tl) .scue{bottom:max(64px,11svh)}
   background-repeat:no-repeat}
 .rd-ph.seen::after{opacity:1;transform:none}
 .rm .rd-ph::after{transform:none}
+
+/* ---------- Workflow is not pinned: it scrolls like the rest of the page ---------- */
+.c-flow{height:auto}
+.c-wstage{position:relative;height:auto;min-height:0;padding-top:clamp(88px,10vw,150px);padding-bottom:clamp(60px,7vw,110px)}
+
+/* ---------- The report sketch wears the identity of the published guidelines ---------- */
+.dm{--card:#fff;--rule:#e3e5e8;--soft:#545b67;--ink:#14181f;--acc:#0062b8;background:#f4f4f4;border:0;border-radius:6px;color:var(--ink)}
+.dm-band{margin:-12px -12px 4px;padding:18px 20px;border-radius:6px 6px 0 0;background:#0b2d71;color:#fff}
+.dm-band span{display:block;font-size:11px;opacity:.8}
+.dm .dm-band h3{font-size:22px;font-weight:600}
+.dm-up{color:var(--soft);font-size:12px}
+.dm-kpis{gap:0;background:var(--card);box-shadow:0 1px 4px rgba(20,24,31,.1)}
+.dm-kpis div{border-radius:0;background:none;box-shadow:none}
+.dm-kpis div+div{border-left:1px solid #c9cdd3}
+.dm-kpis dd{font-weight:600}
+.dm-card{border-radius:2px;box-shadow:0 1px 4px rgba(20,24,31,.12)}
+.dm-card h4::before{content:"";display:inline-block;width:8px;height:11px;margin-right:7px;border:1.5px solid var(--acc);border-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.dm-filters button{border-radius:2px;border:1px solid #c9cdd3;background:var(--card)}
+.dm-filters [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.dm-filters .dm-reset{border:0;background:none;color:var(--acc)}
+.dm-bar[aria-pressed=true],.dm-chan[aria-pressed=true]{background:#e6eef8}
+.dm-table tr.off,.dm-table tr.off th{color:#6b7280}
+@media(hover:hover) and (pointer:fine){.dm-bar:hover,.dm-chan:hover{background:#eef3fa}.dm-filters [aria-pressed=false]:hover:not(:disabled){background:#e6eef8}}
+
+/* the design question is not pinned either: it opens as it arrives */
+.c-q{height:auto}
+.c-qstage{position:relative;height:auto;min-height:0;padding-top:clamp(96px,11vw,170px);padding-bottom:clamp(64px,8vw,120px)}
