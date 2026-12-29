@@ -40,7 +40,7 @@ function compare(el, onUser) {
 
 // ---------- brief statement ----------
 const lit = $('.c-lit'), LW = lit ? MV.words(lit) : [];
-const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.5)') : ''; });
+const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.78)') : ''; });
 
 // ---------- demo controls: wired with or without motion (reduced motion updates them instantly) ----------
 const ctl = {

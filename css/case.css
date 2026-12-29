@@ -26,7 +26,7 @@
 .c-brief{padding:clamp(96px,12vw,170px) var(--g) clamp(72px,9vw,120px)}
 .c-brief .wrap{display:grid;gap:clamp(40px,6vw,88px)}
 .c-lit{font-family:var(--serif);font-size:clamp(40px,5.8vw,96px);line-height:1.02;letter-spacing:-.025em;max-width:18ch;font-weight:200;font-style:normal}
-.c-lit .w{color:rgba(244,239,230,.16);transition:color .45s var(--ease)}
+.c-lit .w{color:rgba(244,239,230,.42);transition:color .45s var(--ease)}
 .c-lit .w.kw{font-weight:400}
 .c-cols{display:grid;gap:40px;border-top:1px solid var(--line);padding-top:clamp(32px,4vw,48px)}
 .c-facts{display:grid;align-content:start;margin:0}

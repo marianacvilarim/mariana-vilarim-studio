@@ -114,7 +114,7 @@ sup{font-family:var(--sans);font-weight:400;font-size:clamp(12px,1vw,15px);lette
 .hud .bar i{position:absolute;inset:0;background:rgba(244,239,230,.55);transform:scaleX(0);transform-origin:left}
 .hud .tk{position:absolute;top:-2px;width:1px;height:5px;background:rgba(244,239,230,.22)}
 .rec{display:inline-flex;align-items:center;gap:8px}
-.rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);animation:rec 1.6s steps(2) infinite}
+.rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
 @keyframes rec{50%{opacity:.15}}
 .bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:11svh;background:var(--deep);z-index:3;transform:scaleY(var(--lb,1));pointer-events:none}
 .bars::before{top:0;transform-origin:top}.bars::after{bottom:0;transform-origin:bottom}
@@ -233,3 +233,15 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 @media(max-width:899px){.scue{right:2px;bottom:6svh;font-size:9px;gap:6px}.scue i{height:24px}}
 
 .cform{border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}
+
+/* fingers get 44px on every control */
+@media(pointer:coarse){
+  html :is(.ul,.play,.crumb a,.foot .fl a,.vt button,.w-f .pill,.c-links .pill,.rd-pp,.dm-reset,.dm-chan,.dm-filters button,.dm-filters + div button,.skip){min-height:44px}
+  html .crumb a,html .foot .fl a{display:inline-flex;align-items:center;min-width:44px}
+  html .fplay{width:44px;height:44px}
+  html .tg button::before{inset:-12px -6px}
+}
+/* the Havan timeline never covers what the keyboard or a jump link lands on */
+html:has(.tl){scroll-padding-bottom:72px}
+/* project counts on the work index filters stay readable */
+html body sup.tnum{font-size:max(11px,.5em)}

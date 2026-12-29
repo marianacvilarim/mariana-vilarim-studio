@@ -238,7 +238,7 @@ gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPat
 // ---- About: the statement lights word by word ----
 const BK = $$('#bio .kw');
 const lightAbout = p => {
-  W.forEach((w, k) => { const on = p >= (k + 1) / W.length * .75; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.45)') : ''; });
+  W.forEach((w, k) => { const on = p >= (k + 1) / W.length * .75; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.78)') : ''; });
   BK.forEach((w, k) => w.classList.toggle('is-lit', p >= .62 + k / BK.length * .3));
 };
 W.forEach(w => w.style.transition = 'color .45s cubic-bezier(.16,1,.3,1)');
