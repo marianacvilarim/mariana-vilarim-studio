@@ -221,7 +221,7 @@ if (G) {
   MV.counters = (root = document) => $$('[data-count]', root).forEach(el => {
     const to = +el.dataset.count, dec = (el.dataset.count.split('.')[1] || '').length, o = { v: 0 }, fmt = v => (to >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dec)) + (el.dataset.suffix || '');
     el.textContent = (el.dataset.prefix || '') + fmt(0);
-    gsap.to(o, { v: to, duration: 1.2, ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    gsap.to(o, { v: to, duration: 1.2, delay: +(el.dataset.delay || 0), ease: 'expo.out', onUpdate: () => el.textContent = (el.dataset.prefix || '') + fmt(o.v), scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
   });
   // fonts and images change heights after first layout: re-measure once each settles
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

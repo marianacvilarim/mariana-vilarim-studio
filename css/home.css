@@ -155,7 +155,21 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:opacity .3s}
 @media(hover:none),(pointer:coarse){.peek{display:none}}
 /* about: three numbers from the work */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:22px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+/* each number gets its own rule, drawn from the left, then rises onto it */
+.stats>div{position:relative;padding-top:22px}
+.stats>div::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line);transform-origin:left;transition:transform .7s var(--ease)}
+.stats b,.stats span{transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.stats>div:nth-child(2)::before,.stats>div:nth-child(2) b{transition-delay:.08s}
+.stats>div:nth-child(3)::before,.stats>div:nth-child(3) b{transition-delay:.16s}
+.stats>div:nth-child(1) span{transition-delay:.16s}
+.stats>div:nth-child(2) span{transition-delay:.24s}
+.stats>div:nth-child(3) span{transition-delay:.32s}
+.stats.st-hold,.stats.st-hold *,.stats.st-hold>div::before{transition:none}
+.stats.st-hold>div::before{transform:scaleX(0)}
+.stats.st-hold b{opacity:0;transform:translateY(14px)}
+.stats.st-hold span{opacity:0}
+.about .stats b{font-variant-numeric:tabular-nums lining-nums}
 @media(max-width:479px){.stats{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}}
 .stats b{display:block;font-family:var(--serif);font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.02em;color:var(--ink);font-weight:200;font-style:normal}
 .stats span{display:block;margin-top:8px;font-size:13px;color:var(--mute)}

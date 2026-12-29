@@ -107,6 +107,12 @@ H.to({}, { duration: .03 }, .01)
 [.20, .47, .80].forEach(x => { const t = document.createElement('span'); t.className = 'tk'; t.style.left = x * 100 + '%'; $('#hbarWrap').append(t); });
 
 MV.reveals(); MV.counters();
+// about numbers: one entrance, left to right, as the counts run
+const stats = $('.stats');
+if (stats && !rm) {
+  stats.classList.add('st-hold');
+  ScrollTrigger.create({ trigger: stats, start: 'top 88%', once: true, onEnter: () => stats.classList.remove('st-hold') });
+}
 const mm = gsap.matchMedia();
 
 // ---- Chapter 2: work. Each cover unmasks bottom → top, title rises; scroll speed leans the row ----
