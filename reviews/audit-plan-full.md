@@ -1,5 +1,7 @@
 # Auditoria completa: Mariana Vilarim Studio
 
+> **Atualização (29/12):** corrigidos C1, C2, o desfoque do "próximo projeto", o filme do Havan e os contrastes de Havan, White Label e Educme. Correção do R7: os links sublinhados, o Grid/Index e as migalhas já tinham área de toque de 44 px; a medição contou só o texto visível.
+
 **Data**: 29/12/2026 · **Modo**: saúde geral do repositório · **Fonte**: branch `claude/great-curie-tej7l7` (commit 88ac5b9)
 **Lentes**: 8/10. **Puladas**: Backend (não há servidor), DX (não há API, CLI nem mensagens para desenvolvedores).
 **Como foi verificado**: as 11 páginas roladas em Chromium a 1440 e 390 px; axe-core com "reduzir movimento"; larguras 320, 720, 1024 e 1920; teclado, Voltar, menu, visualizador de imagem, rede lenta e falha de script.

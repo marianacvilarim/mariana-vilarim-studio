@@ -91,7 +91,7 @@
 @media(min-width:900px){.c-how .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw;align-items:start}.c-how .hd{position:sticky;top:120px}}
 
 /* ---- next case: the next poster grows to fill, the page cuts to it ---- */
-.c-next{position:relative;height:240svh}
+.c-next{position:relative;height:200svh}
 .c-nstage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--deep);display:grid;place-items:center;cursor:pointer}
 .c-nimg{position:absolute;inset:0;clip-path:inset(22% 38% 22% 38% round 6px);will-change:clip-path}
 .c-nimg img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.15)}
@@ -170,7 +170,7 @@
 .done b{font-size:18px;letter-spacing:-.02em}
 .float{position:absolute;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;background:rgba(239,230,214,.94);color:var(--hk);font-size:12px;font-weight:600;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);will-change:transform}
 .float .crop{width:44px;height:44px;border-radius:10px}
-.float small{display:block;font-weight:500;color:#6d675c}
+.float small{display:block;font-weight:500;color:#575249}
 .f1{left:-34%;top:18%}.f2{right:-38%;top:46%}.f3{left:-26%;bottom:12%}
 @media(max-width:899px){.hv .rig{height:min(52svh,520px)}.f1{left:-36%}.f2{right:-38%}.f3{display:none}.float{padding:6px 10px 6px 6px;font-size:10px}.float .crop{width:30px;height:30px}}
 
@@ -338,7 +338,7 @@
 .dd .shape{fill:none;stroke:rgba(244,239,230,.55);stroke-width:1.2}
 .dd .spine{stroke:rgba(244,239,230,.18);stroke-width:1;stroke-dasharray:3 5}
 .dd .dot{fill:var(--acc)}
-.dd .lab{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,230,.3)}
+.dd .lab{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,239,230,.62)}
 .dd .lab span{transition:color .4s}.dd .lab span.on{color:var(--ink)}
 .dd .lab span:nth-child(n+2){text-align:center}.dd .lab span:last-child{text-align:right}
 .arts{position:relative;border-radius:4px;overflow:hidden;background:#efebe3;box-shadow:0 50px 100px -40px rgba(0,0,0,.8)}
@@ -346,7 +346,7 @@
 .art.on{clip-path:inset(0 0 0 0)}.art.past{clip-path:inset(0 0 100% 0)}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5% 5% 9%}
 .art figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3b3a44}
-@media(max-width:899px){.ed .vis{height:min(52svh,520px)}.dd .lab{font-size:9px}}
+@media(max-width:899px){.ed .vis{height:min(52svh,520px)}.dd .lab{font-size:10px;letter-spacing:.04em}}
 
 /* ==========================================================================
    Scene 06 — IBM Data Visualization: the loop, then the dashboard
@@ -389,7 +389,7 @@
 /* ==========================================================================
    Scene 07 — White Label: people, projects and the match between them
    ========================================================================== */
-.wl{--wp:#7b5cff;--wk:#120d22;--wk2:#1b1530;--wl2:rgba(255,255,255,.08)}
+.wl{--wp:#6a48f0;--wk:#120d22;--wk2:#1b1530;--wl2:rgba(255,255,255,.08)}
 .wl .vis{width:100%}
 .app{position:relative;width:min(100%,104svh);aspect-ratio:16/10.5;max-height:76svh;border-radius:10px;background:var(--wk);border:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:17% 1fr;overflow:hidden;font-size:clamp(9px,.78vw,12.5px);color:#ece8ff;box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 120px -40px rgba(123,92,255,.45)}
 .side{background:#0d0919;border-right:1px solid var(--wl2);padding:9% 10%;display:grid;align-content:start;gap:6px}
@@ -555,9 +555,12 @@
 @media(min-width:900px){.c-qstage{padding-right:max(var(--g),170px)}}
 /* key-art covers carry their own title: on desktop the poster is the headline */
 @media(min-width:701px){.kv .c-h,.kv .c-h *{color:transparent!important;text-shadow:none!important;-webkit-text-stroke:0}}
-.c-nimg.kv img{filter:blur(10px) brightness(.5) saturate(1.15);transform:scale(1.08)}
+.c-nimg.kv img{filter:blur(8px) brightness(.5) saturate(1.15);transform:scale(1.08)}
 /* upright covers are blown up about four times here, so their lettering needs a much wider blur to stay behind the title */
-.c-nimg:not(.kv) img{filter:blur(36px) brightness(.62) saturate(1.2)}
+/* the posters carry their own title: frame the art below it instead of hiding it in blur */
+.c-nimg:not(.kv) img{filter:brightness(.55) saturate(1.1)}
+.c-nimg img[src*="cover-"]{position:absolute;left:0;bottom:0;object-position:50% 94%!important}
+@media(max-width:899px){.c-nimg img[src*="cover-"]{height:275%;object-position:50% 100%!important}}
 /* phones: key-art cases swap to their tall mounted poster (poster.webp, 1260x1950) so the hero fills like Havan's */
 @media(max-width:700px){.c-pic[style*="--arm"]{--ar:var(--arm)!important}}
 .c-pic picture{display:contents}
@@ -684,7 +687,7 @@
 /* too narrow for two columns: title under the cover, as on phones */
 @media(min-width:701px) and (max-width:899px){.c-hero:not(.kv):not(.land) .c-h{font-size:10.5vw;align-content:end;padding-bottom:142px}}
 /* reduced motion: the same arrangement, held still */
-.rm .c-hero:not(.kv):not(.land) .c-pic{width:27svh;height:54svh;top:13svh;bottom:auto;transform:translateX(-50%)}
+.rm .c-hero:not(.kv):not(.land) .c-pic{width:27svh;height:54svh;top:13svh;bottom:auto;left:50%;transform:translateX(-50%)}
 @media(min-width:900px){.rm .c-hero:not(.kv):not(.land) .c-pic{width:36svh;height:72svh;left:70%;top:12svh}}
 @media(max-width:700px){.c-hero:not(.kv):not(.land) .c-h{font-size:clamp(48px,13.5vw,96px)}}
 
@@ -696,7 +699,7 @@
 .ck label{min-height:24px}
 .rng{min-height:24px}
 .tg button::before{content:"";position:absolute;inset:-6px}
-@media(pointer:coarse){.fchips button{min-width:32px;min-height:32px}.ibtn button{min-height:32px}.dm-copy{min-height:32px}}
+@media(pointer:coarse){.fchips button{min-width:44px;min-height:44px}.ibtn button,.dm-copy,.dm-table th button,.ftabs button,.c-links .pill,.seg button{min-height:44px}}
 /* legible small print */
 .ftabs button b{color:var(--mute)}
 .inp span{color:#6f6f6f}
