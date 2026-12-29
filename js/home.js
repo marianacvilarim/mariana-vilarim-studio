@@ -295,6 +295,8 @@ if (fine) $$('.wcard').forEach(c => {
     return;
   }
   b.hidden = true;
+  const net = navigator.connection;
+  if (net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''))) return; // the poster is enough
   // the whole file is fetched first, so every scroll position can be shown without waiting on the network
   new IntersectionObserver(([e], io) => {
     if (!e.isIntersecting) return;

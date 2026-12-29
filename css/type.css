@@ -9,3 +9,5 @@
 /* section titles */
 .h2,.whd .h2,.method .h2,.c-rhead .h2,.c-how .h2,.c-ntx .h2,.c-cmp .h2,.c-impact .h2,.fh .h2,.dt .h2,.wh .h2,.pt-head .h2,.dm-head .h2,.work.reel .whd .h2,.imm-tx h2,.imm-tx .h2,.c-pal h2,.rd-h h3{font-size:var(--t-sec);line-height:1.02}
 @media(orientation:landscape) and (max-height:520px){:root{--t-sec:40px}.c-meta dd{font-size:12px}}
+/* narrow phones: "Walkthroughs" must fit beside its number */
+@media(max-width:380px){.rd-h h3{font-size:min(var(--t-sec),11vw)}}

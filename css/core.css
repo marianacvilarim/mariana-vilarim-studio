@@ -21,7 +21,7 @@
 html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--bg)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body.lock{overflow:hidden}
+.js body.lock{overflow:hidden}
 /* touch: no grey flash, no double-tap delay, controls answer the press and don't get text-selected */
 html{-webkit-tap-highlight-color:transparent}
 a,button{touch-action:manipulation}
@@ -190,7 +190,7 @@ a{text-underline-offset:.22em;text-decoration-thickness:1px}
 .links a{color:#b8bec8}
 /* touch: every control gets a 44px target without changing how it looks */
 @media(pointer:coarse){
-  .mark{min-height:44px}
+  .mark{min-width:44px;min-height:44px}
   .talk,.copy{min-height:44px}
   .burger{width:44px;height:44px}
   .ul,.play,.mail,.foot a,.crumb a,.vt button,.w-f .pill{position:relative}

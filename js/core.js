@@ -185,7 +185,7 @@ $$('.cform').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f)), say = t => { f.querySelector('.fstat').textContent = t; };
   if (d.botcheck) return;
-  const mail = () => { location.href = `mailto:${['marianacvilarim', 'gmail.com'].join('@')}?subject=${encodeURIComponent('Portfolio: ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email)}`; say('Opening your email app.'); };
+  const mail = () => { location.href = `mailto:${['marianacvilarim', 'gmail.com'].join('@')}?subject=${encodeURIComponent('Portfolio: ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email)}`; say('Opening your email app. Nothing opened? Write to ' + ['marianacvilarim', 'gmail.com'].join('@')); };
   if (!f.dataset.key) return mail();
   say('Sending…');
   try {
