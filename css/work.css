@@ -2,7 +2,7 @@
 
 .w-hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:clamp(120px,18svh,180px) var(--g) clamp(40px,7svh,72px);overflow:hidden}
 .w-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 20%,rgba(196,165,116,.10),transparent 70%),radial-gradient(50% 60% at 10% 90%,rgba(46,70,140,.18),transparent 70%);pointer-events:none}
-.w-hero .wrap{position:relative;display:grid;gap:clamp(28px,5svh,56px)}
+.w-hero .wrap{position:relative;width:100%;display:grid;gap:clamp(28px,5svh,56px)}
 .w-k{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--mute)}
 .w-h{font-size:clamp(80px,17vw,300px);line-height:.84;letter-spacing:-.045em;font-weight:400}
 .w-h sup{font-family:var(--sans);font-size:.12em;letter-spacing:.04em;vertical-align:top;position:relative;top:.9em;color:var(--acc);font-style:normal}
@@ -13,7 +13,6 @@
 .w-f .pill span{color:var(--mute);font-size:12px;transition:color .25s}
 .w-f .pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .w-f .pill[aria-pressed=true] span{color:rgba(7,11,20,.68)}
-@media(min-width:1000px){.w-sub{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.w-f{justify-content:flex-end}}
 
 .w-list{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding:0 var(--g)}
 .w-proj{grid-column:2;grid-row:1;position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:90px 0 40px}

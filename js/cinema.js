@@ -39,7 +39,7 @@ if (hero) {
       stage.addEventListener('pointermove', e => { const u = e.clientX / innerWidth - .5, v = e.clientY / innerHeight - .5; cx(u * -22); cy(v * -14); tx(u * 12); });
     }
     // leaving the pavilion: the frame keeps drifting as the page takes over
-    gsap.to('#heroCv', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: hero, start: 'bottom bottom', end: 'bottom top', scrub: true } });
+    gsap.to('#heroCv', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: hero, start: 'bottom bottom', end: 'bottom top', scrub: .6 } });
 
     // kinetic band: rows run against each other with the scroll
     $$('.kin-row').forEach((r, k) => {

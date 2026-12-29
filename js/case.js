@@ -29,7 +29,10 @@ $$('.c-q, .c-scene, .c-reel').forEach(s => warm.observe(s));
 // ---------- compare slider (drag, click, keys) ----------
 function compare(el, onUser) {
   const h = $('.hdl', el); let drag = false;
-  const set = (v, user) => { v = clamp(v, 0, 100); el.style.setProperty('--split', v + '%'); h?.setAttribute('aria-valuenow', Math.round(v)); if (user) { el.dataset.user = 1; onUser?.(v); } };
+  let at0 = null;
+  const move = () => { if (h && at0 != null) { h.style.left = '0'; h.style.transform = `translateX(${at0 / 100 * el.clientWidth}px)`; } };
+  new ResizeObserver(move).observe(el);
+  const set = (v, user) => { v = clamp(v, 0, 100); el.style.setProperty('--split', v + '%'); at0 = v; move(); h?.setAttribute('aria-valuenow', Math.round(v)); if (user) { el.dataset.user = 1; onUser?.(v); } };
   const at = e => { const r = el.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100, true); };
   el.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && e.target !== h && !h.contains(e.target)) return; drag = true; el.setPointerCapture(e.pointerId); at(e); });
   el.addEventListener('pointermove', e => drag && at(e));
@@ -191,7 +194,7 @@ S.pavilion = () => {
   ScrollTrigger.create({ trigger: '.c-scene', start: 'top 250%', onEnter: () => seq.start(6) });
   const shots = ['01 · Walkway', '02 · The wall', '03 · Interior', '04 · Work wall'];
   return p => {
-    seq.draw(Math.round(p * (seq.N - 1)));
+    seq.draw(p * (seq.N - 1));
     const f = Math.round(p * 720);
     $('#pvF').textContent = String(Math.round(p * 149) + 1).padStart(3, '0');
     $('#pvTc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
@@ -251,7 +254,7 @@ const shift = () => parseFloat(getComputedStyle(pic).marginLeft) || 0;
 const geo = () => { const vh = innerHeight, h = pic.offsetHeight, m = innerWidth < (upright ? 900 : 701), s0 = Math.min((m ? .54 : .72) * vh / h, (m ? .78 : .62) * innerWidth / pic.offsetWidth); return { vh, h, s0, y0: m ? vh * .17 : (vh - h * s0) / 2 }; };
 pic.style.transform = ''; pic.style.borderRadius = ''; // the inline starter in the page hands over to GSAP
 gsap.set(pic, { xPercent: -50 });
-const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+const T = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.c-hero', start: 'top top', end: 'bottom bottom', scrub: .9, invalidateOnRefresh: true,
   onUpdate: s => { const p = s.progress, f = Math.round(p * 240);
     $('#hbar').style.transform = `scaleX(${p})`; $('#tc').textContent = `00:00:${String(Math.floor(f / 24)).padStart(2, '0')}:${String(f % 24).padStart(2, '0')}`;
     $('#hlabel').textContent = p < .12 ? 'On the wall' : p < .42 ? 'Into frame' : 'Tilt down'; } } });
@@ -305,9 +308,9 @@ if (track) {
     // the shot whose left edge is nearest the gutter is the current one
     track.addEventListener('scroll', () => { const at = track.scrollLeft + shots[0].offsetLeft; count(shots.reduce((b, s, i) => Math.abs(s.offsetLeft - at) < Math.abs(shots[b].offsetLeft - at) ? i : b, 0)); }, { passive: true });
   } else {
-  gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
+  gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .8, invalidateOnRefresh: true,
     onUpdate: s => rn && (rn.textContent = `${String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`) } });
-  $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.c-shot:not(.mat) .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: .6 } }));
   }
   gsap.from('.c-shot .fr', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.c-reel', start: 'top 70%' } });
 }
