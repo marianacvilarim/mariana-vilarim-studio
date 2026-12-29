@@ -40,14 +40,10 @@ function compare(el, onUser) {
 
 // ---------- brief statement ----------
 const lit = $('.c-lit'), LW = lit ? MV.words(lit) : [];
-const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.5)') : ''; });
+const lightWords = p => LW.forEach((w, k) => { const on = p >= (k + 1) / LW.length * .85; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.78)') : ''; });
 
 // ---------- demo controls: wired with or without motion (reduced motion updates them instantly) ----------
 const ctl = {
-  bag() {
-    let bag = 1; const badges = $$('.badge');
-    $$('[data-add]').forEach(b => b.addEventListener('click', () => { bag++; badges.forEach(x => { x.textContent = bag; G && gsap.fromTo(x, { scale: 1.35 }, { scale: 1, duration: .32, ease: 'expo.out', overwrite: true }); }); }));
-  },
   toggles() { $$('.tg button').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-checked', b.getAttribute('aria-checked') !== 'true'))); },
   swatches(onUser) {
     const sws = $$('.sws button'), name = $('.cur-f'), img = $('.sframe .b img'); let cur = -1;
@@ -61,24 +57,22 @@ const ctl = {
 // ---------- scenes ----------
 const S = {};
 
-// Havan: one phone, four moments. Screens hold, then slide; the phone turns through the scroll
+// Havan: the phone turns, the real screens slide, a tap lands and that screen's chips come forward
 S.havan = () => {
-  const strip = $('.strip'), rig = $('.rig'), phone = $('.phone'), floats = $$('.float'), done = $('.done'), check = $('.done path');
-  ctl.bag();
-  if (G && fine) {
+  const strip = $('.hv .strip'), rig = $('.hv .rig'), phone = $('.hv .phone'), scr = $$('.hv .scr'), chips = $$('.hv .chips'), vis = $('.hv .vis');
+  let cur = -1, ready = false;
+  if (fine) {
     const qx = gsap.quickTo(phone, 'rotationY', { duration: 1, ease: 'expo.out' }), qy = gsap.quickTo(phone, 'rotationX', { duration: 1, ease: 'expo.out' });
-    $('.hv .vis').addEventListener('pointermove', e => { const r = e.currentTarget.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 14); qy(-((e.clientY - r.top) / r.height - .5) * 10); });
-    $('.hv .vis').addEventListener('pointerleave', () => { qx(0); qy(0); });
+    vis.addEventListener('pointermove', e => { const r = vis.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 12); qy(-((e.clientY - r.top) / r.height - .5) * 8); });
+    vis.addEventListener('pointerleave', () => { qx(0); qy(0); });
   }
-  if (check) { check.style.strokeDasharray = 1; check.style.strokeDashoffset = 1; }
-  return (p) => {
-    const seg = Math.min(3, Math.floor(p * 4)), f = Math.min(3, seg + smooth(range(p * 4 - seg, .72, 1)));
+  return p => {
+    const at = p * 4, seg = Math.min(3, Math.floor(at)), f = Math.min(3, seg + smooth(range(at - seg, .8, 1))), now = Math.round(f);
     strip.style.transform = `translateX(${-f * 100}%)`;
-    gsap.set(rig, { rotationY: -18 + 30 * smooth(p), rotationX: 8 - 12 * p, y: Math.sin(p * Math.PI) * -16 });
-    const vh = innerHeight, sc = mobile() ? .78 : 1;
-    floats.forEach((el, k) => gsap.set(el, { y: (.5 - p) * vh * (.35 + k * .18), z: 70 + k * 50, scale: sc, autoAlpha: range(p, .02 + k * .04, .1 + k * .04) * (1 - range(p, .86, .95)) }));
-    const d = range(p, .88, .97); done.style.clipPath = `circle(${d * 150}% at 50% 88%)`;
-    if (check) check.style.strokeDashoffset = 1 - range(p, .93, .99);
+    gsap.set(rig, { rotationY: -14 + 24 * smooth(p), rotationX: 6 - 9 * p, y: Math.sin(p * Math.PI) * -14 });
+    chips.forEach((g, k) => g.classList.toggle('on', k === now));
+    const go = p > 0 && now === seg && at - seg > .18;
+    if (now !== cur || go !== ready) { cur = now; ready = go; scr.forEach((s, k) => s.classList.toggle('go', k === now && go)); }
   };
 };
 
@@ -206,13 +200,32 @@ S.pavilion = () => {
   };
 };
 
+// ---------- process timeline: where you are between research and results ----------
+{
+  const parts = $$('[data-stage]'), names = [...new Set(parts.map(x => x.dataset.stage))];
+  if (names.length) {
+    const first = names.map(n => parts.find(x => x.dataset.stage === n));
+    const tl = document.createElement('nav'); tl.className = 'tl'; tl.setAttribute('aria-label', 'Design process');
+    tl.innerHTML = first.map((sec, i) => { sec.id ||= 'stage-' + i; return `<a href="#${sec.id}"><i><b></b></i><span><em class="tnum">0${i + 1}</em> ${names[i]}</span></a>`; }).join('');
+    document.body.append(tl);
+    const links = $$('a', tl), bars = $$('b', tl), top = el => el.getBoundingClientRect().top;
+    const draw = () => {
+      const at = innerHeight * .5, end = $('.contact'), edges = [...first.map(top), top(end || parts.at(-1))];
+      let cur = -1;
+      bars.forEach((b, i) => { const v = Math.max(0, Math.min(1, (at - edges[i]) / Math.max(1, edges[i + 1] - edges[i]))); b.style.transform = `scaleX(${v})`; if (at >= edges[i]) cur = i; });
+      links.forEach((a, i) => { a.classList.toggle('on', i === cur); i === cur ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+      tl.classList.toggle('on', cur > -1 && (!end || top(end) > innerHeight * .8));
+    };
+    addEventListener('scroll', draw, { passive: true }); addEventListener('resize', draw); draw();
+  }
+}
+
 // ---------- no motion: a complete static page ----------
 if (!G) {
   LW.forEach(w => w.style.color = 'var(--ink)');
   if (scene === 'pavilion') { const s = MV.Seq($('#pvCv'), 'hero', { d: 150, m: 75 }, { base: '../' }); s.start(2); s.draw(149); }
   if (scene === 'simular') compare($('.sframe'));
   $$('.c-cmp .cmp').forEach(c => { compare(c); ctl.passes(c); });
-  if (scene === 'havan') ctl.bag();
   if (scene === 'ibm') ctl.toggles();
   if (scene === 'simular') ctl.swatches();
   if (['whitelabel', 'educme', 'dataviz'].includes(scene)) S[scene]()(1);
@@ -286,9 +299,16 @@ run?.(0);
 const track = $('.c-track');
 if (track) {
   const n = $$('.c-shot:not(.end)').length, rn = $('#rn');
+  const count = i => rn && (rn.textContent = `${String(Math.min(n, Math.max(0, i) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`);
+  if (mobile()) {
+    const shots = $$('.c-shot:not(.end)', track);
+    // the shot whose left edge is nearest the gutter is the current one
+    track.addEventListener('scroll', () => { const at = track.scrollLeft + shots[0].offsetLeft; count(shots.reduce((b, s, i) => Math.abs(s.offsetLeft - at) < Math.abs(shots[b].offsetLeft - at) ? i : b, 0)); }, { passive: true });
+  } else {
   gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top top', end: 'bottom bottom', scrub: .6, invalidateOnRefresh: true,
     onUpdate: s => rn && (rn.textContent = `${String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0')} / ${String(n).padStart(2, '0')}`) } });
   $$('.c-shot .in').forEach(el => gsap.fromTo(el, { xPercent: 5 }, { xPercent: -5, ease: 'none', scrollTrigger: { trigger: '.c-reel', start: 'top bottom', end: 'bottom top', scrub: true } }));
+  }
   gsap.from('.c-shot .fr', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'expo.inOut', stagger: .1, scrollTrigger: { trigger: '.c-reel', start: 'top 70%' } });
 }
 
@@ -306,16 +326,14 @@ $$('.c-cmp .cmp').forEach(c => {
 const mvb = $('.mvbig path');
 mvb && gsap.fromTo(mvb, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 75%', end: 'bottom bottom', scrub: true } });
 
-// ---------- next case: the poster grows to fill, then the page cuts ----------
+// ---------- next case: the poster grows to fill; only a click moves on ----------
 const nx = $('.c-next');
 if (nx) {
   const go = () => MV.go(nx.dataset.href, nx.dataset.title, nx.dataset.kicker);
-  let fired = false;
   const from = () => mobile() ? 'inset(26% 24% 26% 24% round 6px)' : 'inset(22% 38% 22% 38% round 6px)';
   gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: nx, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
     onUpdate: s => { $('.c-nbar i').style.transform = `scaleX(${s.progress})`;
-      if (s.progress > .995 && !fired && s.direction > 0) { fired = true; go(); }
-      if (s.progress < .9) fired = false; } } })
+    } } })
     .fromTo('.c-nimg', { clipPath: from }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1, ease: 'power2.inOut' }, 0)
     .fromTo('.c-nimg img', { scale: 1.15 }, { scale: 1, duration: 1 }, 0);
   $('.c-nstage').addEventListener('click', go);
@@ -389,6 +407,7 @@ const film = $('.c-film');
 if (film) {
   const st = $('.c-fstage', film), scr = $('.fscreen', film), v = $('video', scr), tc = $('.ftc', scr), pr = $('.fprog', scr), btn = $('.fplay', scr), cap = $('.fcap .cap', film), tabs = $$('.ftabs button', film);
   let inView = false, held = false;
+  if (v.dataset.srcM && matchMedia('(max-width: 899px)').matches) { v.poster = v.dataset.posterM; v.src = v.dataset.srcM; scr.classList.add('tall'); }
   const sync = () => { scr.classList.toggle('paused', v.paused); btn.setAttribute('aria-label', v.paused ? 'Play film' : 'Pause film'); scr.dataset.cursor = v.paused ? 'Play' : 'Pause'; };
   const play = () => { if (!held) { v.preload = 'auto'; v.play().catch(sync); } };
   v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();

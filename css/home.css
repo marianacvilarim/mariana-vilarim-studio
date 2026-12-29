@@ -67,7 +67,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wft{margin-top:clamp(36px,4vw,56px);display:flex;justify-content:center}
 @media(min-width:900px){
   .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
-  .wcard .fr{aspect-ratio:auto;height:min(48svh,30vw)}
+  .wcard .fr{aspect-ratio:3/4}
   .wrow{grid-template-columns:56px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.6fr) 24px;padding:26px 0}
   .wrow .k{grid-column:auto}.wrow .d{display:block}.wrow .ar{grid-column:auto;grid-row:auto;justify-self:end}
 }
@@ -94,8 +94,6 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 }
 .mdd{margin-top:8px;max-width:38ch;font-size:14px;color:var(--mute)}
 /* the grade and tint are only for Develop (black and white): sketches stay crisp, Deliver is in true colour */
-.mframe canvas{transition:filter .3s}.mframe .tint{transition:opacity .3s}
-.mframe.full canvas{filter:none}.mframe.full .tint{opacity:0}
 .mhint{margin-left:auto;align-self:center;font-size:13px;color:var(--mute)}
 .mhint .t,.rm .mhint{display:none}
 @media(hover:none){.mhint .t{display:inline}.mhint .c{display:none}}
@@ -110,16 +108,19 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .prow .pd .kw{color:var(--mute);font-weight:500}.prow .pd .kw.is-lit{color:var(--ink)}
 .prow .pf{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left}
 .prow.on .ph{color:var(--ink)}.prow.on .pm::after{transform:rotate(0)}.prow.on .pd{grid-template-rows:1fr}.prow.on .pd>div{visibility:visible}
-.mframe{position:relative;height:min(74svh,46vw);border-radius:4px;overflow:hidden;background:#04070e}
-.mframe canvas{filter:saturate(.55) brightness(.86) contrast(1.06)}
-.mframe .tint{position:absolute;inset:0;background:#1c2c4d;mix-blend-mode:multiply;opacity:.42;pointer-events:none}
-.mframe .vig{position:absolute;inset:0;background:linear-gradient(rgba(4,7,14,0) 60%,rgba(4,7,14,.7));pointer-events:none}
-.mtag{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--ink)}
+.mframe{position:relative;margin:0;justify-self:end;width:min(100%,calc((100svh - 230px)*16/9));padding:10px;border:1px solid rgba(244,239,230,.24);border-radius:8px}
+.mshot{position:relative;aspect-ratio:16/9;border-radius:3px;overflow:hidden;background:#04070e}
+.mshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mshot .mst+.mst{clip-path:inset(0 100% 0 0)}
+.mstages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.mstages li{display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);transition:color .3s,border-color .3s}
+.mstages li.on{color:var(--ink);border-color:var(--ink)}
+.rm .mshot .mst+.mst{clip-path:none}
 @media(max-width:899px){
   .method{height:260svh}
   .mstage{grid-template-columns:1fr;align-content:start;align-items:start;gap:0;padding:66px var(--g) 16px}
   .mcol{display:contents}
-  .mcol .h2{order:0}.mframe{order:1;height:27svh;margin-top:14px}.mcount{order:2;margin-top:12px}.mcount b{font-size:40px}.plist{order:3;margin-top:10px}
+  .mcol .h2{order:0}.mframe{order:1;width:100%;margin-top:14px;padding:6px}.mstages li{font-size:11px;flex-direction:column;gap:0;line-height:1.3}.mcount{order:2;margin-top:12px}.mcount b{font-size:40px}.plist{order:3;margin-top:10px}
   .prow .ph{padding:10px 0;font-size:16px}.prow .pd p{font-size:14px;padding-bottom:12px}
 }
 
@@ -127,11 +128,14 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .about{padding:clamp(72px,9vw,120px) var(--g)}
 .about .ag{display:grid;gap:36px;border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}
 .ag .ph{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/5;background:var(--bg2)}
-.ag .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ag .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;cursor:pointer}
+.ph-play,.ph-tag{position:absolute;bottom:12px;z-index:2;font:500 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(4,7,14,.6);border-radius:99px}
+.ph-play{right:12px;border:0;padding:12px 18px;min-height:44px;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}.ph-play:active{transform:scale(.97)}
+.ph-tag{left:12px;bottom:28px;padding:8px 12px;font-size:var(--t-label)}
 .ag .tx{display:grid;gap:22px;align-content:center}
 .lit{font-family:var(--serif);font-size:clamp(40px,5.2vw,84px);line-height:1.02;letter-spacing:-.025em;max-width:16ch;font-weight:200;font-style:normal}
 /* about statement: words sit dim; scrub raises plain words to .45 and the keywords to full ink */
-.lit .w{color:rgba(244,239,230,.16)}
+.lit .w{color:rgba(244,239,230,.42)}
 .lit .w.kw{font-weight:400}
 .loc{font-size:17px;color:#d9d5cd}
 .bio{font-size:16px;color:var(--mute);max-width:44ch}
@@ -177,17 +181,6 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wcard .num{mix-blend-mode:normal;padding:5px 9px 4px;border-radius:99px;background:rgba(4,7,14,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
 /* the wall: a sideways walk driven by scroll (js/home.js adds .reel on wide, tall screens) */
-.work.reel{padding-block:0;overflow-x:clip}
-.work.reel>.wrap{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;--fh:min(calc(100svh - 400px),600px)}
-.work.reel .whd .h2{font-size:min(9.4vw,14svh,160px)}
-.work.reel .whd{margin-bottom:28px}
-.work.reel .wgrid{display:flex;align-items:flex-start;gap:clamp(20px,2.4vw,36px);width:max-content;margin-top:0}
-.work.reel .wcard{width:max(calc(var(--fh)*.68 + 20px),280px);flex:none}
-.work.reel .wcard .fr{height:var(--fh);aspect-ratio:auto}
-.wbar{height:1px;margin-top:28px;background:var(--line)}
-.wbar i{display:block;height:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
-.wbar[hidden]{display:none}
-.work.reel .wft{margin-top:18px}
 
 /* step inside: static full-bleed picture by default; js/home.js adds .live for the doorway and lens */
 .imm{position:relative}
@@ -207,7 +200,7 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* step inside: the drawing around the doorway, and a marker above each screen on the wall */
 .imm-draw,.imm-pins{display:none}
-.imm.live .imm-draw{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--acc);stroke-width:1;overflow:visible}
+.imm.live .imm-draw{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--line);stroke-width:1;overflow:visible}
 .imm-draw path{stroke-dasharray:1;stroke-dashoffset:1}
 .imm.live .imm-pins{display:block}
 .imm-pin{position:absolute;z-index:2;left:0;top:0;width:0;height:0;visibility:hidden}
@@ -236,5 +229,21 @@ canvas.seq{position:absolute;inset:0;width:100%;height:100%;display:block}
 @media(min-width:900px) and (min-height:640px){.imm{margin-top:-12svh}}
 /* the drawn line */
 main{position:relative}
-.thread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--acc);stroke-width:1;opacity:.7}
+.thread{position:absolute;left:0;top:0;z-index:3;pointer-events:none;overflow:visible;fill:none;stroke:var(--line);stroke-width:1}
 @media(max-width:899px){.thread{display:none}}
+
+/* a still behind each film: the screen is never empty while its frames arrive */
+#heroCv{background:url(../seq/hero/d/000.webp) center/cover no-repeat}
+#methodCv{background:url(../seq/method/d/000.webp) center/cover no-repeat}
+@media(max-aspect-ratio:4/5){#heroCv{background-image:url(../seq/hero/m/000.webp)}}
+@media(max-width:899px){#methodCv{background-image:url(../seq/method/m/000.webp)}}
+
+.imm-cue{display:none}
+.imm.live .imm-cue{position:absolute;left:0;right:0;bottom:8%;display:grid;justify-items:center;gap:10px;margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);pointer-events:none}
+.imm-cue i{width:1px;height:32px;background:currentColor}
+.rm .imm-cue{display:none}
+/* the whole process column fits a short laptop screen */
+@media(min-width:900px){.mcol .h2{font-size:min(5.4vw,10svh,104px)}}
+@media(min-width:900px) and (max-height:800px){.mstage{padding-top:72px;padding-bottom:16px}.mcount{margin-top:10px}.mcount b{font-size:32px}.plist{margin-top:10px}.prow .ph{padding:10px 0}.prow .pd p{padding-bottom:10px;font-size:14px}}
+/* the opening film scrolls clean: no captions or readouts over it */
+.hero .tb,.hero .tc,.hero .hud{display:none}

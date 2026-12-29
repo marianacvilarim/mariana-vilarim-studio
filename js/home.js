@@ -13,10 +13,10 @@ document.querySelectorAll('.wcount').forEach(el => el.textContent = NN);
 
 // the four phases of the Double Diamond
 const steps = [
-  { t: 'Discover', tag: 'Sketch', d: 'It starts as a rough *sketch*: who comes in, what they need, where they go. *Research* before answers.' },
-  { t: 'Define', tag: 'Structure', d: 'The sketch gets *structure*: the problem, the *priorities* and the *flows* the design has to serve.' },
-  { t: 'Develop', tag: 'Volume', d: 'Ideas take *volume* in black and white: *wireframes*, *models* and tests, before any colour.' },
-  { t: 'Deliver', tag: 'Colour', d: 'The last step is a *digital product* in full colour: *UX design* or *3D and motion*. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
+  { t: 'Discover', d: 'It starts as a rough *croqui*: who comes in, what they need, where they go. *Research* before answers.' },
+  { t: 'Define', d: 'The sketch gets *structure*: the problem, the *priorities* and the *flows* the design has to serve.' },
+  { t: 'Develop', d: 'Ideas take *volume* in black and white: *wireframes*, *models* and tests, before any colour.' },
+  { t: 'Deliver', d: 'The last step is a *digital product* in full colour: *UX design* or *3D and motion*. <a class="ul" href="work/rendering.html" data-go="3D Rendering + Motion" data-kicker="Case 04 / 07">See the renders →</a>' },
 ];
 $('#plist').innerHTML = steps.map((s, i) => `<div class="prow">${G ? `<button type="button" class="ph" aria-expanded="false" aria-controls="pd-${i + 1}">` : '<div class="ph">'}<span class="n tnum">0${i + 1}</span><b>${s.t}</b><i class="pm" aria-hidden="true"></i>${G ? '</button>' : '</div>'}<div class="pd" id="pd-${i + 1}"><div><p>${s.d.replace(/\*(.+?)\*/g, '<span class="kw">$1</span>')}</p></div></div><span class="pf" aria-hidden="true"></span></div>`).join('');
 
@@ -35,8 +35,6 @@ MV.trackSections(['work', 'method', 'about', 'contact']);
 
 // ---------- films ----------
 const heroSeq = MV.Seq($('#heroCv'), 'hero', { d: 150, m: 75 });
-// the process film is a landscape frame at every width: phones get the 720px cut, wider screens the 1280px one
-const methSeq = MV.Seq($('#methodCv'), 'method', 110, { set: innerWidth < 900 ? 'm' : 'd' });
 
 // ---------- preloader: real progress = key frames decoded. Skipped when arriving from a case, or after the first visit of a session ----------
 let seen = false; try { seen = !!sessionStorage.getItem('mv-seen'); sessionStorage.setItem('mv-seen', '1'); } catch (e) {}
@@ -54,7 +52,7 @@ setTimeout(() => { if (!entered) { entered = true; enter(); } }, quick ? 2500 : 
 
 function enter() {
   document.body.classList.remove('lock');
-  if (!G) { methSeq.start(4); $('#pre').remove(); MV.lift(); heroSeq.draw(0); methSeq.draw(methSeq.N - 1); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); $('#mframe').classList.add('full'); W.forEach(w => w.style.color = 'var(--ink)'); return; }
+  if (!G) { $('#pre').remove(); MV.lift(); heroSeq.draw(0); $$('.prow').forEach(r => r.classList.add('on')); $$('.kw').forEach(k => k.classList.add('is-lit')); $('#mframe').classList.add('full'); W.forEach(w => w.style.color = 'var(--ink)'); return; }
   const tl = gsap.timeline();
   const jump = () => { const t = location.hash && document.querySelector(location.hash); if (t) MV.lenis ? MV.lenis.scrollTo(t, { immediate: true, force: true }) : t.scrollIntoView(); };
   if (quick) {
@@ -122,36 +120,6 @@ const reveal = desktop => {
       .fromTo(c.querySelector('.cap .k'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .9, ease: 'expo.inOut' }, desktop ? .7 : .2);
   });
 };
-// The wall: on wide screens the covers hang in one row and scrolling walks along it, like the hero's gallery.
-// Sticky stage (no pin); the section grows by exactly the distance the row has to travel.
-const wallWalk = () => {
-  const sec = $('#work'), grid = $('#wgrid'), wrap = grid.parentElement, cards = $$('.wcard', grid);
-  const bar = document.createElement('div'); bar.className = 'wbar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<i></i>'; grid.after(bar);
-  const fill = bar.firstChild;
-  let dist = 0;
-  const size = () => {
-    const on = !grid.hidden; sec.classList.toggle('reel', on); bar.hidden = !on; sec.style.height = ''; dist = 0;
-    if (!on) return;
-    dist = Math.max(0, grid.scrollWidth - wrap.clientWidth); sec.style.height = `${innerHeight + dist}px`;
-  };
-  // each picture slides a little inside its frame as the frame crosses the screen
-  const drift = () => cards.forEach(c => { const r = c.getBoundingClientRect(), p = MV.clamp((r.left + r.width / 2) / innerWidth, 0, 1); gsap.set(c.querySelector('.mg'), { xPercent: (p - .5) * 5 }); });
-  size(); ScrollTrigger.addEventListener('refreshInit', size);
-  const tw = gsap.to(grid, { x: () => -dist, ease: 'none', onUpdate: drift, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .4, invalidateOnRefresh: true,
-    onUpdate: s => { fill.style.transform = `scaleX(${s.progress})`; }, onRefresh: drift } });
-  // keyboard: bring the focused cover into view at once
-  const focus = e => {
-    const c = e.target.closest('.wcard'); if (!c || !dist || !e.target.matches(':focus-visible')) return;
-    const x = MV.clamp(c.offsetLeft - (wrap.clientWidth - c.offsetWidth) / 2, 0, dist), y = sec.getBoundingClientRect().top + scrollY + x;
-    MV.lenis ? MV.lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
-  };
-  grid.addEventListener('focusin', focus);
-  ScrollTrigger.sort();
-  return () => {
-    ScrollTrigger.removeEventListener('refreshInit', size); grid.removeEventListener('focusin', focus); tw.scrollTrigger?.kill(); tw.kill();
-    sec.classList.remove('reel'); sec.style.height = ''; bar.remove(); gsap.set(grid, { clearProps: 'transform' }); cards.forEach(c => gsap.set(c.querySelector('.mg'), { xPercent: 0 }));
-  };
-};
 // ---- step inside: the doorway opens as you scroll, then a lens shows the line drawing under the render ----
 (() => {
   const sec = $('#inside'), door = $('.imm-door', sec), lines = $('.imm-lines', sec), ring = $('.imm-ring', sec), tx = $('.imm-tx', sec);
@@ -194,7 +162,7 @@ const wallWalk = () => {
   const handOff = (w, h) => {
     const t = out.t; door.style.setProperty('--shade', 1 - out.full);
     if (!t) { pic.style.transform = ''; return; }
-    const stage = $('#mstage').getBoundingClientRect(), f = $('#mframe').getBoundingClientRect();
+    const stage = $('#mstage').getBoundingClientRect(), f = $('#mshot').getBoundingClientRect();
     const l = f.left - stage.left, u = f.top - stage.top, k = Math.max(f.width / 1280, f.height / 720) / Math.max(w / 1280, h / 720);
     door.style.clipPath = `inset(${u * t}px ${(w - l - f.width) * t}px ${(h - u - f.height) * t}px ${l * t}px round ${4 * t}px)`;
     pic.style.transform = `translate(${(l + f.width / 2 - w / 2) * t}px, ${(u + f.height / 2 - h / 2) * t}px) scale(${1 + (k - 1) * t})`;
@@ -209,6 +177,7 @@ const wallWalk = () => {
     dimH.setAttribute('d', `M${x0} ${y1 + 28}H${x1}M${x0} ${y1 + 20}v16M${x1} ${y1 + 20}v16`);
     dimV.setAttribute('d', `M${x1 + 28} ${y0}V${y1}M${x1 + 20} ${y0}h16M${x1 + 20} ${y1}h16`);
     draw.style.opacity = MV.clamp(1 - arch.t * 2.2, 0, 1);
+    $('.imm-cue', sec).style.opacity = MV.clamp(1 - arch.t * 4, 0, 1);
   };
   tl.fromTo(arch, { t: 0 }, { t: 1, duration: .5, ease: 'power2.inOut', onUpdate: shape }, 0)
     .fromTo($$('.imm-img', sec), { scale: 1.25 }, { scale: 1, duration: .5 }, 0)
@@ -236,36 +205,27 @@ const wallWalk = () => {
 
 document.fonts.ready.then(() => {
   $$('.wcard .sl').forEach(MV.splitLines);
-  mm.add('(min-width: 900px) and (min-height: 640px)', () => { reveal(true); return wallWalk(); });
-  // wide but short screens keep the grid
-  mm.add('(min-width: 900px) and (max-height: 639px)', () => {
-    reveal(true);
-    // velocity lean: the covers skew a touch with scroll speed and settle back
-    const sk = gsap.quickTo('.wcard .fr', 'skewY', { duration: .8, ease: 'expo.out' });
-    ScrollTrigger.create({ trigger: '#work', start: 'top bottom', end: 'bottom top', onUpdate: s => sk(MV.clamp(s.getVelocity() / -400, -3, 3)) });
-    // the four covers rise at different speeds: a slow parallax inside each frame
-    $$('.wcard .mg').forEach((z, i) => gsap.fromTo(z, { yPercent: -1.5 - i * .5 }, { yPercent: 1.5 + i * .5, ease: 'none', scrollTrigger: { trigger: '#wgrid', start: 'top bottom', end: 'bottom top', scrub: true } }));
-  });
+  mm.add('(min-width: 900px)', () => reveal(true));
   mm.add('(max-width: 899px)', () => reveal(false));
   ScrollTrigger.refresh();
 });
 
-// ---- Chapter 3: process. 110 frames; step number, row and its bar follow the frames ----
-const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .25, .5, .75], FR = [0, 18, 36, 63, 110], PK = P.map(r => [...r.querySelectorAll('.kw')]);
-const PH = $$('.prow .ph');
+// ---- Chapter 3: process. One view in four states; scrolling draws each state over the one before ----
+const P = $$('.prow'), PF = $$('.prow .pf'), at = [0, .25, .5, .75], PK = P.map(r => [...r.querySelectorAll('.kw')]);
+const PH = $$('.prow .ph'), ST_IMG = $$('.mshot .mst'), ST_KEY = $$('#mstages li');
 const method = ScrollTrigger.create({ trigger: '#method', start: 'top top', end: 'bottom bottom', onUpdate: s => {
   const p = s.progress, i = Math.max(0, at.filter(a => p >= a).length - 1);
-  // each phase gets an equal stretch of scroll and its own run of frames: rough sketch, clean sketch, black and white, colour
-  const fr = Math.min(109, Math.floor(FR[i] + (FR[i + 1] - FR[i]) * (p - at[i]) * 4)); methSeq.draw(fr);
-  $('#mframe').classList.toggle('full', i !== 2);
+  const a = at[i], b = at[i + 1] ?? 1, local = (p - a) / (b - a);
+  // the new state wipes in during the first half of its step, then holds
+  ST_IMG.forEach((m, k) => { if (k) m.style.clipPath = `inset(0 ${(100 - 100 * MV.clamp(k < i ? 1 : k === i ? local / .55 : 0)).toFixed(1)}% 0 0)`; });
+  ST_KEY.forEach((li, k) => li.classList.toggle('on', k === i));
   P.forEach((r, k) => r.classList.toggle('on', k === i));
   PH.forEach((h, k) => h.setAttribute('aria-expanded', k === i));
   PF.forEach((f, k) => { const a = at[k], b = at[k + 1] ?? 1; f.style.transform = `scaleX(${MV.clamp((p - a) / (b - a))})`; });
-  const a = at[i], b = at[i + 1] ?? 1, local = (p - a) / (b - a);
   PK.forEach((ks, k) => ks.forEach((w, j) => w.classList.toggle('is-lit', k === i && local >= (j + .4) / ks.length * .7)));
-  $('#mnum').textContent = '0' + (i + 1); $('#mtag').textContent = steps[i].tag; $('#mfr').textContent = `F ${String(fr + 1).padStart(3, '0')} / 110`;
+  $('#mnum').textContent = '0' + (i + 1);
 } });
-P[0].classList.add('on'); $('#mframe').classList.add('full');
+P[0].classList.add('on'); ST_KEY[0].classList.add('on');
 PH[0].setAttribute('aria-expanded', 'true');
 // a tap or click on a row scrolls to its step, so scroll position stays the only thing that opens rows
 PH.forEach((h, i) => h.addEventListener('click', e => {
@@ -275,13 +235,10 @@ PH.forEach((h, i) => h.addEventListener('click', e => {
   else MV.lenis ? MV.lenis.scrollTo(y, { duration: .8, easing: t => 1 - Math.pow(1 - t, 4) }) : scrollTo({ top: y, behavior: 'smooth' });
 }));
 gsap.fromTo('#mframe', { clipPath: 'inset(12% 8% 12% 8% round 4px)' }, { clipPath: 'inset(0% 0% 0% 0% round 4px)', ease: 'none', scrollTrigger: { trigger: '#method', start: 'top bottom', end: 'top top', scrub: true } });
-// the process film downloads only for visitors who get near it
-ScrollTrigger.create({ trigger: '#method', start: 'top 200%', onEnter: () => methSeq.start(4) });
-
 // ---- About: the statement lights word by word ----
 const BK = $$('#bio .kw');
 const lightAbout = p => {
-  W.forEach((w, k) => { const on = p >= (k + 1) / W.length * .75; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.45)') : ''; });
+  W.forEach((w, k) => { const on = p >= (k + 1) / W.length * .75; w.style.color = on ? (w.classList.contains('kw') ? 'var(--ink)' : 'rgba(244,239,230,.78)') : ''; });
   BK.forEach((w, k) => w.classList.toggle('is-lit', p >= .62 + k / BK.length * .3));
 };
 W.forEach(w => w.style.transition = 'color .45s cubic-bezier(.16,1,.3,1)');
@@ -292,10 +249,10 @@ mm.add('(min-width: 900px) and (min-height: 640px)', () => {
   const tl = gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top top', end: '+=60%', pin: true, anticipatePin: 1, scrub: .5, refreshPriority: 0 } });
   ScrollTrigger.create({ trigger: '#about', start: 'top 60%', end: () => `+=${innerHeight * 1.2}`, onUpdate: s => lightAbout(s.progress) });
   gsap.fromTo('.ag .ph', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '#about', start: 'top 70%', end: 'top 10%', scrub: .5 } });
-  tl.fromTo('.ag .ph img', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
+  tl.fromTo('.ag .ph video', { scale: 1.3 }, { scale: 1, duration: 1, ease: 'none' }, 0);
 });
 mm.add('(max-width: 899px), (max-height: 639px)', () => {
-  gsap.fromTo('.ag .ph img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('.ag .ph video', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
   ScrollTrigger.create({ trigger: '.ag .tx', start: 'top 80%', end: 'bottom 40%', onUpdate: s => lightAbout(s.progress) });
 });
 
@@ -308,4 +265,17 @@ if (fine) $$('.wcard').forEach(c => {
   c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 20); qy(((e.clientY - r.top) / r.height - .5) * 20); });
   c.addEventListener('pointerleave', () => { qx(0); qy(0); });
 });
+})();
+
+// About film: plays once when in view (never by itself under reduced motion); a tap or the button replays it
+(() => {
+  const v = document.querySelector('.ag .ph video'); if (!v) return;
+  const b = v.nextElementSibling;
+  const play = () => { b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
+  v.addEventListener('ended', () => { b.textContent = 'Replay'; b.hidden = false; });
+  b.addEventListener('click', () => { v.currentTime = 0; play(); });
+  v.addEventListener('click', () => v.paused ? play() : (v.pause(), b.textContent = 'Play', b.hidden = false));
+  if (MV.rm) { b.hidden = false; return; }
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: .5 });
+  io.observe(v.parentElement);
 })();

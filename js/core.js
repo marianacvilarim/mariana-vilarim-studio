@@ -16,16 +16,17 @@ const MV = window.MV = { $, $$, rm, fine, G, lenis: null };
 // ---------- split a title into masked lines (after fonts load) ----------
 MV.splitLines = el => {
   const tail = el.querySelector('.ar'); tail && tail.remove();
-  const words = el.textContent.trim().split(/\s+/);
+  const words = el.textContent.trim().split(/[ \t\r\n]+/);
   el.innerHTML = words.map(w => `<span class="wd" style="display:inline-block">${w}</span>`).join(' ');
   const lines = []; let top = null;
   el.querySelectorAll('.wd').forEach(w => { if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; } lines.at(-1).push(w.textContent); });
   el.innerHTML = lines.map((l, i) => `<span class="ln"><span>${l.join(' ')}${i === lines.length - 1 && tail ? tail.outerHTML : ''}</span></span>`).join('');
 };
+// (splitting on plain spaces keeps &nbsp; pairs together)
 // wrap every word of a statement; words listed in data-kw get .kw
 MV.words = el => {
   const KW = (el.dataset.kw || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w${KW.includes(w.replace(/[^\w’']/g, '').toLowerCase()) ? ' kw' : ''}">${w}</span>`).join(' ');
+  el.innerHTML = el.textContent.trim().split(/[ \t\r\n]+/).map(w => `<span class="w${KW.includes(w.replace(/[^\w’']/g, '').toLowerCase()) ? ' kw' : ''}">${w}</span>`).join(' ');
   return $$('.w', el);
 };
 MV.clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -37,19 +38,39 @@ MV.smooth = t => t * t * (3 - 2 * t);
 MV.Seq = (cv, name, N, opts = {}) => {
   const cx = cv.getContext('2d'), set = opts.set || (innerWidth / innerHeight < .8 ? 'm' : 'd'), base = opts.base || '';
   if (typeof N === 'object') N = N[set];
-  const fr = new Array(N); let cur = 0, loaded = 0, started = false;
+  const fr = new Array(N), tries = new Array(N).fill(0); let cur = 0, loaded = 0, started = false, shown = -1;
   const net = navigator.connection, lite = !!net && (net.saveData || /(^|-)2g|3g/.test(net.effectiveType || ''));
-  const order = [...new Set([0, ...(lite ? [12, 6, 3] : [12, 6, 3, 1]).flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const every = steps => [...new Set([0, ...steps.flatMap(s => Array.from({ length: Math.ceil(N / s) }, (_, k) => Math.min(N - 1, k * s)))])];
+  const order = every(lite ? [12, 6, 3] : [12, 6, 3, 1]);
+  // until the visitor scrolls, fetch only every third frame: most of the weight is in the other two thirds
+  const first = every([12, 6, 3]).length; let scrolled = scrollY > 0, idle = 0;
   const S = { N, set, get loaded() { return loaded; }, onload: null, keyCount: Math.ceil(N / 12) + 1 };
   const pick = i => { for (let d = 0; d < N; d++) { if (fr[i - d]?.ok) return fr[i - d]; if (fr[i + d]?.ok) return fr[i + d]; } };
-  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); };
+  S.draw = (i = cur) => { cur = Math.max(0, Math.min(N - 1, i)); const im = pick(cur); if (!im || !cv.width) return; const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); shown = im.i; };
   S.size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(cv.clientWidth * r); cv.height = Math.round(cv.clientHeight * r); S.draw(); };
   let q = 0;
-  function next() { if (q >= order.length) return; const i = order[q++], im = new Image(); im.decoding = 'async';
-    im.onload = () => { im.ok = true; loaded++; if (Math.abs(i - cur) < 6 || i === 0) S.draw(); S.onload?.(); next(); }; im.onerror = next;
-    im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`; fr[i] = im; }
+  // the frames around the visitor jump the queue; the rest follow the key-frame order
+  const pickNext = () => {
+    for (let d = 0; d <= 4; d++) for (const i of [cur + d, cur - d]) if (i >= 0 && i < N && !fr[i] && tries[i] < 3) return i;
+    while (q < (scrolled ? order.length : first)) { const i = order[q++]; if (!fr[i] && tries[i] < 3) return i; }
+    return fr.findIndex((f, i) => !f && tries[i] > 0 && tries[i] < 3); // failed earlier: try again
+  };
+  function next() {
+    const i = pickNext(); if (i < 0 || i === undefined) { idle++; return; }
+    const im = new Image(); im.decoding = 'async'; im.i = i; tries[i]++; fr[i] = im;
+    let moved = false;
+    const go = () => { if (!moved) { moved = true; next(); } };
+    const slow = setTimeout(go, 6000); // a stalled file keeps loading, but no longer holds its lane
+    im.onload = () => { clearTimeout(slow); im.ok = true; loaded++; if (i === 0 || shown < 0 || Math.abs(i - cur) < Math.abs(shown - cur)) S.draw(); S.onload?.(); go(); };
+    im.onerror = () => { clearTimeout(slow); fr[i] = undefined; setTimeout(go, 800); };
+    im.src = `${base}seq/${name}/${set}/${String(i).padStart(3, '0')}.webp`;
+  }
   S.start = (n = 6) => { if (started) return; started = true; for (let k = 0; k < n; k++) next(); };
+  if (!scrolled) addEventListener('scroll', () => { scrolled = true; const n = idle; idle = 0; for (let k = 0; k < n; k++) next(); }, { once: true, passive: true });
   new ResizeObserver(S.size).observe(cv);
+  // a phone can drop the canvas while the tab is away: paint again on the way back
+  addEventListener('pageshow', () => S.draw());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) S.draw(); });
   return S;
 };
 
@@ -151,10 +172,21 @@ $$('[data-clock]').forEach(el => {
   const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', hour: '2-digit', minute: '2-digit', hour12: false });
   const tick = () => el.textContent = f.format(new Date()); tick(); setInterval(tick, 15000);
 });
-$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch (e) { location.href = 'mailto:' + b.dataset.copy; return; }
-  b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800);
+// contact form: with a form-service key it sends straight to the inbox; without one it opens the visitor's mail app
+$$('.cform').forEach(f => f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f)), say = t => { f.querySelector('.fstat').textContent = t; };
+  if (d.botcheck) return;
+  const mail = () => { location.href = `mailto:${['marianacvilarim', 'gmail.com'].join('@')}?subject=${encodeURIComponent('Portfolio: ' + d.name)}&body=${encodeURIComponent(d.message + '\n\n' + d.name + ' · ' + d.email)}`; say('Opening your email app.'); };
+  if (!f.dataset.key) return mail();
+  say('Sending…');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, access_key: f.dataset.key, subject: 'Portfolio: ' + d.name }) });
+    if (!r.ok) throw 0;
+    f.reset(); say('Thank you. Your message was sent.');
+  } catch (err) { mail(); }
 }));
+
 
 // ---------- Lenis + ScrollTrigger ----------
 if (G) {
@@ -216,17 +248,16 @@ if (fine && G) {
 })();
 
 // scroll indication on the home page and the cases: shown at the top, gone on the first scroll
-if (document.querySelector('.hero, .c-hero')) {
+{
   const cue = document.createElement('div');
-  cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = 'Scroll<i>↓</i>';
+  cue.className = 'scue'; cue.setAttribute('aria-hidden', 'true'); cue.innerHTML = '<span>Scroll</span><i></i>';
   document.body.append(cue);
-  // home: the cue comes back in every section once scrolling stops, until the last screen. Cases: top only
-  const home = !!document.querySelector('.hero');
+  // the cue comes back in every section once scrolling stops, on every page, until the last screen
   let idle;
   const sync = () => {
     cue.classList.toggle('gone', scrollY > 40);
     clearTimeout(idle);
-    if (home && scrollY > 40) idle = setTimeout(() => cue.classList.toggle('gone', scrollY + innerHeight * 1.6 > document.documentElement.scrollHeight), 900);
+    if (scrollY > 40) idle = setTimeout(() => cue.classList.toggle('gone', scrollY + innerHeight * 1.6 > document.documentElement.scrollHeight || (document.querySelector('.contact')?.getBoundingClientRect().top ?? 1e9) < innerHeight * .6), 900);
   };
   addEventListener('scroll', sync, { passive: true }); sync();
 }

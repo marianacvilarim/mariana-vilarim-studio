@@ -20,19 +20,14 @@ window.MV_RENDERS = [
       { kind: 'motion', wide: true, video: 'day-to-night', ratio: '560/752', alt: 'Video: the pool house moving from day into night', cap: 'Day to night' },
       { kind: 'motion', wide: true, video: 'walk-in', ratio: '560/752', alt: 'Video: a camera walk from the garden into the living room', cap: 'Garden to living room' },
     ] },
-  { id: 'walnut-kitchen', t: 'Walnut Kitchen', d: 'A stone island, walnut joinery and cove light, studied at different hours.', folder: 'walnut-kitchen',
+  { id: 'interiors', t: 'Interiors', d: 'A walnut kitchen and four living rooms: travertine, plum, charcoal and linen.',
     items: [
-      { kind: 'render', name: 'island-dining', alt: 'Walnut kitchen with a long marble island and a dining corner', cap: 'Island and dining' },
-      { kind: 'render', name: 'island-light', alt: 'Marble island with four stools and sun across the floor', cap: 'Morning sun' },
-      { kind: 'render', name: 'island-angle', alt: 'The island seen at an angle, pendants above', cap: 'From the corner' },
-      { kind: 'render', name: 'island-evening', alt: 'The same island in softer evening light', cap: 'Evening' },
-    ] },
-  { id: 'living-rooms', t: 'Living Rooms', d: 'One room type, four palettes: travertine, plum, charcoal and linen.', folder: 'living-rooms',
-    items: [
-      { kind: 'render', name: 'travertine', alt: 'Cream sofa, travertine coffee table and a plaster artwork', cap: 'Travertine' },
-      { kind: 'render', name: 'plum', alt: 'Living room with a plum wall, marble table and glass chandelier', cap: 'Plum' },
-      { kind: 'render', name: 'charcoal', alt: 'Dark charcoal living room lit by a floor lamp', cap: 'Charcoal' },
-      { kind: 'render', name: 'linen', alt: 'Bright living room with a round timber table and linen sofa', cap: 'Linen' },
+      { kind: 'render', wide: true, ratio: '4/3', folder: 'walnut-kitchen', name: 'island-dining', alt: 'Walnut kitchen with a long marble island and a dining corner', cap: 'Kitchen, island and dining' },
+      { kind: 'render', wide: true, ratio: '4/3', folder: 'walnut-kitchen', name: 'island-light', alt: 'Marble island with four stools and sun across the floor', cap: 'Kitchen, morning sun' },
+      { kind: 'render', folder: 'living-rooms', name: 'travertine', alt: 'Cream sofa, travertine coffee table and a plaster artwork', cap: 'Travertine' },
+      { kind: 'render', folder: 'living-rooms', name: 'plum', alt: 'Living room with a plum wall, marble table and glass chandelier', cap: 'Plum' },
+      { kind: 'render', folder: 'living-rooms', name: 'charcoal', alt: 'Dark charcoal living room lit by a floor lamp', cap: 'Charcoal' },
+      { kind: 'render', folder: 'living-rooms', name: 'linen', alt: 'Bright living room with a round timber table and linen sofa', cap: 'Linen' },
     ] },
   { id: 'walkthroughs', t: 'Pavilion Walkthroughs', d: 'Camera studies: how an entrance and a curved wall read while you move.', folder: 'walkthroughs',
     items: [
@@ -47,7 +42,7 @@ window.MV_RENDERS = [
   const two = n => String(n).padStart(2, '0');
   const has = (p, k) => p.items.some(i => i.kind === k);
   const tile = (p, i) => {
-    const dir = `../img/render/${p.folder}/`, cls = `rd-t${i.big ? ' big' : ''}${i.wide ? ' wide' : ''}`;
+    const dir = `../img/render/${i.folder || p.folder}/`, cls = `rd-t${i.big ? ' big' : ''}${i.wide ? ' wide' : ''}`;
     const media = i.video
       ? `<div class="rd-v"><video muted loop playsinline preload="none" poster="${dir}${i.video}.webp" aria-label="${i.alt}"><source src="${dir}${i.video}.mp4" type="video/mp4"></video><button type="button" class="rd-pp" aria-label="Play ${i.cap}">Play</button></div>`
       : `<div class="rd-ph"><img src="${i.src || dir + i.name + '.webp'}"${i.name ? ` srcset="${dir}${i.name}-720.webp 720w, ${dir}${i.name}.webp 1611w" sizes="(min-width:900px) ${i.big || i.wide ? '50vw' : '25vw'}, ${i.big || i.wide ? '100vw' : '50vw'}"` : ''} alt="${i.alt}" loading="lazy"></div>`;

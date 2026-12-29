@@ -34,3 +34,5 @@
 
 @media(min-width:900px){body.case[data-scene=rendering] .c-hero .c-h{font-size:clamp(46px,5.6vw,104px)}}
 @media(max-width:700px){body.case[data-scene=rendering] .c-hero .c-h{font-size:clamp(40px,11.5vw,80px)}}
+/* the page title stays larger than its section headings */
+body.case[data-scene=rendering] h2{font-size:clamp(39px,5vw,88px)}

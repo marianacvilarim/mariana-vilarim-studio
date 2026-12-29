@@ -157,7 +157,7 @@ img/ seq/ vid/        assets
 ## 9. Content rules
 
 - Site copy is in English.
-- Do not invent metrics, clients or outcomes. Illustrations, sample data and reconstructions stay labelled as such (see README, "Sources and notes").
+- Do not invent metrics, clients or outcomes. Sample data and reconstructions stay labelled as such. AI illustrations carry no on-page label (owner's decision); keep "Illustration:" in their `alt` text and the note in README "Sources and notes".
 
 ## 10. Run and deploy
 
@@ -171,4 +171,4 @@ GitHub Pages publishes the `main` branch root: https://marianacvilarim.github.io
 
 - `404.html` is served for any missing address, so its paths are absolute (`/mariana-vilarim-studio/…`).
 - A new page needs `<link rel="canonical">` and a line in `sitemap.xml`.
-- The home process film (`seq/method`) downloads only when the visitor gets near `#method`; keep it that way.
+- The home process section (`img/process`) is four stills of the same view that wipe over each other on scroll; keep them lazy and registered to each other.
