@@ -89,7 +89,7 @@ S.ibm = () => {
   P.forEach(p => { p.style.strokeDasharray = 1; });
   ctl.toggles();
   return p => {
-    P.forEach((el, k) => el.style.strokeDashoffset = 1 - smooth(range(p, k * .007, .12 + k * .007)));
+    P.forEach((el, k) => el.style.strokeDashoffset = 1 - smooth(range(p, k * .002 - .07, .05 + k * .002)));
     const dim = 1 - .7 * range(p, .5, .58);
     shapes.forEach((el, k) => { const t = smooth(range(p, .24 + k * .035, .36 + k * .035)); gsap.set(el, { scale: .4 + .6 * t, autoAlpha: t * dim, transformOrigin: k === 0 ? '0 0' : '50% 50%' }); });
     cps.forEach((el, k) => { const t = smooth(range(p, .5 + k * .025, .6 + k * .025)); gsap.set(el, { y: (1 - t) * 40, autoAlpha: t * (1 - .65 * range(p, .78, .84)) }); });

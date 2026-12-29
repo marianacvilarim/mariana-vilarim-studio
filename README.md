@@ -35,7 +35,7 @@ Order: 01 Havan · 02 IBM Design Toolkit · 03 Simular · 04 Pavilion · 05 IBM 
 - `vid/ibm-toolkit-tour.mp4` — from IBM-Toolkit-v2.mp4, the first IBM Design Toolkit tab (library, controls, contrast, type, icons)
 
 ## Cinema layer
-`css/cinema.css` and `js/cinema.js` load last on every page: poster type (Bricolage Grotesque condensed against Instrument Serif), the hero title sequence, the kinetic band on the home page, card tilt, and on each case a sampled colour palette, running title, poster annotations and the zoom viewer.
+`css/cinema.css` and `js/cinema.js` load last on every page: headline type (Manrope, light, sentence case), the hero title sequence, the kinetic band on the home page, card tilt, and on each case poster annotations and the zoom viewer.
 
 **Commentary** shown in the viewer and beside the hero poster is in the `NOTES` and `ANNO` objects in `js/cinema.js`. It was drafted from what is visible in each image; edit it in your own voice.
 

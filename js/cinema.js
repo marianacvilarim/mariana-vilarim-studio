@@ -1,5 +1,5 @@
-/* Cinema layer: hero title sequence and camera, kinetic band, card tilt, case palette,
-   annotations, running title, and the zoom viewer with commentary. Runs after home.js / case.js. */
+/* Cinema layer: hero title sequence and camera, kinetic band, card tilt,
+   annotations and the zoom viewer with commentary. Runs after home.js / case.js. */
 (() => {
 const { $, $$, G, rm, fine, clamp } = MV;
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -61,41 +61,7 @@ if (hero) {
 
 /* ======================= CASES ======================= */
 const slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-const PAL = {
-  havan: [['#000b7a', 26], ['#f3dcca', 25], ['#b69888', 21], ['#7c6769', 16], ['#1337c4', 12]],
-  ibm: [['#052884', 26], ['#537eda', 23], ['#01134e', 19], ['#0a47c4', 18], ['#9db8ee', 15]],
-  simular: [['#3e0406', 27], ['#7f422a', 25], ['#9d6f55', 18], ['#dbb59b', 15], ['#fbead3', 15]],
-  rendering: [['#3b1706', 28], ['#663516', 21], ['#d9a370', 20], ['#f4c896', 16], ['#b87947', 15]],
-  'data-visualization': [['#092461', 24], ['#040c20', 23], ['#032da8', 22], ['#0544da', 19], ['#e7e9ed', 13]],
-  'white-label': [['#0c0750', 24], ['#233a79', 21], ['#ebefde', 20], ['#c9e469', 19], ['#485e90', 17]],
-  educme: [['#2f6fe6', 29], ['#add2fb', 19], ['#dcebfd', 19], ['#3f3448', 16], ['#7caef7', 16]],
-};
 if (document.body.classList.contains('case')) {
-  const brief = $('#brief'), cols = PAL[slug];
-  if (brief && cols && !$('[data-stage]')) {
-    // whichever of the two inks contrasts more with the swatch
-    const lum = c => [1, 3, 5].map(i => parseInt(c.substr(i, 2), 16) / 255).map(v => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
-    const ink = c => { const l = lum(c); return (l + .05) / (lum('#05060a') + .05) > (lum('#ffffff') + .05) / (l + .05) ? '#05060a' : '#fff'; };
-    const s = h('section', 'c-pal', `<div class="wrap"><h2>Colour, sampled from the key visual</h2><div class="pal">${cols.map(([c, p]) => `<button type="button" style="--f:${p};background:${c};color:${ink(c)}" data-hex="${c}" aria-label="Copy colour ${c}"><small>${p}%</small><span aria-live="polite">${c.toUpperCase()}</span></button>`).join('')}</div></div>`);
-    s.setAttribute('aria-label', 'Colour palette');
-    brief.after(s);
-    $$('button', s).forEach(b => b.addEventListener('click', async () => {
-      const t = $('span', b);
-      try { await navigator.clipboard.writeText(b.dataset.hex); t.textContent = 'Copied'; } catch (e) { return; }
-      setTimeout(() => t.textContent = b.dataset.hex.toUpperCase(), 1200);
-    }));
-    // swatches wipe up left to right, once
-    if (G) gsap.from($$('button', s), { clipPath: 'inset(100% 0 0 0)', duration: .9, ease: 'expo.out', stagger: { each: .07, ease: 'power1.out' }, scrollTrigger: { trigger: s, start: 'top 80%', once: true } });
-  }
-
-  const reel = $('.c-reel'), title = $('.c-h')?.textContent.trim().replace(/\s+/g, ' ');
-  const name = $$('.c-h .ln>span').map(x => x.textContent.trim()).join(' ') || title;
-  if (reel && name) {
-    const mq = h('div', 'c-mq', `<div>${`<span>${name}</span>`.repeat(4)}</div>`);
-    mq.setAttribute('aria-hidden', 'true'); reel.before(mq);
-    if (G) gsap.fromTo(mq.firstChild, { xPercent: 0 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: mq, start: 'top bottom', end: 'bottom top', scrub: .5 } });
-  }
-
   if (G) { ScrollTrigger.sort(); ScrollTrigger.refresh(); }
 }
 

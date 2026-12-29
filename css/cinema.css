@@ -1,6 +1,6 @@
 /* ==========================================================================
    Cinema layer: poster type, hero title sequence, kinetic band, card tilt,
-   case palette + marquee + annotations, and the zoom viewer with commentary.
+   case annotations, and the zoom viewer with commentary.
    Loaded after the page styles on every page.
    Motion rules (after Emil Kowalski): strong custom curves, UI under 300ms,
    transform/opacity only, hover gated to real pointers, reduced motion honoured.
@@ -11,11 +11,11 @@
   --eio:cubic-bezier(.77,0,.175,1);
 }
 
-/* ---------- poster type: very light wide capitals against a light mixed case ---------- */
+/* ---------- headline type: very light, sentence case, so client names keep their own spelling ---------- */
 .whd .h2,.method .h2,.c-impact .h2,.c-rhead .h2,.dt .h2,.wh .h2,.fh .h2,.c-cmp .h2,.pt-head .h2,.ch,.c-h,.w-hero h1{
-  font-family:var(--disp);text-transform:uppercase;letter-spacing:-.015em;font-weight:200;font-style:normal}
+  font-family:var(--disp);letter-spacing:-.025em;font-weight:200;font-style:normal}
 .whd .h2 em,.method .h2 em,.c-impact .h2 em,.c-rhead .h2 em,.dt .h2 em,.wh .h2 em,.fh .h2 em,.c-cmp .h2 em,.pt-head .h2 em,.ch em,.c-h em,.w-hero h1 em{
-  font-family:var(--serif);text-transform:none;letter-spacing:-.02em;font-size:1.1em;font-weight:200;font-style:normal}
+  font-family:var(--serif);letter-spacing:-.025em;font-weight:200;font-style:normal}
 .whd .h2{font-size:clamp(46px,9.4vw,160px)}
 .method .h2{font-size:clamp(44px,6vw,108px)}
 
@@ -79,22 +79,7 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
   .c-hero:not(.land) .c-amb{opacity:.7!important;visibility:visible!important}
 }
 
-/* ---------- case: palette sampled from the key visual ---------- */
-.c-pal{padding:0 var(--g) clamp(48px,7vw,96px)}
-.c-pal h2{font-family:var(--serif);font-size:clamp(30px,3.4vw,56px);line-height:1;margin-bottom:24px;font-weight:300;font-style:normal}
-.pal{display:flex;gap:6px;height:clamp(150px,22vw,300px)}
-.pal button{position:relative;flex:var(--f) 1 0;min-width:0;border-radius:4px;text-align:left;display:flex;align-items:flex-end;padding:14px;font-size:13px;font-variant-numeric:tabular-nums;transition:translate .25s var(--eo),scale .16s var(--eo)}
-.pal button:active{scale:.98}
-.pal button span{white-space:nowrap}
-.pal button small{position:absolute;left:14px;top:12px;font-size:12px}
-@media(hover:hover) and (pointer:fine){.pal button:hover{translate:0 -8px}}
-@media(max-width:700px){.pal{flex-direction:column;height:360px}.pal button{align-items:center;padding:0 14px}.pal button small{left:auto;right:14px;top:50%;translate:0 -50%}}
 
-/* ---------- case: running title ---------- */
-.c-mq{overflow:hidden;padding:clamp(24px,4vw,64px) 0;border-block:1px solid var(--line)}
-.c-mq div{display:flex;gap:.5em;width:max-content;white-space:nowrap;font-family:var(--disp);text-transform:uppercase;font-size:clamp(80px,15vw,260px);line-height:.92;will-change:transform;font-weight:200;font-style:normal}
-.c-mq span{color:var(--bg);-webkit-text-stroke:2px #636873;paint-order:stroke fill}
-.c-mq span:nth-child(odd){color:var(--acc);-webkit-text-stroke:0}
 
 /* ---------- details reel: sharper crops, pointer zoom, zoom affordance ---------- */
 .c-shot:has(img[src*="cover-"]){width:min(40vw,600px)}
@@ -189,4 +174,4 @@ html:not(.rm) .hero.rolling .mega i{opacity:1;transform:none;filter:blur(0)}
 /* frame + caption + notes must fit under the "Details" title, whatever the window height */
 @media(min-width:900px){.c-reel:has(.sn) .c-shot .fr{max-height:min(62svh,calc(100svh - 360px))}.c-reel .c-track{align-self:safe center}.c-rstage{row-gap:10px}.rail a.on{text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}}
 /* touch: the narrowest filter and the thinnest swatch still meet 44px */
-@media(pointer:coarse){.dm-filters button{min-width:44px}.pal button{min-height:44px}}
+@media(pointer:coarse){.dm-filters button{min-width:44px}}

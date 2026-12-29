@@ -4,7 +4,7 @@
    ========================================================================== */
 
 /* ---- hero: the poster on the wall grows into the screen, then the camera tilts down it ---- */
-.c-hero{position:relative;height:320svh}
+.c-hero{position:relative;height:230svh}
 .c-stage{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--deep);touch-action:pan-y}
 .c-amb{position:absolute;inset:-15%;z-index:0;opacity:.85}
 .c-amb img{width:100%;height:100%;object-fit:cover;filter:blur(70px) saturate(1.25) brightness(.42)}
@@ -20,7 +20,7 @@
 .c-meta dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .c-meta dd{margin:0;font-size:14px;font-weight:500}
 .c-stage .hud{bottom:18px}
-@media(max-width:700px){.c-hero{height:260svh}.c-h{font-size:clamp(54px,15.5vw,110px);align-content:end;padding-bottom:58px}.c-meta{display:none}.c-k .hide-s{display:none}.c-shade{background:linear-gradient(rgba(4,7,14,.5),rgba(4,7,14,0) 25%,rgba(4,7,14,0) 52%,rgba(4,7,14,.92) 82%)}}
+@media(max-width:700px){.c-hero{height:200svh}.c-h{font-size:clamp(54px,15.5vw,110px);align-content:end;padding-bottom:58px}.c-meta{display:none}.c-k .hide-s{display:none}.c-shade{background:linear-gradient(rgba(4,7,14,.5),rgba(4,7,14,0) 25%,rgba(4,7,14,0) 52%,rgba(4,7,14,.92) 82%)}}
 
 /* ---- brief ---- */
 .c-brief{padding:clamp(96px,12vw,170px) var(--g) clamp(72px,9vw,120px)}
@@ -159,7 +159,7 @@
 .ib{--ib:#0f62fe;--ibd:#002d9c;--ibk:#001141;--ibl:#78a9ff}
 .board{position:relative;width:min(76svh,46vw);aspect-ratio:1;background:linear-gradient(160deg,#0b1b5c,#071140 60%,#050c2e);border-radius:6px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.8)}
 .board svg.grid{position:absolute;inset:0;width:100%;height:100%}
-.board .grid path{stroke:rgba(166,200,255,.38);stroke-width:1;fill:none}
+.board .grid path{stroke:rgba(166,200,255,.5);stroke-width:1;fill:none}
 .shape{position:absolute;will-change:transform}
 .sh-q{left:0;top:0;width:37.5%;height:37.5%;border-bottom-right-radius:100%;background:linear-gradient(135deg,#1a4fe0,#4589ff 70%,#a6c8ff)}
 .sh-o{left:50%;top:37.5%;width:37.5%;height:37.5%;border-radius:50%;background:radial-gradient(circle at 70% 30%,#a6c8ff,#4589ff 30%,#0f3fc7 70%,#0a2a8f)}
@@ -405,8 +405,8 @@
 @media(max-width:899px){.app{grid-template-columns:1fr;width:100%;aspect-ratio:auto;height:min(56svh,540px);font-size:10px}.side{display:none}.main{grid-template-rows:auto minmax(0,1fr)}.cols{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:10px}.ms,.prj small{display:none}.prj{padding:4% 5%;gap:6px}.rep{inset:auto 3% 3% 3%;grid-template-columns:repeat(2,1fr);gap:10px 6%}.pr:nth-child(n+5){display:none}.sk2{max-width:9em}}
 
 .dash.live .bar{transition:transform .6s var(--ease)}
-.c-hero.land{height:260svh}
-@media(max-width:700px){.c-hero.land{height:220svh}}
+.c-hero.land{height:220svh}
+@media(max-width:700px){.c-hero.land{height:190svh}}
 .c-shot.mat.dk .fr{background:#0d1222}
 .c-impact .lbl{display:block;margin-bottom:18px}
 .dash .dn{transform:rotate(-90deg);transform-origin:50px 50px}
