@@ -242,7 +242,19 @@ const lightAbout = p => {
   BK.forEach((w, k) => w.classList.toggle('is-lit', p >= .62 + k / BK.length * .3));
 };
 W.forEach(w => w.style.transition = 'color .45s cubic-bezier(.16,1,.3,1)');
+// the About film follows the scroll; frames are asked for one at a time, newest position wins
+const film = document.querySelector('.ag .ph video');
+let filmAt = 0;
+const seekFilm = () => {
+  if (rm || !film.duration || film.seeking) return;
+  const t = filmAt * (film.duration - .05);
+  if (Math.abs(film.currentTime - t) > .03) film.currentTime = t;
+};
+const scrubAbout = s => { filmAt = s.progress; seekFilm(); };
+film.addEventListener('seeked', seekFilm);
+film.addEventListener('loadeddata', seekFilm);
 mm.add('(min-width: 900px) and (min-height: 640px)', () => {
+  ScrollTrigger.create({ trigger: '#about', start: 'top 70%', end: () => `+=${innerHeight * 1.25}`, onUpdate: scrubAbout, onRefresh: scrubAbout });
   // refreshPriority (any value) makes ScrollTrigger sort every trigger into page order before each refresh.
   // Without it, triggers below this pin that were created earlier (reveals, the contact title) or the pin
   // re-created by matchMedia miss its 60% spacer and fire 540px early.
@@ -253,6 +265,7 @@ mm.add('(min-width: 900px) and (min-height: 640px)', () => {
 });
 mm.add('(max-width: 899px), (max-height: 639px)', () => {
   gsap.fromTo('.ag .ph video', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ag .ph', start: 'top bottom', end: 'bottom top', scrub: true } });
+  ScrollTrigger.create({ trigger: '.ag .ph', start: 'top 80%', end: 'bottom 30%', onUpdate: scrubAbout, onRefresh: scrubAbout });
   ScrollTrigger.create({ trigger: '.ag .tx', start: 'top 80%', end: 'bottom 40%', onUpdate: s => lightAbout(s.progress) });
 });
 
@@ -267,15 +280,23 @@ if (fine) $$('.wcard').forEach(c => {
 });
 })();
 
-// About film: plays once when in view (never by itself under reduced motion); a tap or the button replays it
+// About film: moved by the scroll (see above). Under reduced motion it stays still until asked to play.
 (() => {
   const v = document.querySelector('.ag .ph video'); if (!v) return;
   const b = v.nextElementSibling;
-  const play = () => { b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
-  v.addEventListener('ended', () => { b.textContent = 'Replay'; b.hidden = false; });
-  b.addEventListener('click', () => { v.currentTime = 0; play(); });
-  v.addEventListener('click', () => v.paused ? play() : (v.pause(), b.textContent = 'Play', b.hidden = false));
-  if (MV.rm) { b.hidden = false; return; }
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { play(); io.disconnect(); } }, { threshold: .5 });
-  io.observe(v.parentElement);
+  if (MV.rm) {
+    const play = () => { b.hidden = true; v.play().catch(() => { b.hidden = false; }); };
+    v.addEventListener('ended', () => { b.textContent = 'Replay'; b.hidden = false; });
+    b.addEventListener('click', () => { v.currentTime = 0; play(); });
+    v.addEventListener('click', () => v.paused ? play() : (v.pause(), b.textContent = 'Play', b.hidden = false));
+    b.hidden = false;
+    return;
+  }
+  b.hidden = true;
+  // the whole file is fetched first, so every scroll position can be shown without waiting on the network
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    fetch('vid/about-scrub.mp4').then(r => r.ok ? r.blob() : Promise.reject()).then(file => { v.preload = 'auto'; v.src = URL.createObjectURL(file); }).catch(() => {});
+  }, { rootMargin: '150% 0px' }).observe(v);
 })();
