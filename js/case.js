@@ -57,6 +57,25 @@ const ctl = {
 // ---------- scenes ----------
 const S = {};
 
+// Havan: the phone turns, the real screens slide, a tap lands and that screen's chips come forward
+S.havan = () => {
+  const strip = $('.hv .strip'), rig = $('.hv .rig'), phone = $('.hv .phone'), scr = $$('.hv .scr'), chips = $$('.hv .chips'), vis = $('.hv .vis');
+  let cur = -1, ready = false;
+  if (fine) {
+    const qx = gsap.quickTo(phone, 'rotationY', { duration: 1, ease: 'expo.out' }), qy = gsap.quickTo(phone, 'rotationX', { duration: 1, ease: 'expo.out' });
+    vis.addEventListener('pointermove', e => { const r = vis.getBoundingClientRect(); qx(((e.clientX - r.left) / r.width - .5) * 12); qy(-((e.clientY - r.top) / r.height - .5) * 8); });
+    vis.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  }
+  return p => {
+    const at = p * 4, seg = Math.min(3, Math.floor(at)), f = Math.min(3, seg + smooth(range(at - seg, .8, 1))), now = Math.round(f);
+    strip.style.transform = `translateX(${-f * 100}%)`;
+    gsap.set(rig, { rotationY: -14 + 24 * smooth(p), rotationX: 6 - 9 * p, y: Math.sin(p * Math.PI) * -14 });
+    chips.forEach((g, k) => g.classList.toggle('on', k === now));
+    const go = p > 0 && now === seg && at - seg > .18;
+    if (now !== cur || go !== ready) { cur = now; ready = go; scr.forEach((s, k) => s.classList.toggle('go', k === now && go)); }
+  };
+};
+
 // IBM: the grid draws, shapes land, components fill the cells, tokens name everything
 S.ibm = () => {
   const svg = $('.board .grid'), n = 8; let d = '';
