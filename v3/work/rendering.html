@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D Rendering + Motion, by Mariana Vilarim</title>
+<meta name="description" content="Renders and camera films of interiors, houses and pavilions by Mariana Vilarim.">
+<meta name="theme-color" content="#3a1b0b">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3D Rendering + Motion — Mariana Vilarim">
+<meta property="og:description" content="Renders and camera films of interiors, houses and pavilions by Mariana Vilarim.">
+<meta property="og:image" content="https://marianacvilarim.github.io/mariana-vilarim-studio/img/og-v2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://marianacvilarim.github.io/mariana-vilarim-studio/work/rendering.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>try{var s=sessionStorage,r=document.documentElement;if(s.getItem('mv-veil'))r.classList.add('veiled');if(s.getItem('mv-vt')){s.removeItem('mv-vt');r.classList.add('vt-in')}}catch(e){}addEventListener('pagereveal',function(e){var r=document.documentElement,v=e.viewTransition;if(!v)return r.classList.remove('vt-in');if(!r.classList.contains('vt-in'))return v.skipTransition();v.finished.finally(function(){r.classList.remove('vt-in')})})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Julius+Sans+One&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/render/pool-house/golden-hour.webp">
+<link rel="stylesheet" href="../css/core.css">
+<link rel="stylesheet" href="../css/case.css">
+<link rel="stylesheet" href="../css/cinema.css">
+<link rel="stylesheet" href="../css/render.css"><link rel="stylesheet" href="../css/type.css"><link rel="stylesheet" href="../css/world.css">
+<link rel="stylesheet" href="../css/menu.css">
+<link rel="stylesheet" href="../css/case3.css">
+<link rel="stylesheet" href="../css/type3.css">
+</head>
+<body class="case" data-w="rendering" data-scene="rendering">
+<a class="skip" href="#projects">Skip to the projects</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="mv" viewBox="0 0 68 54"><path d="M4 46 C8 10 18 10 22 28 C26 46 36 46 40 12 L52 46 L64 8"/></symbol></defs></svg>
+<div class="grain" aria-hidden="true"></div>
+<div class="veil" id="veil" aria-hidden="true"><div class="veil-in"><svg class="mv" viewBox="0 0 68 54"><use href="#mv"/></svg><span class="veil-k"></span><span class="veil-t">3D Rendering + Motion</span><span class="veil-bar"><i></i></span></div></div>
+<div class="cur" id="cur" aria-hidden="true"><i></i><b>View</b></div>
+
+<header class="nav" id="nav">
+  <a class="mark" href="../index.html" data-go="Mariana Vilarim" aria-label="Mariana Vilarim, home"><svg class="mv" aria-hidden="true"><use href="#mv"/></svg><span class="nm">Mariana Vilarim</span></a>
+  <nav class="links" aria-label="Site"><a href="../index.html" data-s="top" data-go="Mariana Vilarim">Home</a><div class="wk"><button type="button" id="wkb" data-s="work" aria-expanded="false" aria-controls="wkm">Work<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="wkm" id="wkm"><ul><li><a href="havan.html" data-p="havan" data-go="Havan Super App"><img src="../w3/t-havan.webp" width="60" height="120" alt="" loading="lazy"><span>Havan Super App</span></a></li><li><a href="ibm.html" data-p="ibm" data-go="IBM Design Toolkit"><img src="../w3/t-ibm.webp" width="60" height="120" alt="" loading="lazy"><span>IBM Design Toolkit</span></a></li><li><a href="simular.html" data-p="simular" data-go="Simular Smart Store"><img src="../w3/t-simular.webp" width="60" height="120" alt="" loading="lazy"><span>Simular Smart Store</span></a></li><li><a href="white-label.html" data-p="white-label" data-go="White Label"><img src="../w3/t-whitelabel.webp" width="60" height="120" alt="" loading="lazy"><span>White Label</span></a></li><li><a href="educme.html" data-p="educme" data-go="Educme"><img src="../w3/t-educme.webp" width="60" height="120" alt="" loading="lazy"><span>Educme</span></a></li><li><a href="data-visualization.html" data-p="data-visualization" data-go="IBM Data Visualization"><img src="../w3/t-dataviz.webp" width="60" height="120" alt="" loading="lazy"><span>IBM Data Visualization</span></a></li><li><a href="rendering.html" data-p="rendering" data-go="3D Rendering + Motion" aria-current="page"><img src="../w3/t-pavilion.webp" width="60" height="120" alt="" loading="lazy"><span>3D Rendering + Motion</span></a></li></ul><a class="wall" href="index.html" data-go="All projects">All projects</a></div></div><a href="../index.html#process" data-s="sprocess" data-go="Process">Process</a><a href="../index.html#about" data-s="sabout" data-go="About">About</a><i class="ind" id="ind" aria-hidden="true"></i></nav>
+  <div class="nr"><a class="talk mag" href="#contact">Let’s talk</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer"><span class="sr">Menu</span><i></i><i></i></button></div>
+</header>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <nav aria-label="Menu"><a href="../index.html" data-s="top" data-go="Mariana Vilarim">Home</a><ul class="dp"><li><a href="havan.html" data-p="havan" data-go="Havan Super App"><img src="../w3/t-havan.webp" width="60" height="120" alt="" loading="lazy"><span>Havan Super App</span></a></li><li><a href="ibm.html" data-p="ibm" data-go="IBM Design Toolkit"><img src="../w3/t-ibm.webp" width="60" height="120" alt="" loading="lazy"><span>IBM Design Toolkit</span></a></li><li><a href="simular.html" data-p="simular" data-go="Simular Smart Store"><img src="../w3/t-simular.webp" width="60" height="120" alt="" loading="lazy"><span>Simular Smart Store</span></a></li><li><a href="white-label.html" data-p="white-label" data-go="White Label"><img src="../w3/t-whitelabel.webp" width="60" height="120" alt="" loading="lazy"><span>White Label</span></a></li><li><a href="educme.html" data-p="educme" data-go="Educme"><img src="../w3/t-educme.webp" width="60" height="120" alt="" loading="lazy"><span>Educme</span></a></li><li><a href="data-visualization.html" data-p="data-visualization" data-go="IBM Data Visualization"><img src="../w3/t-dataviz.webp" width="60" height="120" alt="" loading="lazy"><span>IBM Data Visualization</span></a></li><li><a href="rendering.html" data-p="rendering" data-go="3D Rendering + Motion" aria-current="page"><img src="../w3/t-pavilion.webp" width="60" height="120" alt="" loading="lazy"><span>3D Rendering + Motion</span></a></li></ul><a href="../index.html#process" data-s="sprocess" data-go="Process">Process</a><a href="../index.html#about" data-s="sabout" data-go="About">About</a><a href="#contact" data-s="scontact">Let’s talk</a></nav>
+</div>
+<main id="top">
+  <section class="c-hero nw wide" aria-label="3D Rendering and Motion">
+    <div class="c-stage">
+      <div class="c-pic"><img src="../img/render/pool-house/golden-hour.webp" width="1611" height="2000" alt="Pool house at golden hour, render" fetchpriority="high"></div>
+      <div class="w-tx">
+        <div class="c-k lbl up"><nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html#rendering" data-go="Mariana Vilarim">Home</a></li><li><a href="index.html" data-go="All projects">Work</a></li><li><span aria-current="page">3D Rendering + Motion</span></li></ol></nav></div>
+        <div class="w-mid"><h1 class="c-h"><span class="ln"><span>3D Rendering</span></span><span class="ln"><span><em>+ Motion</em></span></span></h1><p class="w-lede">Renders and camera films of interiors, houses and pavilions by Mariana Vilarim.</p></div>
+        <div class="w-low"><div class="w-kr"><p class="hint" aria-hidden="true">Keep scrolling to the brief</p></div><dl class="c-meta"><div><dt>Work</dt><dd>Interiors, architecture</dd></div><div><dt>Discipline</dt><dd>3D rendering, motion</dd></div><div><dt>Format</dt><dd>Stills and films</dd></div><div><dt>Projects</dt><dd>4</dd></div></dl></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="c-brief" id="brief">
+    <div class="wrap">
+      <p class="c-lit" data-kw="drawn,lit,filmed">Before interfaces came architecture. Here rooms are still drawn, lit and filmed.</p>
+      <div class="c-cols">
+        <dl class="c-facts fx"><div><dt>Stills</dt><dd>Houses, kitchens, living rooms</dd></div><div><dt>Films</dt><dd>Camera moves and walkthroughs</dd></div></dl>
+        <div class="c-body fx"><p>The gallery on the home page is one of these projects: a pavilion built in 3D so the other work had somewhere to hang.</p><p>The same questions run through the product work: where the eye enters, what it reads first and how it moves on.</p><p class="hint" aria-hidden="true">Keep scrolling to the projects</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rd-sec" id="projects" aria-labelledby="rd-title"><div class="wrap">
+    <div class="rd-top"><h2 class="h2 rv" id="rd-title"><span class="ln"><span>The <em>projects</em></span></span></h2><div class="seg rd-f" role="group" aria-label="Show"><button type="button" aria-pressed="true" data-k="*">All</button><button type="button" aria-pressed="false" data-k="render">Render</button><button type="button" aria-pressed="false" data-k="motion">Motion</button></div></div>
+    <div id="rd"></div>
+    <noscript><p><a href="pavilion.html">Open the Pavilion Study</a>. The rest of this gallery needs JavaScript.</p></noscript>
+    <p class="rd-next">Choosing materials in a real room is also the idea behind <a class="ul" href="simular.html" data-go="Simular Smart Store">Simular Smart Store</a></p>
+  <p class="hint hend" aria-hidden="true">Keep scrolling to finish</p></div></section>
+
+  <section class="c-next" data-w="pavilion" aria-label="That was the last project">
+    <div class="c-nstage" data-cursor="Open">
+      <div class="c-nimg" aria-hidden="true"><img src="../seq/hero/d/149.webp" alt="" loading="lazy"></div>
+      <div class="c-ntx"><span class="n-k">That was the last project</span><div class="n-m"><a class="n-h" href="../index.html#process" data-go="Mariana Vilarim"><span class="ln">Back <em>home</em></span></a></div><div class="n-r"><span class="n-go" aria-hidden="true">Open the home page</span><p class="hint" aria-hidden="true">Or keep scrolling to get in touch</p></div></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="crow">
+        <div>
+          <p class="ch rv"><span class="ln"><span>Let’s <em>talk</em></span></span></p>
+          <form class="cform" data-key="36d69c68-e619-4543-b84b-fc33a4021237">
+            <label>Name<input name="name" autocomplete="name" required></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+            <label class="full">Message<textarea name="message" rows="3" required></textarea></label>
+            <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="pill" type="submit">Send message</button>
+            <p class="fstat" role="status"></p>
+          </form>
+        </div>
+        <svg class="mv mvbig" viewBox="0 0 68 54" aria-hidden="true"><path pathLength="1" d="M4 46 C8 10 18 10 22 28 C26 46 36 46 40 12 L52 46 L64 8"/></svg>
+      </div>
+      <div class="foot"><span>© 2026 Mariana Vilarim, Toronto <span class="tnum" data-clock></span></span><div class="fl"><a href="../index.html#rendering" data-go="Mariana Vilarim">Back to the pavilion</a><a href="data-visualization.html" data-go="IBM Data Visualization">IBM Data Visualization</a><a href="index.html" data-go="All projects">All work</a><a href="#top">Back to top</a></div></div>
+    </div>
+  </section>
+</main>
+
+<script src="../lib/gsap.min.js"></script>
+<script src="../lib/ScrollTrigger.min.js"></script>
+<script src="../lib/lenis.min.js"></script>
+<script src="../js/core.js"></script>
+<script src="../js/menu.js"></script>
+<script src="../js/renders.js"></script>
+<script src="../js/case.js"></script>
+<script src="../js/cinema.js"></script>
+</body>
+</html>

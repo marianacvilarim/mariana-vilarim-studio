@@ -1,0 +1,28 @@
+/* header menu: home, the seven projects, process, about */
+.wk{position:relative}.links :is(a,.wk>button){display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:15px;transition:color .2s}
+.wk>button{gap:8px;color:color-mix(in srgb,var(--ink) 80%,var(--bg));background:none;border:0;cursor:pointer;font-family:inherit}
+.wk>button svg{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s cubic-bezier(.23,1,.32,1)}
+.wk>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.links :is(a,.wk>button):is(.on,[aria-current],[aria-expanded=true]){color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.wk>button:hover{color:var(--ink)}}
+.wkm{position:absolute;left:50%;top:100%;width:min(560px,92vw);margin-left:max(-280px,-46vw);padding:14px;border-radius:18px;background:#0c1322;color:#f4efe6;border:1px solid rgba(214,225,255,.16);box-shadow:0 24px 70px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.985);transform-origin:50% 0;transition:opacity .15s,transform .15s,visibility 0s .15s}
+.wkm::before{content:"";position:absolute;inset:-12px 0 100%}
+.wk.open .wkm{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .24s cubic-bezier(.23,1,.32,1),visibility 0s}
+.wkm ul{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0;padding:0;list-style:none}
+.links .wkm a{display:flex;align-items:center;gap:14px;min-height:64px;padding:6px 12px 6px 6px;border-radius:12px;color:#d9dce2;font-size:15px;line-height:1.25}
+.wkm img,.dp img{width:27px;height:54px;border-radius:4px;object-fit:cover;flex:none}
+.links .wkm a.wall{min-height:48px;margin-top:8px;padding:0 14px;border-radius:12px;justify-content:center;background:rgba(214,225,255,.07)}
+.links .wkm a:is(.on,[aria-current]){background:rgba(255,196,120,.13);color:#fff}
+@media(hover:hover) and (pointer:fine){.links .wkm a:hover{background:rgba(214,225,255,.12);color:#fff}}
+/* the monogram: it lights up only when the last scene has written it over the lake */
+.mark .mv{overflow:visible}
+@media screen{.film .mark .mv{transition:color .8s,filter .8s}.mvlit .mark .mv{color:#ffe6c4;filter:drop-shadow(0 0 2px rgba(255,205,140,.9)) drop-shadow(0 0 9px rgba(255,170,84,.75))}}
+@media(prefers-reduced-motion:reduce){.wkm,.wk.open .wkm{transition:none;transform:none}}
+@media(max-width:899px){
+  .drawer{align-content:start;overflow-y:auto;padding-top:calc(76px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  .drawer nav{border:0}.drawer nav>a{font-size:30px;padding:10px 0;min-height:54px;align-items:center;letter-spacing:-.03em;font-weight:300}
+  .drawer .dp{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin:0;padding:8px 0;list-style:none;border-bottom:1px solid var(--line)}
+  .drawer .dp a{display:flex;justify-content:flex-start;align-items:center;gap:12px;min-height:60px;padding:3px 0;border:0;font:500 15px/1.22 var(--sans,inherit);letter-spacing:0}
+  .drawer nav a:is(.on,[aria-current]){color:#ffcf96}
+}
+@media(max-width:899px) and (max-height:640px){.drawer nav>a{font-size:22px;min-height:46px;padding:4px 0}.drawer .dp a{min-height:46px}.dp img{width:20px;height:40px}}
