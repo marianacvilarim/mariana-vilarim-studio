@@ -1,0 +1,71 @@
+/* One voice for every title: Julius Sans One, thin capitals set wide apart, like lettering on a drawing sheet.
+   It comes in one weight, so rank is size alone, and the air between letters grows a little as the size drops.
+   Manrope carries everything meant to be read: sentences, questions, figures, labels. */
+:root{--serif:"Julius Sans One",Manrope,system-ui,sans-serif;--disp:"Julius Sans One",Manrope,system-ui,sans-serif;--read:Manrope,system-ui,sans-serif;
+--air:.07em;--air-s:.05em;
+--s1:clamp(44px,5.4vw,84px);--s2:clamp(26px,3.1vw,50px);--s3:clamp(25px,2.7vw,43px);--s4:clamp(20px,1.7vw,26px);--s5:clamp(19px,1.5vw,23px);--fit:.56}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none}
+h1,h2,.veil-t,.ch,.n-h,h2.ti,.w-t{font-family:var(--serif);font-optical-sizing:auto;text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
+/* labels speak, they do not shout */
+.lbl,.up,.mtag,.rd-k li,.w-k2,.w-rn,.w-tc,.c-shot .tag,.beat .n,.c-meta dt,.veil-k,.hud,.w-row .n,.rd-h>.tnum,.copy,.foot{text-transform:none!important;letter-spacing:.005em!important}
+/* page and project titles: each keeps the measure fitted to its own words */
+h2.ti,.n-h,body.case .c-hero.nw .c-h{font-weight:300!important;letter-spacing:var(--air)!important;line-height:1!important}
+h2.ti,.n-h,body.case .c-hero.nw .c-h{--k:calc(var(--ts)*var(--fit))}
+h2.ti{font-size:min(calc(var(--k)*1vw),calc(var(--k)*1.62svh),calc(var(--k)*16px))}
+.n-h,body.case .c-hero.nw .c-h{font-size:min(calc(var(--k)*1vw),calc(var(--k)*1.72svh),calc(var(--k)*16px))!important}
+/* the second line of a title is the same size as the first */
+:is(h1,h2,.c-h,.h2,.ch) :is(.it,.ln.it,em,i){font-size:1em!important;font-family:inherit!important;font-style:normal;font-weight:inherit!important;letter-spacing:inherit!important}
+/* section titles */
+.h2:not(svg *),.whd .h2:not(svg *),.method .h2:not(svg *),.c-rhead .h2:not(svg *),.c-how .h2:not(svg *),.c-ntx .h2:not(svg *),.c-cmp .h2:not(svg *),.c-impact .h2:not(svg *),.fh .h2:not(svg *),.dt .h2:not(svg *),.wh .h2:not(svg *),.pt-head .h2:not(svg *),.dm-head .h2:not(svg *),.imm-tx h2,.imm-tx .h2:not(svg *),.c-pal h2,.rd-h h3,body.case[data-scene=rendering] h2{font-family:var(--serif)!important;font-weight:300!important;font-size:var(--s2)!important;line-height:1.14!important;letter-spacing:var(--air)!important}
+/* questions and statements */
+.kw{font-weight:inherit!important}
+.about h2{font-size:var(--s3)}
+/* sub-heads */
+h3{letter-spacing:-.008em}
+/* figures */
+.stats b,.imp b,.dl b,.bignum b,.w-key b,.key b,.nums dd,.stats .tnum,.imp .tnum,.bignum .tnum{font-family:var(--read);font-weight:300;letter-spacing:-.035em}
+.w-t{font-weight:300;letter-spacing:var(--air);line-height:1}
+.veil-t{font-weight:300;letter-spacing:var(--air)}
+.ch{font-size:var(--s1);font-weight:300;letter-spacing:var(--air);line-height:1}
+.case .c-lit,.case .c-lit .w{font-family:var(--read)!important;font-weight:300!important}
+.case .c-lit{font-size:clamp(28px,3.9vw,61px)!important;line-height:1.16!important;letter-spacing:-.03em!important;text-wrap:pretty}
+.case .qh{font-family:var(--read);font-weight:300!important;font-size:var(--s3)!important;line-height:1.1!important;letter-spacing:-.025em!important}
+.case :is(.beat h3,.ws h3,.pt-copy h3,.bd header h3){font-family:var(--serif);font-weight:400!important;font-size:var(--s4)!important;line-height:1.08!important;letter-spacing:var(--air-s)!important}
+.case .ch{letter-spacing:var(--air)!important}
+.w-hero .w-h{font-size:clamp(38px,6.6vw,104px);font-weight:300;line-height:1.06;letter-spacing:var(--air)}.w-hero .w-h sup{font-family:var(--serif);font-weight:400;font-size:.2em;letter-spacing:0;top:.35em}
+/* one colour per title; spaces keep their width while the letters close */
+.case :is(h1,h2,.h2:not(svg *),.c-h,.n-h,.ch,.qh) :is(.it,em,i),.w-hero .w-h .it,.ch .it{color:inherit!important}
+h1,h2,.h2:not(svg *),.ch,.n-h,h2.ti,.say,.c-lit{word-spacing:0}
+h2.ti,.n-h,body.case .c-hero.nw .c-h{font-weight:300!important;line-height:1.08!important;--fit:.56}
+h2.ti .mk{padding:.02em .08em .12em 0;margin:-.02em -.08em -.17em 0}
+.w-hero .w-h sup{font-size:max(15px,.2em)}
+.cform label{text-transform:none;letter-spacing:0;font-size:15px}
+.w-hero .w-h,.w-hero .w-h .ln,.ch,.ch .ln{text-transform:none!important}
+/* plain speech: no shouted labels, no pills around facts, no washes of colour as decoration */
+.bd header span,.bd h4,.cmp .la,.cmp .lb,.tokens .hd,.bx span,.cfg .hd,.dd .lab,.art figcaption,.loop .tl,.ppl .hd2,.prj .hd2,.qf figcaption.ai,.cur b,.rail a,.scue{text-transform:none!important;letter-spacing:.005em!important}
+.veil-k:empty{display:none}
+.ico{width:.78em;height:.78em;display:inline-block;margin-left:.42em;vertical-align:-.04em}
+.rd-k{gap:0!important}.rd-k li{border:0!important;padding:0!important;border-radius:0!important;background:none!important}.rd-k li:not(:last-child)::after{content:",\00a0"}
+.w-hero::before{display:none}
+.w-row a{grid-template-columns:minmax(0,1fr)}.w-row :is(.w-t,.w-k2,.w-d,.w-r){grid-column:1}
+@media(max-width:899px){.w-row a{grid-template-columns:minmax(0,1fr)}.w-row .w-t{grid-row:auto}}
+.scue{flex-direction:row;align-items:center;gap:12px;font-weight:400;right:var(--g);bottom:max(22px,3.4svh)}.scue span{writing-mode:horizontal-tb}.scue i{height:26px}
+.n-go{gap:0}
+.w-t em,.w-row.on .w-t em,.w-t i,.ch :is(em,i,.it){color:inherit!important;font-style:normal}
+.rd-h{grid-template-columns:minmax(0,1fr) auto}.rd-h :is(h3,p,.ul){grid-column:1}.rd-h .rd-k{grid-column:2;grid-row:1}
+@media(max-width:699px){.rd-h{grid-template-columns:minmax(0,1fr)}.rd-h .rd-k{grid-column:1;grid-row:auto}}
+.bd-ut li{grid-template-columns:minmax(0,1fr)!important}.bd header span{font-size:15px}
+.fcap b,.film-cap b,.fh+* figcaption b.tnum{display:none}
+@media(max-width:699px) and (orientation:portrait){body.case .c-hero.nw .c-h{--fit:1.12;font-size:min(calc(var(--k)*1vw),9.6vw)!important}}
+
+/* boards: the ring drawing never cuts its labels, and a range stays on one line */
+.bd svg.w,.bd svg.n{overflow:visible}
+.bignum b{white-space:nowrap;font-size:clamp(60px,9vw,160px)}
+@media(max-width:899px){.tk2 p{font-size:14px}}
+
+/* spaced capitals: lines spoken over the walk sit centred like the opening one */
+.film .sayw{text-align:center}.film .sayw .hint{justify-content:center}.film .sayw .say{margin-right:-.1em}
+.key b,.nums dd,.stats b,.imp b,.dl b,.w-key b{word-spacing:.1em}
+@media(max-width:899px) and (orientation:portrait){h2.ti{--fit:1.14}.n-h{--fit:1.08!important}.about h2{font-size:calc(var(--cw)*.061)}.film .sayw .say{margin-right:-.06em}.step h3{font-size:34px}}
+.w-hero .w-h sup{display:none}

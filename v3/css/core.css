@@ -1,0 +1,257 @@
+/* ==========================================================================
+   Mariana Vilarim Studio — core system
+   Shared by the home page and every case page: tokens, type, nav, drawer,
+   grain, cursor, page veil, HUD, footer, reduced motion.
+   ========================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#070b14;--bg2:#0c1220;--deep:#04070e;
+  --ink:#f4efe6;--mute:#98a0ad;--dim:rgba(244,239,230,.32);
+  --acc:#d5d9e0;
+  --line:rgba(244,239,230,.13);
+  --serif:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --g:max(4.5vw,18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px),calc((100vw - 1440px)/2));
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;background:var(--bg)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.js body.lock{overflow:hidden}
+/* touch: no grey flash, no double-tap delay, controls answer the press and don't get text-selected */
+html{-webkit-tap-highlight-color:transparent}
+a,button{touch-action:manipulation}
+button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:where(a,button:not(.pt-scr)):active{opacity:.75}
+:is(.pill,.talk,.zchip):active{scale:.97}
+.drawer,.vw{overscroll-behavior:contain}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{max-width:100%;display:block}
+::selection{background:var(--acc);color:var(--bg)}
+h1,h2{font-family:var(--serif);line-height:1;margin:0;letter-spacing:-.02em;font-weight:200;font-style:normal}
+h3{font-family:var(--sans);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.015em}
+p{margin:0}
+h1,h2,h3{text-wrap:balance}
+p,dd,li,figcaption{text-wrap:pretty}
+em{font-style:normal;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:12px;z-index:200;padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.ln{display:block;overflow:hidden;padding:0 .08em .08em 0;margin:0 -.08em -.08em 0}
+.ln>span{display:block;will-change:transform}
+.lbl{font-size:14px;color:var(--mute)}
+.up{text-transform:uppercase;letter-spacing:.14em;font-size:14px}
+.tnum{font-variant-numeric:tabular-nums}
+.ul{display:inline-flex;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid currentColor;font-size:15px;font-weight:500;transition:opacity .25s}
+@media(hover:hover) and (pointer:fine){.ul:hover{opacity:.7}}
+.mv{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1440px;margin:0 auto}
+.h2{font-size:clamp(60px,11vw,184px);line-height:.9;letter-spacing:-.035em}
+sup{font-family:var(--sans);font-weight:400;font-size:clamp(14px,1vw,15px);letter-spacing:0;vertical-align:top;margin-left:.5em;color:var(--mute);font-style:normal}
+/* small text links keep their look and gain a 30px hit area */
+.crumb a,.foot .fl a{display:inline-block;padding:6px 0;margin-block:-6px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:500;transition:background .25s,border-color .25s,color .25s}
+@media(hover:hover) and (pointer:fine){.pill:hover{border-color:var(--ink)}}
+.pill.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.pill.solid:hover{background:#fff}}
+
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:110;pointer-events:none;opacity:.075;background-size:220px;animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(4%,-7%)}50%{transform:translate(-3%,9%)}67%{transform:translate(8%,2%)}83%{transform:translate(-9%,-4%)}100%{transform:translate(2%,6%)}}
+
+/* page veil: the cut between pages. Covers from the bottom, leaves through the top */
+.veil{position:fixed;inset:0;z-index:105;background:var(--deep);display:grid;place-items:center;clip-path:inset(100% 0 0 0);pointer-events:none;visibility:hidden}
+.veiled .veil{clip-path:inset(0 0 0 0);visibility:visible}
+.veil-in{display:grid;justify-items:center;gap:14px;text-align:center;padding:0 var(--g)}
+.veil-k{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.veil-t{font-family:var(--serif);font-size:clamp(44px,7vw,110px);line-height:.95;letter-spacing:-.03em;font-weight:200;font-style:normal}
+.veil-bar{width:min(240px,50vw);height:1px;background:var(--line);overflow:hidden}
+.veil-bar i{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.veil .mv{width:44px;height:34px;stroke-width:2;color:var(--acc)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:18px var(--g);will-change:transform}
+.nav.hide-css{transform:translateY(-110%)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(7,11,20,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .45s}
+.nav::after{content:"";position:absolute;inset:0 0 -40px;z-index:-2;pointer-events:none;background:linear-gradient(rgba(7,11,20,.7),rgba(7,11,20,0));transition:opacity .45s}
+.nav.compact{padding-top:9px;padding-bottom:9px}
+.nav.compact::before{opacity:1}.nav.compact::after{opacity:0}
+.mark{display:flex;align-items:center;gap:12px;font-size:15px;justify-self:start}
+.mark .mv{width:36px;height:28px;stroke-width:2.2;flex:none}
+.nm{display:block;max-width:180px;overflow:hidden;white-space:nowrap;transition:opacity .2s ease}
+.nav.compact .nm{max-width:0;opacity:0}
+.links{position:relative;display:flex;align-items:center}
+.links a{font-size:14px;color:var(--mute);padding:10px 14px;transition:color .25s}
+@media(hover:hover) and (pointer:fine){.links a:hover{color:var(--ink)}}
+.links a.on{color:var(--ink)}
+.ind{position:absolute;left:0;bottom:1px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc);opacity:0;transition:transform .3s var(--eo,cubic-bezier(.23,1,.32,1)),opacity .2s}
+.ind.on{opacity:1}
+.nr{justify-self:end;display:flex;align-items:center;gap:10px}
+.talk{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 2px;color:#b8bec8;font-size:14px;transition:color .25s}
+@media(hover:hover) and (pointer:fine){.talk:hover{color:var(--ink)}}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;place-items:center;align-content:center;gap:5px}
+.burger i{display:block;width:16px;height:1.5px;background:var(--ink);transition:transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
+.burger[aria-expanded=true] i:first-of-type{transform:translateY(3.25px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-of-type{transform:translateY(-3.25px) rotate(-45deg)}
+.drawer{position:fixed;inset:0;z-index:55;background:var(--bg);display:grid;align-content:space-between;padding:104px var(--g) 36px;clip-path:inset(0 0 100% 0);transition:clip-path .25s var(--eo,cubic-bezier(.23,1,.32,1));visibility:hidden}
+.drawer.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .3s var(--eo,cubic-bezier(.23,1,.32,1))}
+.drawer nav{display:grid;border-top:1px solid var(--line)}
+.drawer nav a{font-family:var(--serif);font-size:clamp(48px,13vw,72px);line-height:1;letter-spacing:-.02em;padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;font-weight:200;font-style:normal}
+.drawer nav a small{font-family:var(--sans);font-size:14px;color:var(--mute);letter-spacing:0}
+.drawer .df{display:grid;gap:8px;font-size:15px;color:var(--mute)}
+@media(max-width:899px){.nav{grid-template-columns:minmax(0,1fr) auto}.links{display:none}.burger{display:grid}.talk{min-height:44px;padding:0 8px}}
+@media(min-width:900px){.drawer{display:none}}
+
+/* film HUD: timecode, progress, chapter. Same instrument on every page */
+.hud{position:absolute;z-index:5;left:var(--g);right:var(--g);bottom:18px;display:flex;align-items:center;gap:16px;font-size:14px;color:var(--mute)}
+.hud .bar{flex:1;height:1px;background:rgba(244,239,230,.08);position:relative;overflow:visible}
+.hud .bar i{position:absolute;inset:0;background:rgba(244,239,230,.55);transform:scaleX(0);transform-origin:left}
+.hud .tk{position:absolute;top:-2px;width:1px;height:5px;background:rgba(244,239,230,.22)}
+.rec{display:inline-flex;align-items:center;gap:8px}
+.rec::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+@keyframes rec{50%{opacity:.15}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:11svh;background:var(--deep);z-index:3;transform:scaleY(var(--lb,1));pointer-events:none}
+.bars::before{top:0;transform-origin:top}.bars::after{bottom:0;transform-origin:bottom}
+
+/* contact + footer (shared close) */
+.contact{padding:clamp(72px,9vw,120px) var(--g) 26px}
+.contact .wrap{border-top:1px solid var(--line);padding-top:clamp(56px,7vw,100px)}
+.crow{display:grid;gap:40px;align-items:end}
+.ch{display:inline-block;font-family:var(--serif);font-size:clamp(54px,11vw,190px);line-height:.9;letter-spacing:-.03em;font-weight:200;font-style:normal}
+.ch em{color:var(--acc)}
+.ch .ar{font-family:var(--sans);font-weight:300;font-size:.5em;display:inline-block;vertical-align:.35em;color:var(--acc);transition:transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
+
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.mail{display:inline-block;font-size:clamp(20px,2.4vw,32px);border-bottom:1px solid var(--line);transition:border-color .25s}
+@media(hover:hover) and (pointer:fine){.mail:hover{border-color:var(--ink)}}
+.copy{position:relative;min-height:40px;padding:0 16px;font-size:14px}
+.copy .ok{position:absolute;inset:0;display:grid;place-items:center;border-radius:99px;background:var(--ink);color:var(--bg);opacity:0;transform:scale(.9);transition:opacity .2s ease,transform .25s var(--eo,cubic-bezier(.23,1,.32,1))}
+.copy.done .ok{opacity:1;transform:none}
+.mvbig{width:clamp(160px,22vw,340px);height:auto;stroke-width:1.6;color:var(--ink);justify-self:end}
+.foot{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--line);padding:22px 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;font-size:14px;color:var(--mute)}
+@media(hover:hover) and (pointer:fine){.foot a:hover{color:var(--ink)}}
+.foot .fl{display:flex;flex-wrap:wrap;gap:12px 28px}
+@media(min-width:900px){.crow{grid-template-columns:minmax(0,1fr) auto}}
+
+/* cursor: desktop only. A dot; over media it opens into a labelled ring */
+.cur{position:fixed;z-index:95;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s}
+.cur i{position:absolute;inset:0;border-radius:50%;background:var(--ink);transition:transform .3s var(--ease),opacity .2s}
+.cur.off i{transform:scale(.3);opacity:0}
+.cur b{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:1px solid rgba(244,239,230,.7);background:rgba(4,7,14,.25);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;font:500 14px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);transform:scale(.5);opacity:0;transition:transform .25s var(--ease),opacity .2s}
+.cur.view i{transform:scale(.3);opacity:0}.cur.view b{transform:scale(1);opacity:1}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+
+/* cover → case (js/core.js): only the cover morphs, the two pages crossfade beneath it.
+   The cover is the lead (700ms, drawer curve); the old page leaves fast, the new one fades in under the move */
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.c-ghost{position:absolute;z-index:1;border-radius:10px;overflow:hidden;view-transition-name:mv-cover}.c-ghost picture{display:contents}.c-ghost img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}html:not(.vt-in) .c-ghost{display:none}.vt-in .c-pic{visibility:hidden}
+::view-transition-group(mv-cover){animation-duration:.7s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
+::view-transition-image-pair(mv-cover){overflow:clip;border-radius:6px}
+/* default sizing on purpose: both snapshots are full width and anchored at the top, so the card's top crop lines up with the poster */
+::view-transition-old(mv-cover),::view-transition-new(mv-cover){animation-duration:.4s;animation-timing-function:ease}
+::view-transition-old(root){animation:vt-out .25s cubic-bezier(.23,1,.32,1) both}
+::view-transition-new(root){animation:vt-in .45s .1s cubic-bezier(.23,1,.32,1) both}
+@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0}}
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain,.rec::before,.scue i{animation:none}*,*::before,*::after{transition-duration:.01ms!important}.cur{display:none}}
+.rm .grain,.rm .rec::before{animation:none}.rm .cur{display:none}
+.rm .bars::before,.rm .bars::after{display:none}
+
+@media(hover:hover) and (pointer:fine){.ch:hover .ar{transform:translate(.08em,-.08em)}}
+
+/* press feedback: the individual `scale` property composes with magnetic and scripted transforms */
+.pill,.talk,.burger,.seg button,.vt button{transition-property:background,border-color,color,scale;transition-duration:.25s,.25s,.25s,.16s;transition-timing-function:ease,ease,ease,var(--ease)}
+.pill:active,.talk:active,.burger:active,.seg button:active{scale:.97}
+.play:active i,.c-pn .all:active i{scale:.94;transition:background .25s,color .25s,border-color .3s,transform .6s var(--ease),scale .16s var(--ease)}
+
+/* browser surfaces carry the palette too */
+html{scrollbar-color:rgba(244,239,230,.24) var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(244,239,230,.2);border:3px solid var(--bg);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(244,239,230,.34)}
+input,textarea,[contenteditable]{caret-color:var(--acc)}
+a{text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline-color:var(--acc)}
+
+/* breadcrumb: shared by the work index and every case */
+.crumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;padding:0;list-style:none}
+.crumb li{display:flex;align-items:center;gap:10px}
+.crumb li+li::before{content:"/";color:rgba(244,239,230,.28)}
+.crumb a{color:var(--mute);transition:color .25s}@media(hover:hover) and (pointer:fine){.crumb a:hover{color:var(--ink)}}
+.crumb [aria-current]{color:var(--ink)}
+/* nav links stay readable over the lit hero */
+.links a{color:#b8bec8}
+/* touch: every control gets a 44px target without changing how it looks */
+@media(pointer:coarse){
+  .mark{min-width:44px;min-height:44px}
+  .talk,.copy{min-height:44px}
+  .burger{width:44px;height:44px}
+  .ul,.play,.mail,.foot a,.crumb a,.vt button,.w-f .pill{position:relative}
+  .ul::before,.play::before,.mail::before,.foot a::before,.crumb a::before,.vt button::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:44px;translate:0 -50%}
+}
+@media(max-width:359px){.mark .nm{display:none}}
+
+/* ---------- phones: edge to edge, content kept clear of the notch and home bar ---------- */
+.nav{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.nav.compact{padding-top:calc(9px + env(safe-area-inset-top,0px))}
+.drawer{padding-top:calc(104px + env(safe-area-inset-top,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+.hud{margin-bottom:env(safe-area-inset-bottom,0px)}
+.foot{padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* ---------- touch: the tap highlight is off, so every control answers the finger itself ---------- */
+@media(hover:none){
+  :is(.nav a,.drawer a,.foot a,.crumb a,.rail a,a.ul,a.mail,a.pv,a.nx,.pt-tabs button,.dm-reset,.ppl .pr,.tg button,.fchips button,.c-ntx a):active{opacity:.55}
+  :is(.wcard,.wrow,.w-row a):active{filter:brightness(.72)}
+}
+
+/* scroll indication: says the page moves, then gets out of the way */
+.scue{position:fixed;z-index:30;right:max(8px,calc(var(--g)/2 - 8px));bottom:max(24px,10svh);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);mix-blend-mode:difference;pointer-events:none;transition:opacity .3s,visibility .3s}
+.scue span{writing-mode:vertical-rl}
+.scue i{display:block;width:1px;height:36px;background:currentColor;transform-origin:top;animation:scueline 1.8s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes scueline{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.scue.gone,.lock .scue{opacity:0;visibility:hidden}
+@keyframes scue{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+/* contact form */
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:32px;max-width:680px}
+.cform label{display:grid;gap:6px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cform .full{grid-column:1/-1}
+.cform input,.cform textarea{width:100%;font:400 16px/1.5 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;min-height:44px;transition:border-color .2s}
+.cform textarea{resize:vertical;min-height:96px}
+.cform input:focus-visible,.cform textarea:focus-visible{outline:0;border-color:var(--ink)}
+.cform .hp{position:absolute;left:-9999px}
+.cform button{justify-self:start;background:transparent;color:var(--ink)}
+.cform .fstat{align-self:center;font-size:14px;color:var(--mute);margin:0}
+@media(max-width:600px){.cform{grid-template-columns:1fr}}
+@media(max-width:899px){.scue{right:2px;bottom:6svh;font-size:14px;gap:6px}.scue i{height:24px}}
+
+.cform{border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}
+
+/* fingers get 44px on every control */
+@media(pointer:coarse){
+  html :is(.ul,.play,.crumb a,.foot .fl a,.vt button,.w-f .pill,.c-links .pill,.rd-pp,.dm-reset,.dm-chan,.dm-filters button,.dm-filters + div button,.skip){min-height:44px}
+  html .crumb a,html .foot .fl a{display:inline-flex;align-items:center;min-width:44px}
+  html .fplay{width:44px;height:44px}
+  html .tg button::before{inset:-12px -6px}
+}
+/* the Havan timeline never covers what the keyboard or a jump link lands on */
+html:has(.tl){scroll-padding-bottom:72px}
+/* project counts on the work index filters stay readable */
+html body sup.tnum{font-size:max(14px,.5em)}
+
+/* ---- the bar takes the colours of what is under it: a page's own ground, or its light chapter ---- */
+:root{--pbg:#f1ebe0;--pink:#1a1712}
+.nav::before{background:color-mix(in srgb,var(--bg) 82%,transparent)}
+.case .nav::after{opacity:0}
+.links a:not(.on),.talk{color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
+.on-paper .nav{--bg:var(--pbg);--ink:var(--pink);--mute:color-mix(in srgb,var(--pink) 78%,var(--pbg));--line:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink)}
+.on-paper .nav::after{opacity:0}
+.grain{transition:opacity .4s}
+.on-paper .grain,.foot-paper .grain{opacity:.025}
